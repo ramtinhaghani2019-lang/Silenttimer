@@ -27,6 +27,12 @@ jobs:
           echo "Extracted Nexa source:"
           ls -la nexa-test-source
 
+      - name: Apply AssetsActivity PIN entry guard
+        working-directory: nexa-test-source
+        run: |
+          python3 ../tools/patch_assets_pin_guard.py
+          python3 ../tools/check_assets_pin_guard.py
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
