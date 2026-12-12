@@ -2,14 +2,12 @@ name: Nexa Android Regression Tests
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
 
 permissions:
   contents: read
 
 jobs:
-  emulator-regression:
+  visual-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 35
 
@@ -48,7 +46,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run Nexa regression tests on Android 14 emulator
+      - name: Add visual audit test
+        run: cp visual-audit/NexaVisualAuditTest.java nexa-test-source/app/src/androidTest/java/com/example/silenttimer/
+
+      - name: Capture Nexa screens on Android 14
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -56,14 +57,14 @@ jobs:
           profile: pixel_6
           disable-animations: true
           working-directory: nexa-test-source
-          script: gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true connectedDebugAndroidTest
+          script: bash ../visual-audit/capture-nexa-screens.sh
 
-      - name: Upload Android test reports
+      - name: Upload screenshots and logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Nexa-Android-Test-Reports
+          name: Nexa-246-Native-Screen-Audit
           path: |
-            nexa-test-source/app/build/reports/androidTests/**
+            nexa-test-source/visual-results/**
             nexa-test-source/app/build/outputs/androidTest-results/**
           if-no-files-found: warn

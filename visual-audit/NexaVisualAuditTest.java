@@ -1,0 +1,109 @@
+package com.example.silenttimer;
+
+import static org.junit.Assert.*;
+
+import android.app.Activity;
+import android.app.Instrumentation;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.view.View;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+@RunWith(AndroidJUnit4.class)
+public class NexaVisualAuditTest {
+    @Test public void capturesModuleScreensWithoutUserData() throws Exception {
+        Instrumentation instrumentation=InstrumentationRegistry.getInstrumentation();
+        Context context=instrumentation.getTargetContext();
+        NexaStore.saveAccount(context,"آزمایش نکسا","","");
+        AppPrefs.setSetupCompleted(context,true);
+        NexaStore.setMarketRefreshMode(context,0);
+        context.getSharedPreferences("nexa_store",Context.MODE_PRIVATE).edit()
+                .putBoolean("market_auto_migration_237",true).commit();
+        seedScreens(context);
+        String profile=InstrumentationRegistry.getArguments().getString("nexaVisualProfile","normal");
+        File folder=new File(context.getFilesDir(),"visual-audit/"+profile);
+        assertTrue(folder.mkdirs()||folder.isDirectory());
+        List<Class<? extends Activity>> pages=new ArrayList<>(Arrays.asList(
+                MainActivity.class,TodayActivity.class,ModulesActivity.class,QuickAddActivity.class,
+                ReminderEditActivity.class,OccasionEditActivity.class,VoiceQuickAddActivity.class,
+                AllowedCallsActivity.class,ProfilesActivity.class));
+        for(ModulesCatalog.Item item:ModulesCatalog.ALL)pages.add(item.destination);
+        for(Class<? extends Activity> page:pages){
+            try(ActivityScenario<? extends Activity> scenario=ActivityScenario.launch(page)){
+                instrumentation.waitForIdleSync();
+                scenario.onActivity(activity->{
+                    View root=activity.findViewById(android.R.id.content);
+                    assertNotNull(page.getSimpleName(),root);
+                    assertTrue(page.getSimpleName()+" root should be visible",root.isShown());
+                });
+                save(instrumentation,folder,page.getSimpleName());
+                if(page==ModulesActivity.class){
+                    scenario.onActivity(activity->{
+                        View root=activity.findViewById(android.R.id.content);
+                        List<View> toggles=new ArrayList<>();
+                        root.findViewsWithText(toggles,"نمای کاشی‌ها",View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+                        assertEquals(1,toggles.size());
+                        View toggle=toggles.get(0);
+                        assertNotNull(toggle);
+                        assertTrue(toggle.performClick());
+                    });
+                    instrumentation.waitForIdleSync();
+                    save(instrumentation,folder,"ModulesTiles");
+                }
+            }
+        }
+        assertEquals(32,folder.list().length);
+    }
+
+    private void save(Instrumentation instrumentation,File folder,String name) throws Exception {
+        Bitmap screenshot=instrumentation.getUiAutomation().takeScreenshot();
+        assertNotNull("Could not capture "+name,screenshot);
+        try(FileOutputStream file=new FileOutputStream(new File(folder,name+".png"))){
+            assertTrue(name,screenshot.compress(Bitmap.CompressFormat.PNG,100,file));
+        }finally{
+            screenshot.recycle();
+        }
+    }
+
+    private void seedScreens(Context context){
+        long now=System.currentTimeMillis();
+        NexaStore.LedgerParty party=new NexaStore.LedgerParty();
+        party.id="visual-party";
+        party.name="نمونهٔ حساب";
+        NexaStore.upsertLedgerParty(context,party);
+        NexaStore.LedgerEntry tx=new NexaStore.LedgerEntry();
+        tx.partyId=party.id;
+        tx.kind="CREDIT";
+        tx.amount=6_410_000;
+        NexaStore.addLedgerEntry(context,tx);
+
+        NexaStore.TodoItem task=new NexaStore.TodoItem();
+        task.title="ارسال مدارک";
+        task.dueMillis=now-20*60_000L;
+        NexaStore.addTodo(context,task);
+        NexaStore.BillItem bill=new NexaStore.BillItem();
+        bill.title="قبض نمونه";
+        bill.amount=910_000;
+        bill.dueDate=AgendaDuePolicy.afterCalendarDays(AgendaDuePolicy.startOfDay(now),1)-1;
+        NexaStore.addBill(context,bill);
+
+        NexaStore.AssetEntry asset=new NexaStore.AssetEntry();
+        asset.name="خرید نمونه";
+        asset.type="سکه امامی";
+        asset.amount=1;
+        asset.buyUnitPrice=120_000_000;
+        asset.currentUnitPrice=125_000_000;
+        asset.quoteUpdatedAt=now;
+        NexaStore.addAsset(context,asset);
+    }
+}
