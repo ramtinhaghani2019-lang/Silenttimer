@@ -50,7 +50,7 @@ public class NexaVisualAuditTest {
                 if(page==ModulesActivity.class){
                     scenario.onActivity(activity->{
                         View root=activity.findViewById(android.R.id.content);
-                        List<View> toggles=new ArrayList<>();
+                        ArrayList<View> toggles=new ArrayList<>();
                         root.findViewsWithText(toggles,"نمای کاشی‌ها",View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
                         assertEquals(1,toggles.size());
                         View toggle=toggles.get(0);
