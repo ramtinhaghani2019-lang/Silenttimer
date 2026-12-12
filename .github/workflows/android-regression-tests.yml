@@ -7,9 +7,11 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   emulator-regression:
+    if: github.ref_name != 'codex/nexa-246-upgrade-audit'
     runs-on: ubuntu-latest
     timeout-minutes: 35
 
@@ -67,3 +69,37 @@ jobs:
             nexa-test-source/app/build/reports/androidTests/**
             nexa-test-source/app/build/outputs/androidTest-results/**
           if-no-files-found: warn
+
+  in-place-upgrade:
+    if: github.ref_name == 'codex/nexa-246-upgrade-audit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download published build 245
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48910282455
+          name: Nexa-5.4.223-APK
+          path: upgrade-inputs/build-245
+      - name: Download published build 246
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48912715305
+          name: Nexa-5.4.224-APK
+          path: upgrade-inputs/build-246
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify both signed APKs with synthetic records
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash tools/verify_nexa_in_place_upgrade.sh upgrade-inputs/build-245/app-debug.apk upgrade-inputs/build-246/app-debug.apk
