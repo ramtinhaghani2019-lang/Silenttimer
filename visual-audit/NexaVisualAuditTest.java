@@ -65,9 +65,24 @@ public class NexaVisualAuditTest {
                     instrumentation.waitForIdleSync();
                     save(instrumentation,folder,"ModulesTiles");
                 }
+                if(page==AssetsActivity.class){
+                    scenario.onActivity(activity->{
+                        View root=activity.findViewById(android.R.id.content);
+                        ArrayList<View> links=new ArrayList<>();
+                        root.findViewsWithText(links,"قیمت بازار",View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+                        View market=links.stream().filter(v->v.isShown()&&v.isClickable()).findFirst().orElse(null);
+                        assertNotNull("The real market shortcut must be reachable",market);
+                        assertTrue(market.performClick());
+                        ArrayList<View> reference=new ArrayList<>();
+                        root.findViewsWithText(reference,"نرخ مرجع بازار",View.FIND_VIEWS_WITH_TEXT);
+                        assertTrue(reference.stream().anyMatch(View::isShown));
+                    });
+                    instrumentation.waitForIdleSync();
+                    save(instrumentation,folder,"MarketReference");
+                }
             }
         }
-        assertEquals(32,folder.list().length);
+        assertEquals(33,folder.list().length);
     }
 
     private void save(Instrumentation instrumentation,File folder,String name) throws Exception {
@@ -80,7 +95,7 @@ public class NexaVisualAuditTest {
         }
     }
 
-    private void seedScreens(Context context){
+    private void seedScreens(Context context) throws Exception{
         long now=System.currentTimeMillis();
         NexaStore.LedgerParty party=new NexaStore.LedgerParty();
         party.id="visual-party";
@@ -110,5 +125,11 @@ public class NexaVisualAuditTest {
         asset.currentUnitPrice=125_000_000;
         asset.quoteUpdatedAt=now;
         NexaStore.addAsset(context,asset);
+        org.json.JSONObject rates=new org.json.JSONObject().put("dollar",250000).put("euro",270000)
+                .put("gold",18000000).put("gold24",24000000).put("coin",125000000).put("silver",400000);
+        org.json.JSONObject response=new org.json.JSONObject().put("rates",rates).put("ounce",3800)
+                .put("timestamp",now-86_400_000L);
+        assertFalse(MarketDataHelper.applyProviderResponse(context,response,now));
+        assertNotNull(MarketReferenceStore.latest(context));
     }
 }
