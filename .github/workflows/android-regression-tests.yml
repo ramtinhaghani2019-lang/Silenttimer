@@ -15,8 +15,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49048591848
-          name: Nexa-5.4.227-APK
+          run-id: 49089239798
+          name: Nexa-5.4.228-APK
           path: release-input
       - name: Publish the verified APK as a prerelease
         env:
@@ -24,9 +24,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          echo '02f826c785ed5a66bb04ceed398154bc733fd8d21f05d88a27e65472a5e93bd7  release-input/app-debug.apk' | sha256sum --check
-          mv release-input/app-debug.apk release-input/Nexa-5.4.227.apk
-          gh release create nexa-v5.4.227-preview release-input/Nexa-5.4.227.apk \
-            --target d826a47c703dbf214c1ba261846c6bbc7fe15b0f \
-            --title 'Nexa 5.4.227 (Build 249) Preview' --prerelease --latest=false \
-            --notes 'نسخهٔ آزمایشی نکسا ۵.۴.۲۲۷، بیلد ۲۴۹. رابط ساده‌تر اسناد، سرویس خانه و خودرو، پرونده‌ها، فایل‌ها، تنظیمات، جست‌وجو، تاریخچه و مناسبت‌ها. گزارش آزمون: https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/49048589350'
+          echo '9c7dd48f033ba83e59e4616885b8a9d246e512d6e0e8b1c6e03248b4f3bb73a9  release-input/app-debug.apk' | sha256sum --check
+          mv release-input/app-debug.apk release-input/Nexa-5.4.228.apk
+          gh release create nexa-v5.4.228-preview release-input/Nexa-5.4.228.apk \
+            --target bba5251b2a10947882e1db97eedbbcd8b72f9b2b \
+            --title 'Nexa 5.4.228 (Build 250) Preview' --prerelease --latest=false \
+            --notes 'نسخهٔ آزمایشی نکسا ۵.۴.۲۲۸، ساخت ۲۵۰. طراحی لایه‌دار، ورود و راه‌اندازی به‌روز، نمای کاشی‌های مربعی، وضعیت دقیق انقضای مدارک و جمع دقیق‌تر هزینه‌های خودرو و خانه. مسیر ثبت سریع دارو هم اصلاح شده است. [آزمون اندروید ۱۴](https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/49089242051) · [آزمون اندروید ۱۵](https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/49089244429)'
