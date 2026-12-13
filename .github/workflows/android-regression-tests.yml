@@ -49,10 +49,10 @@ jobs:
       - name: Add visual audit test
         run: cp visual-audit/NexaVisualAuditTest.java nexa-test-source/app/src/androidTest/java/com/example/silenttimer/
 
-      - name: Capture Nexa screens on Android 14
+      - name: Capture Nexa screens on Android 15
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 35
           arch: x86_64
           profile: pixel_6
           disable-animations: true
