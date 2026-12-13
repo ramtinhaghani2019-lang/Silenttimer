@@ -134,16 +134,21 @@ public class NexaVisualAuditTest {
     }
 
     private void dismissPermissionNotice(Instrumentation instrumentation){
-        android.os.SystemClock.sleep(650);
-        android.view.accessibility.AccessibilityNodeInfo window=instrumentation.getUiAutomation()
-                .getRootInActiveWindow();
-        if(window==null)return;
-        for(android.view.accessibility.AccessibilityNodeInfo button:window.findAccessibilityNodeInfosByText("بعداً")){
-            if(button.isClickable()){
-                button.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
-                return;
-            }
-        }
+        boolean[] dismissed={false};
+        long deadline=android.os.SystemClock.uptimeMillis()+2500L;
+        do{
+            instrumentation.runOnMainSync(()->{
+                for(View window:android.view.inspector.WindowInspector.getGlobalWindowViews()){
+                    View cancel=window.findViewById(android.R.id.button2);
+                    if(cancel instanceof android.widget.TextView&&cancel.isShown()
+                            &&"بعداً".contentEquals(((android.widget.TextView)cancel).getText())){
+                        dismissed[0]=cancel.performClick();
+                        break;
+                    }
+                }
+            });
+            if(!dismissed[0])android.os.SystemClock.sleep(65L);
+        }while(!dismissed[0]&&android.os.SystemClock.uptimeMillis()<deadline);
     }
 
     private void seedScreens(Context context) throws Exception{
