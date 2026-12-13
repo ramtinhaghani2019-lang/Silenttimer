@@ -83,11 +83,11 @@ jobs:
           run-id: 49048591848
           name: Nexa-5.4.227-APK
           path: upgrade-inputs/build-249
-      - name: Download published build 250
+      - name: Download the signed Nexa 250 candidate
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49086718325
+          run-id: 49087137000
           name: Nexa-5.4.228-APK
           path: upgrade-inputs/build-250
       - name: Enable KVM
