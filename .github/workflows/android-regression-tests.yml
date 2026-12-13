@@ -15,8 +15,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 48912715305
-          name: Nexa-5.4.224-APK
+          run-id: 49045831660
+          name: Nexa-5.4.225-APK
           path: release-input
       - name: Publish the verified APK as a prerelease
         env:
@@ -24,9 +24,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          echo '7dddb1006e377b1c0fba4a5f34a322fdb02c5f112119b77890589f5d1e900df0  release-input/app-debug.apk' | sha256sum --check
-          mv release-input/app-debug.apk release-input/Nexa-5.4.224.apk
-          gh release create nexa-v5.4.224-preview release-input/Nexa-5.4.224.apk \
-            --target 0379b20e8903196011f35eeba4451d2bd94d12ad \
-            --title 'Nexa 5.4.224 (Build 246) Preview' --prerelease --latest=false \
-            --notes 'نسخهٔ آزمایشی نکسا ۵.۴.۲۲۴، بیلد ۲۴۶. بازطراحی امروز و دفتر مالی و آزمون ارسال واقعی اعلان قیمت در اندروید. نتایج آزمون: https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/48912712008'
+          echo 'd5eb9c9b0931788c2978755bfd323c4665f0e1b18e8d62891a6b5fc55bcf1f0d  release-input/app-debug.apk' | sha256sum --check
+          mv release-input/app-debug.apk release-input/Nexa-5.4.225.apk
+          gh release create nexa-v5.4.225-preview release-input/Nexa-5.4.225.apk \
+            --target d8e31db9b638bf52ae644af056ad553a5489be51 \
+            --title 'Nexa 5.4.225 (Build 247) Preview' --prerelease --latest=false \
+            --notes 'نسخهٔ آزمایشی نکسا ۵.۴.۲۲۵، بیلد ۲۴۷. نرخ مرجع تاریخ‌دار بازار، ثبت سریع تراکنش، گزینه‌های خوانای آلارم شارژ، و بهبود فرم‌ها. گزارش آزمون: https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/49045829558'
