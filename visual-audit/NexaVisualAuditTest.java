@@ -36,7 +36,7 @@ public class NexaVisualAuditTest {
         List<Class<? extends Activity>> pages=new ArrayList<>(Arrays.asList(
                 MainActivity.class,TodayActivity.class,ModulesActivity.class,QuickAddActivity.class,
                 ReminderEditActivity.class,OccasionEditActivity.class,VoiceQuickAddActivity.class,
-                AllowedCallsActivity.class,ProfilesActivity.class));
+                AllowedCallsActivity.class,ProfilesActivity.class,SmartSilentActivity.class));
         for(ModulesCatalog.Item item:ModulesCatalog.ALL){
             // The protected Vault intentionally redirects first-time users to the security setup.
             pages.add(item.destination==VaultActivity.class?SecurityActivity.class:item.destination);
@@ -51,7 +51,24 @@ public class NexaVisualAuditTest {
                     assertNotNull(page.getSimpleName(),root);
                     assertTrue(page.getSimpleName()+" root should be visible",root.isShown());
                 });
+                if(page==MainActivity.class)dismissPermissionNotice(instrumentation);
                 save(instrumentation,folder,page.getSimpleName());
+                if(page==BatteryGuardActivity.class){
+                    scenario.onActivity(activity->{
+                        View root=activity.findViewById(android.R.id.content);
+                        View thresholds=root.findViewWithTag("battery_charge_thresholds");
+                        assertNotNull(thresholds);
+                        thresholds.requestRectangleOnScreen(new android.graphics.Rect(
+                                0,0,thresholds.getWidth(),thresholds.getHeight()),true);
+                        android.widget.TextView hundred=root.findViewWithTag("battery_charge_threshold_100");
+                        assertEquals("۱۰۰٪",hundred.getText().toString());
+                        assertTrue(hundred.getWidth()>hundred.getPaddingLeft()+hundred.getPaddingRight());
+                        for(int line=0;line<hundred.getLayout().getLineCount();line++){
+                            assertEquals(0,hundred.getLayout().getEllipsisCount(line));
+                        }
+                    });
+                    save(instrumentation,folder,"BatteryThresholds");
+                }
                 if(page==ModulesActivity.class){
                     scenario.onActivity(activity->{
                         View root=activity.findViewById(android.R.id.content);
@@ -61,6 +78,8 @@ public class NexaVisualAuditTest {
                         View toggle=toggles.get(0);
                         assertNotNull(toggle);
                         assertTrue(toggle.performClick());
+                        assertTrue(toggle.isSelected());
+                        assertTrue(root.findViewWithTag("nexa_directory_tile").isShown());
                     });
                     instrumentation.waitForIdleSync();
                     save(instrumentation,folder,"ModulesTiles");
@@ -82,16 +101,31 @@ public class NexaVisualAuditTest {
                 }
             }
         }
-        assertEquals(33,folder.list().length);
+        assertEquals(35,folder.list().length);
     }
 
     private void save(Instrumentation instrumentation,File folder,String name) throws Exception {
+        instrumentation.waitForIdleSync();
+        android.os.SystemClock.sleep(230);
         Bitmap screenshot=instrumentation.getUiAutomation().takeScreenshot();
         assertNotNull("Could not capture "+name,screenshot);
         try(FileOutputStream file=new FileOutputStream(new File(folder,name+".png"))){
             assertTrue(name,screenshot.compress(Bitmap.CompressFormat.PNG,100,file));
         }finally{
             screenshot.recycle();
+        }
+    }
+
+    private void dismissPermissionNotice(Instrumentation instrumentation){
+        android.os.SystemClock.sleep(650);
+        android.view.accessibility.AccessibilityNodeInfo window=instrumentation.getUiAutomation()
+                .getRootInActiveWindow();
+        if(window==null)return;
+        for(android.view.accessibility.AccessibilityNodeInfo button:window.findAccessibilityNodeInfosByText("بعداً")){
+            if(button.isClickable()){
+                button.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+                return;
+            }
         }
     }
 
