@@ -101,7 +101,24 @@ public class NexaVisualAuditTest {
                 }
             }
         }
-        assertEquals(35,folder.list().length);
+        android.content.Intent medicine=new android.content.Intent(context,MedicineActivity.class)
+                .putExtra("quick_add",true);
+        try(ActivityScenario<MedicineActivity> scenario=ActivityScenario.launch(medicine)){
+            long deadline=android.os.SystemClock.uptimeMillis()+6000L;
+            boolean visible=false;
+            while(!visible&&android.os.SystemClock.uptimeMillis()<deadline){
+                android.view.accessibility.AccessibilityNodeInfo window=instrumentation.getUiAutomation()
+                        .getRootInActiveWindow();
+                if(window!=null){
+                    visible=window.findAccessibilityNodeInfosByText("داروی جدید").stream()
+                            .anyMatch(android.view.accessibility.AccessibilityNodeInfo::isVisibleToUser);
+                }
+                if(!visible)android.os.SystemClock.sleep(80);
+            }
+            assertTrue("The medicine quick editor title should be visible",visible);
+            save(instrumentation,folder,"MedicineQuickEditor");
+        }
+        assertEquals(36,folder.list().length);
     }
 
     private void save(Instrumentation instrumentation,File folder,String name) throws Exception {

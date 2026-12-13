@@ -29,7 +29,7 @@ capture() {
     fi
     test "$adb_result" -eq 0
     grep -F 'OK (1 test)' "$output/$profile-instrumentation.txt"
-    test "$(find "$screen_dir" -type f -name '*.png' | wc -l)" -eq 35
+    test "$(find "$screen_dir" -type f -name '*.png' | wc -l)" -eq 36
 }
 
 trap 'adb shell wm size reset; adb shell wm density reset; adb shell settings put system font_scale 1.0' EXIT

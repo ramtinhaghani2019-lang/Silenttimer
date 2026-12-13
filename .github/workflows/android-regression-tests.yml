@@ -63,7 +63,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Nexa-247-Native-Screen-Audit
+          name: Nexa-248-Native-Screen-Audit
           path: |
             nexa-test-source/visual-results/**
             nexa-test-source/app/build/outputs/androidTest-results/**
