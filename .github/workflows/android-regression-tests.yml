@@ -48,10 +48,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Run Nexa regression tests on Android 14 emulator
+      - name: Run Nexa regression tests on Android 15 emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 35
           arch: x86_64
           profile: pixel_6
           disable-animations: true
@@ -62,7 +62,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Nexa-Android-Test-Reports
+          name: Nexa-Android-15-Test-Reports
           path: |
             nexa-test-source/app/build/reports/androidTests/**
             nexa-test-source/app/build/outputs/androidTest-results/**
