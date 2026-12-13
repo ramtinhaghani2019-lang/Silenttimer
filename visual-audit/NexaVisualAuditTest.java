@@ -37,10 +37,15 @@ public class NexaVisualAuditTest {
                 MainActivity.class,TodayActivity.class,ModulesActivity.class,QuickAddActivity.class,
                 ReminderEditActivity.class,OccasionEditActivity.class,VoiceQuickAddActivity.class,
                 AllowedCallsActivity.class,ProfilesActivity.class));
-        for(ModulesCatalog.Item item:ModulesCatalog.ALL)pages.add(item.destination);
+        for(ModulesCatalog.Item item:ModulesCatalog.ALL){
+            // The protected Vault intentionally redirects first-time users to the security setup.
+            pages.add(item.destination==VaultActivity.class?SecurityActivity.class:item.destination);
+        }
         for(Class<? extends Activity> page:pages){
+            android.util.Log.i("NexaVisualAudit","Capturing "+page.getSimpleName()+" for "+profile);
             try(ActivityScenario<? extends Activity> scenario=ActivityScenario.launch(page)){
                 instrumentation.waitForIdleSync();
+                assertEquals(page.getSimpleName(),androidx.lifecycle.Lifecycle.State.RESUMED,scenario.getState());
                 scenario.onActivity(activity->{
                     View root=activity.findViewById(android.R.id.content);
                     assertNotNull(page.getSimpleName(),root);
