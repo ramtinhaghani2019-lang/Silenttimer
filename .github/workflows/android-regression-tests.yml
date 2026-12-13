@@ -15,7 +15,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49048139371
+          run-id: 49048591848
           name: Nexa-5.4.227-APK
           path: release-input
       - name: Publish the verified APK as a prerelease
@@ -27,6 +27,6 @@ jobs:
           echo '02f826c785ed5a66bb04ceed398154bc733fd8d21f05d88a27e65472a5e93bd7  release-input/app-debug.apk' | sha256sum --check
           mv release-input/app-debug.apk release-input/Nexa-5.4.227.apk
           gh release create nexa-v5.4.227-preview release-input/Nexa-5.4.227.apk \
-            --target ff5da1ad52300e6b381bb612b6632d4a5db88199 \
+            --target d826a47c703dbf214c1ba261846c6bbc7fe15b0f \
             --title 'Nexa 5.4.227 (Build 249) Preview' --prerelease --latest=false \
-            --notes 'نسخهٔ آزمایشی نکسا ۵.۴.۲۲۷، بیلد ۲۴۹. رابط ساده‌تر اسناد، سرویس خانه و خودرو، پرونده‌ها، فایل‌ها، تنظیمات، جست‌وجو، تاریخچه و مناسبت‌ها. گزارش آزمون: https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/49048136991'
+            --notes 'نسخهٔ آزمایشی نکسا ۵.۴.۲۲۷، بیلد ۲۴۹. رابط ساده‌تر اسناد، سرویس خانه و خودرو، پرونده‌ها، فایل‌ها، تنظیمات، جست‌وجو، تاریخچه و مناسبت‌ها. گزارش آزمون: https://github.com/ramtinhaghani2019-lang/Silenttimer/actions/runs/49048589350'
