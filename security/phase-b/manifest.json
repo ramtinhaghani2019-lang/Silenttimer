@@ -1,0 +1,102 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "c2a6d6428f499561243aa585363a317693aec2c55d141755fcf603ee12a6ec81",
+    "after": "e560344b1d1e5ae80c22427065ea3d9f3b4d002a8c779a084abc188cf37ac1fe"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/SecurityHardeningPhaseBTest.java",
+    "before": null,
+    "after": "a859e7578c4eb4d1aaa56197ffe93baee49109cdb12d8b15550ab6eb7c4839c1"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AccountSetupActivity.java",
+    "before": "260b57a86eed5f376e4f99d89149eacd2b88f77cdd09f2563d2fba4d8b71342f",
+    "after": "2ead0e894da353f27194a950321c84fafe40c456ecf6a7d4837f28b60a43f4a7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "9391c657155cd92bfe85dbb04cb425785c3ba0dee7912efadf43987923aba99c",
+    "after": "187fc411a4cad93caf9d9ddde02e7770f473092c810458a5c57716b135f9e081"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AuthAttemptLimiter.java",
+    "before": null,
+    "after": "6bf0f9bdacbc28258719eb2b4bd3eac3c1a34c6756efe04d523111a3b16ba2d6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AuthThrottlePolicy.java",
+    "before": null,
+    "after": "1789fc951e48f9b991dbff819c445077d48105581abf4b6f0bcfdcd4673b4d14"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/EmailRecoveryClient.java",
+    "before": "877cc64a512cbe20b2a33560899fe92824ce727d29057f4f57e2f7a5a1bfced9",
+    "after": "1bf03094e6efebfac5db18de68e07ea34cb5c69f2439464155678e996cc62eb8"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "80325ef0148e3ca3bcc1a7c8e1c6478b9652bd27dbb462461d50e50977824a6f",
+    "after": "ca1d5be1688313902b96dcce13d24d28ec01216baea5bdc2429ef2d82658d1c1"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaApplication.java",
+    "before": "da3d5473d682a623a5bff124f29487d2395b8524230c3c593568931f5ea74a64",
+    "after": "5f14344a273c10b4fe1399c97480100dd270dbf1ddde8421e0f0de63938fc8ff"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "4ff7ad0641c54a4adaf9d2c3ea72062317fd472adb0abb22c2c173162b769031",
+    "after": "65d2499afe4eb35ef428ebd16e6dd8adbe4d81815f0763136de00616d8a5e81e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SecurityActivity.java",
+    "before": "8132fca810a1cf3504fadc5e9bed5842141793acb3f1888d2f98fc5a1cef0009",
+    "after": "7211be92add641a657d02e7ece0a3636a5a4bd179047b2e57ebe4fb0be08f63d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SecurityGate.java",
+    "before": "1a04dd40249ce5ad031678a91b7e6b005654c01fee894937dcb9eb0efab64cd8",
+    "after": "aad80f066107512a7456d6e4e67d6b93af06baf1b72e50021ee6cb8fb825a20a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SessionState.java",
+    "before": null,
+    "after": "539ab95ae770af413c091c30cf4a78ac8b4471b015191623bb14a48d5d71e7d8"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "20458dad7ea09e6390ba94a6b497da0df3f803f4d4ce2d8ac03ce7d84b20b38a",
+    "after": "abc1f165d8ddfc8d43ebaa4f93d66988d2d2dc3469b683306e33cba6c241144f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TheftAlarmActivity.java",
+    "before": "6c07fcae70e40bf572a9cda22aaef3a860cfa27c978eaa929a22e63472abacad",
+    "after": "759c8eef4998d8abc957ee1fe68698a745fb5d12952410ba0ddb1d264b2c767d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UnlockActivity.java",
+    "before": "3c7f617754f4e011777805df8eb90a038395bf5e3d002593210c7e5fe58cad8b",
+    "after": "39dad948e44693b8e141bb11b362ac94656005d430975623a393259a2443ed25"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VaultActivity.java",
+    "before": "cda43c8b1adb3f5fab5670c6babce128597dbf4211433953efdcff32eb4977c7",
+    "after": "9070b5615695008f762ad2c0bb9a3f4ac4caf1d8cc6e6bd3b913205693594e46"
+  },
+  {
+    "path": "tools/phase_b_jvm/PhaseBSmoke.java",
+    "before": null,
+    "after": "ebc7fff379e2493640b908ade55fef04f6e85190a09513d54910ae0a4d32722f"
+  },
+  {
+    "path": "tools/test_phase_b_contract.py",
+    "before": null,
+    "after": "a1233107ef54aeddf37b75b2c2f64070eedac06b6c91216a43e5784abb853169"
+  },
+  {
+    "path": "tools/test_security_phase_b.sh",
+    "before": null,
+    "after": "d56fae3478fdf842613adc3c51af7dde454acab12bca61159b43301af9e7b407"
+  }
+]
