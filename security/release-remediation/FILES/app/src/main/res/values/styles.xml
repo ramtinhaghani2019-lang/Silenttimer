@@ -1,0 +1,42 @@
+<resources>
+    <!-- Fixed Nexa Master UI: one visual system, no selectable theme packs. -->
+    <style name="NexaObsidianBase" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">#E7BE70</item>
+        <item name="android:windowBackground">#0C1320</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowDisablePreview">false</item>
+        <item name="android:statusBarColor">#0C1320</item>
+        <item name="android:navigationBarColor">#0C1320</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:alertDialogTheme">@style/NexaDialogTheme</item>
+        <item name="android:dialogTheme">@style/NexaDialogTheme</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:textColorPrimary">#F5F7FC</item>
+        <item name="android:textColorSecondary">#AFBED1</item>
+        <item name="android:textColorHint">#9AAAC1</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/nexa_list_choice_bg</item>
+    </style>
+
+    <style name="NexaObsidianTheme" parent="@style/NexaObsidianBase" />
+
+    <style name="NexaDialogTheme" parent="android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/nexa_dialog_bg</item>
+        <item name="android:colorAccent">#E7BE70</item>
+        <item name="android:textColorPrimary">#F5F7FC</item>
+        <item name="android:textColorSecondary">#AFBED1</item>
+        <item name="android:textColorHint">#9AAAC1</item>
+        <item name="android:windowTitleStyle">@style/NexaDialogTitle</item>
+        <item name="android:windowNoTitle">false</item>
+        <item name="android:listChoiceBackgroundIndicator">@drawable/nexa_list_choice_bg</item>
+        <item name="android:windowMinWidthMajor">92%</item>
+        <item name="android:windowMinWidthMinor">92%</item>
+    </style>
+
+    <style name="NexaDialogTitle" parent="@android:style/TextAppearance.Material.Headline">
+        <item name="android:textColor">#F0DCA9</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

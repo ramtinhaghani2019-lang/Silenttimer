@@ -1,0 +1,266 @@
+name: Nexa Release Remediation Validation
+on:
+  push:
+    branches: [security/release-remediation-20261219]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the exact repository ZIP and check signing material
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Nexa_Latest_GitHub_Ready.zip)" = 49256db2ec32a7a638d56e8b3cd888d6d87cc7d0
+          python3 tools/check_source_security.py
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          sha256sum Nexa_Latest_GitHub_Ready.zip > evidence/original.sha256
+          unzip -tq Nexa_Latest_GitHub_Ready.zip
+      - name: Preserve exact baseline for reconciliation
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Exact-Baseline
+          path: |
+            Nexa_Latest_GitHub_Ready.zip
+            evidence/original.sha256
+            evidence/commit.txt
+          if-no-files-found: error
+      - name: Extract and validate existing PIN and UX patches
+        run: |
+          set -euo pipefail
+          mkdir nexa
+          unzip -q Nexa_Latest_GitHub_Ready.zip -d nexa
+          (cd nexa && python3 ../tools/patch_assets_pin_guard.py && python3 ../tools/check_assets_pin_guard.py)
+          python3 tools/preflight_ux.py nexa
+          (cd nexa && python3 ../tools/patch_ux_first_pass.py && python3 ../tools/check_ux_first_pass.py)
+      - name: Reproduce successful Phase A with its exact preimages
+        run: |
+          python3 security/phase-a/preflight.py nexa | tee evidence/phase-a-preimages.json
+          python3 security/phase-a/apply_phase_a.py nexa
+      - name: Verify and apply Phase B to the successful Phase A source
+        run: |
+          python3 security/phase-b/preflight.py nexa | tee evidence/phase-b-preimages.json
+          python3 security/phase-b/apply_phase_b.py nexa
+      - name: Verify and apply Phase C on the successful Phase B source
+        run: |
+          python3 security/phase-c/preflight.py nexa | tee evidence/phase-c-preimages.json
+          python3 security/phase-c/apply_phase_c.py nexa
+      - name: Apply final RC to exact verified Build 245
+        run: |
+          python3 security/final-rc/preflight.py nexa | tee evidence/final-rc-preimages.json
+          python3 security/final-rc/apply_final_rc.py nexa
+      - name: Archive verified Build 246 for isolated in-place upgrade test
+        run: |
+          (cd nexa && zip -qr ../Nexa-Release-Remediation-Upgrade-Baseline.zip .)
+          sha256sum Nexa-Release-Remediation-Upgrade-Baseline.zip > evidence/upgrade-baseline.sha256
+      - name: Upload upgrade baseline
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Upgrade-Baseline
+          path: Nexa-Release-Remediation-Upgrade-Baseline.zip
+          if-no-files-found: error
+      - name: Apply remediation on exact verified Build 246
+        run: |
+          python3 security/release-remediation/preflight.py nexa | tee evidence/remediation-preimages.json
+          python3 security/release-remediation/apply_remediation.py nexa
+      - name: Save combined tested-source candidate
+        run: |
+          (cd nexa && zip -qr ../Nexa-Release-Remediation-Source.zip .)
+          sha256sum Nexa-Release-Remediation-Source.zip > evidence/candidate.sha256
+      - name: Upload candidate source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Source
+          path: Nexa-Release-Remediation-Source.zip
+          if-no-files-found: error
+      - name: Upload preparation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Preparation-Evidence
+          path: evidence/
+          if-no-files-found: warn
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Source
+      - run: mkdir nexa && unzip -q Nexa-Release-Remediation-Source.zip -d nexa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Run Phases A B C JVM and source contract checks
+        working-directory: nexa
+        run: |
+          bash tools/test_security_phase_a.sh
+          python3 tools/test_phase_a_contract.py
+          bash tools/test_security_phase_b.sh
+          python3 tools/test_phase_b_contract.py
+          bash tools/test_security_phase_c.sh
+          python3 tools/test_final_rc_contract.py
+          python3 tools/test_release_remediation_contract.py
+      - name: Build isolated non-debuggable release candidate and compile instrumentation
+        working-directory: nexa
+        run: gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleRelease assembleDebugAndroidTest
+      - name: Verify isolated package identity
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-release.apk
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging "$apk" > apk-badging.txt
+          head -1 apk-badging.txt > apk-identity.txt
+          grep -F "package: name='com.example.silenttimer.regression'" apk-identity.txt
+          grep -F "versionCode='247'" apk-identity.txt
+          grep -F "versionName='5.4.225'" apk-identity.txt
+          ! grep -F "application-debuggable" apk-badging.txt
+          sha256sum "$apk" > apk.sha256
+          "$aapt" dump permissions "$apk" > apk-permissions.txt
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          "$apksigner" verify --print-certs "$apk" > apk-signer.txt
+      - name: Upload the isolated APK and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-ISOLATED-RELEASE-APK
+          path: |
+            nexa/app/build/outputs/apk/release/app-release.apk
+            nexa/apk-identity.txt
+            nexa/apk.sha256
+            nexa/apk-permissions.txt
+            nexa/apk-signer.txt
+          if-no-files-found: error
+  regression:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Source
+      - run: mkdir nexa && unzip -q Nexa-Release-Remediation-Source.zip -d nexa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the complete Android 14 emulator regression suite (including Phases A, B and C)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true connectedDebugAndroidTest
+      - name: Upload regression reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Android-Regression-Reports
+          path: |
+            nexa/app/build/reports/androidTests/**
+            nexa/app/build/outputs/androidTest-results/**
+          if-no-files-found: warn
+  upgrade:
+    name: Upgrade Build 246 to 247 + recovery API ${{ matrix.api-level }}
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [26, 35]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Upgrade-Baseline
+      - run: |
+          mkdir nexa previous-rc
+          unzip -q Nexa-Release-Remediation-Source.zip -d nexa
+          unzip -q Nexa-Release-Remediation-Upgrade-Baseline.zip -d previous-rc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify in-place update and interrupted restore across process restart
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          working-directory: nexa
+          script: bash tools/run_release_remediation_upgrade.sh ../previous-rc
+      - name: Upload upgrade evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Upgrade-API-${{ matrix.api-level }}
+          path: nexa/upgrade-evidence/
+          if-no-files-found: warn
+  release-audit:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Source
+      - run: mkdir nexa && unzip -q Nexa-Release-Remediation-Source.zip -d nexa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Inventory release dependencies and run Android lint
+        working-directory: nexa
+        run: |
+          mkdir -p audit-evidence
+          set +e
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true :app:dependencies --configuration releaseRuntimeClasspath > audit-evidence/release-dependencies.txt 2>&1
+          echo $? > audit-evidence/dependencies-exit.txt
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true lintRelease > audit-evidence/lint-release.txt 2>&1
+          echo $? > audit-evidence/lint-exit.txt
+          cp -r app/build/reports/lint-results-release* audit-evidence/ 2>/dev/null || true
+          test "$(cat audit-evidence/dependencies-exit.txt)" = 0 && test "$(cat audit-evidence/lint-exit.txt)" = 0
+      - name: Upload lint and dependency audit even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Release-Remediation-Release-Audit
+          path: nexa/audit-evidence/
+          if-no-files-found: warn

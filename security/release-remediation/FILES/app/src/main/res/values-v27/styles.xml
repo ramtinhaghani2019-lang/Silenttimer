@@ -1,0 +1,6 @@
+<resources>
+    <style name="NexaObsidianTheme" parent="@style/NexaObsidianBase">
+        <item name="android:navigationBarDividerColor">#364B66</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>
