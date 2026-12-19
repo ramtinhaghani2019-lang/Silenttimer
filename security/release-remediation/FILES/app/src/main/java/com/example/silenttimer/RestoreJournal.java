@@ -47,7 +47,7 @@ final class RestoreJournal {
         return generator.generateKey();
     }
     private static void syncDir(Context c)throws Exception{
-        java.io.FileDescriptor fd=Os.open(c.getNoBackupFilesDir().getAbsolutePath(),OsConstants.O_RDONLY|OsConstants.O_DIRECTORY,0);
+        java.io.FileDescriptor fd=Os.open(c.getNoBackupFilesDir().getAbsolutePath(),OsConstants.O_RDONLY,0);
         try{Os.fsync(fd);}finally{Os.close(fd);}
     }
     private static void write(Context c,byte[] plain)throws Exception{

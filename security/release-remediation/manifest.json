@@ -47,7 +47,7 @@
   {
     "path": "app/src/main/java/com/example/silenttimer/RestoreJournal.java",
     "before": null,
-    "after": "449bea61696374b228d7e7faecc2c433a5b492b2f3b449c4d8ba3255b67243bf"
+    "after": "c27348a978a468dd314c9a11c418d1e9a019edf06b0504316ca7d8ddcf603c64"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
