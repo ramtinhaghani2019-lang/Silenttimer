@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Explicit include means all other domains/preferences are excluded. -->
+    <include domain="sharedpref" path="nexa_assets_ui.xml" />
+</full-backup-content>

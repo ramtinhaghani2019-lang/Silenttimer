@@ -1,0 +1,147 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "e560344b1d1e5ae80c22427065ea3d9f3b4d002a8c779a084abc188cf37ac1fe",
+    "after": "5a3e40dbeaac254f1027112314686d79b04a8ac3c5fafad0fa1b64ba1bbee705"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/SecurityHardeningPhaseCTest.java",
+    "before": null,
+    "after": "c8643815e716b2b6022b03cb79c28d956a769e0f83f0db2e4005f00d8a168d8f"
+  },
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "before": "30236b56b1c6296cfe88eec3b085e9babca200366d91834b2cfc95a54c8a5304",
+    "after": "cbfed6b1f28eb564123eec9a649f8957558523f261ef09deabc878c95be5bb81"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetReceiptOcr.java",
+    "before": "ce4fb2ed60dbd2b751f819a39e7798ee9eee7d138cc90c13e586dcc23efa7ba0",
+    "after": "3fb9943cd5a0b986a43a4defe98356003e27cfb2dc78af8b46ccd02119048a86"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AttachmentStore.java",
+    "before": "7c2aeabbd598672c4481be7b842f39a5fa62d0dac3344f7e36d4e7c73a870995",
+    "after": "71bcf754d755f6e0dab6a5b14c26420b5d562f5e1b8efb43e34e135e043980b3"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackgroundReliability.java",
+    "before": "6a4785a96d20a9228fee854b4062924d7f9acb4ab1f6f4ebcf0b7a25e0d2f3af",
+    "after": "a12637d1590c0e8e23d86cc8fabe19d417c6d6f07f686dbf3205af42b9332bb2"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/CallStateReceiver.java",
+    "before": "7d25e31078221f8de81d655fbdb59141aca7076c4146e852b750291874c38e82",
+    "after": "92e7a6135f66e9c02ffd8850a1059b1d8da46aeea1ba9654041acceb9716a2e8"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FileCenterActivity.java",
+    "before": "b99230c52df1fe11f7f715691377bbf6a8f101482e58d866e741f7e98e0be1c9",
+    "after": "8c91e1f3d964a273fc4619bc1056d1dbc8266999f8983f2815a83b7e9b10396a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaApplication.java",
+    "before": "5f14344a273c10b4fe1399c97480100dd270dbf1ddde8421e0f0de63938fc8ff",
+    "after": "a67a49239a441d28f0b7eac05f6d0812a1b5f8cdc0871ef7a82990c78b98e20d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaListActivity.java",
+    "before": "ce4016f990e9626dbdd88d4363fb80cf242ce6a847f5f1be45c3bba5db3d63d5",
+    "after": "50efc51e4d308aa89b8b3d9630dfa447c4232b69ec6142e904225d8435f1e954"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaNotificationEngine.java",
+    "before": "ae3df0c7dd3e22528bad2274f5f44cf52cc6e7c1ccee0ff40e1b2d9bd7c06099",
+    "after": "3740f7ee283049501683174fa9cd7aeec075a4f0a25be8afe291acaea24ce83a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "65d2499afe4eb35ef428ebd16e6dd8adbe4d81815f0763136de00616d8a5e81e",
+    "after": "d7da7c972e42f2dafe1ac17f0466b7f6e57d80bbe1c9df7a3ac73bc2527b3865"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaWidgetProvider.java",
+    "before": "28e6dff15797faa4d622adb46ef7bd16f4cdde0ca3dc5746c762fc088b630697",
+    "after": "5b1e04d2dbed288d398fa1f54f956e1837071179e96b97c8ce2736c4098fa464"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NotificationChannelHelper.java",
+    "before": "cbffc6aea2952c1cdde0cfddba55acf78827eb0bff5fd4ea1bf211f0ee2bbc50",
+    "after": "f976ac4c8d104fb0640be74bcbe4305600469c00f23d1a39bacc6d3fd3ebc076"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NotificationPrivacy.java",
+    "before": null,
+    "after": "7483093d9163da241538a9aef69d7dffc8e98f151306cf7fd12bfa117f23e453"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupPolicy.java",
+    "before": null,
+    "after": "8e4fce2f0ecc4b71f6f0561cef7af1799b9d131a519557c1f10ce97abd650717"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupUtil.java",
+    "before": null,
+    "after": "5262212a09045aedd4a270b0843b58deb475b0abf189993344d0aaa916c424be"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReminderScheduler.java",
+    "before": "5d2ce89305e47e3caeaf610e24f7e1538ed03f34c8f73a9dbfca47575a0bf51f",
+    "after": "addb593bc86457a9f06f5db23099a13c72dc3af52edefa3c4de1b52e74f478a1"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "abc1f165d8ddfc8d43ebaa4f93d66988d2d2dc3469b683306e33cba6c241144f",
+    "after": "c923b08e94a75e830a54a5841c3a32e51fc4cef48d2a2d78197e2efa94b27dde"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SmsEmergencyReceiver.java",
+    "before": "f7d99aafcdc28cc012b6da9d10fbbedc667f88b217a179999399f3e484a48a2e",
+    "after": "c69ce982628dac572cafa3e4cd2e3a3988c11ab8c7d2b123a7e1db063511ba7b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayNotificationManager.java",
+    "before": "628cba29b529ad6cb20f8b26f939c5960f596397d8116142856d8e03462ae03f",
+    "after": "7526dea0ad26c2052c56d8db6cf675b959e3d791a5f273694b0bc3bb95e303c0"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UserPresentReceiver.java",
+    "before": "7bb2ad37dccc64376e999bb49a5a2dab44eb701d3a80152473f7fa798223025c",
+    "after": "a1b76bd6e524ad49e34dc612fc7e7800e1743f6255a67fcd64c82cf0e57ba9d9"
+  },
+  {
+    "path": "app/src/main/res/xml/nexa_backup_rules.xml",
+    "before": null,
+    "after": "f7a950da22c429ad87d4c809e3e9a087ced54f9d493f7bdb2ffc21f1c114cd93"
+  },
+  {
+    "path": "app/src/main/res/xml/nexa_data_extraction_rules.xml",
+    "before": null,
+    "after": "06ab27cfca007b682a18ca64361f9dd5182211b55e05850b9f2886ffc7793591"
+  },
+  {
+    "path": "docs/NEXA_PHASE_C_PERMISSION_INVENTORY_FA.md",
+    "before": null,
+    "after": "03f4ba48a917d909993f844be8b5879d2b23f9059ceabf4c66ab3423834c1e0e"
+  },
+  {
+    "path": "tools/phase_c_upgrade/PhaseCUpgradeFixture.java",
+    "before": null,
+    "after": "76e48c83e3e4dbd0a6540c2ce2e9984646e1713bd45af9021118b37e78e9b029"
+  },
+  {
+    "path": "tools/run_phase_c_upgrade.sh",
+    "before": null,
+    "after": "557637ed75eeabf719772b93311fa32a3be7e8e0e5553d0f9c3db1d9927c5600"
+  },
+  {
+    "path": "tools/test_phase_c_contract.py",
+    "before": null,
+    "after": "446d4e814b819c483c15e277f6e0e56a9e3fc5ff6d9fcf3430355c52ec87ca94"
+  },
+  {
+    "path": "tools/test_security_phase_c.sh",
+    "before": null,
+    "after": "fdd6aaca2782b59b318cc5423e0dd4a97a93b531cd12b7a25a6b9fd8fa576084"
+  }
+]
