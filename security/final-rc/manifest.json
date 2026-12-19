@@ -1,0 +1,47 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "5a3e40dbeaac254f1027112314686d79b04a8ac3c5fafad0fa1b64ba1bbee705",
+    "after": "1bcd7bb49517636b0b1d2293f50404116e47ee8f38a0ef8dbe50756be75a48cb"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/SecurityHardeningFinalRCTest.java",
+    "before": null,
+    "after": "ecf3f30b85d750ed96efff46b95fe50ad9be82f7755b0eb120396812173ebc28"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "d7da7c972e42f2dafe1ac17f0466b7f6e57d80bbe1c9df7a3ac73bc2527b3865",
+    "after": "331cb3a3db3270cc813717cf166e1d5afa5104f162606c04ac52586738e226c0"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupSchema.java",
+    "before": null,
+    "after": "6665857ecbddb079e62252ff3cfe23b5c767b85b75f5d46ebebd1723c149d084"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupUtil.java",
+    "before": "5262212a09045aedd4a270b0843b58deb475b0abf189993344d0aaa916c424be",
+    "after": "96d766dac98a093215569e99f05f9910a5289b420f4ee4379012ae8daa440bfd"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "c923b08e94a75e830a54a5841c3a32e51fc4cef48d2a2d78197e2efa94b27dde",
+    "after": "7b3b37e40ce10e58700db4a01bcce46545fe16109452efcb22ac41ceee67e6db"
+  },
+  {
+    "path": "tools/final_rc_upgrade/FinalRCUpgradeFixture.java",
+    "before": null,
+    "after": "e1d5a13cf9ecedc0f3d77bb6bb268279d0f296c1605038fe7ead2695e9c04bb3"
+  },
+  {
+    "path": "tools/run_final_rc_upgrade.sh",
+    "before": null,
+    "after": "c5fd88abedf864f9035e545e213705bb323f0119061e4bed23d0ec5f2e3abd32"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": null,
+    "after": "2c4ed870b2392e2901ca0629eebacad03214643985cdd6e20ba2d79d8da1eaba"
+  }
+]
