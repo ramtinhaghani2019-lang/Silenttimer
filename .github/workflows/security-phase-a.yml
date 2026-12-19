@@ -1,0 +1,145 @@
+name: Nexa Security Phase A Validation
+on:
+  push:
+    branches: [security/phase-a-validation-20261219]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the exact repository ZIP and check signing material
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Nexa_Latest_GitHub_Ready.zip)" = 49256db2ec32a7a638d56e8b3cd888d6d87cc7d0
+          python3 tools/check_source_security.py
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          sha256sum Nexa_Latest_GitHub_Ready.zip > evidence/original.sha256
+          unzip -tq Nexa_Latest_GitHub_Ready.zip
+      - name: Preserve exact baseline for reconciliation
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Phase-A-Exact-Baseline
+          path: |
+            Nexa_Latest_GitHub_Ready.zip
+            evidence/original.sha256
+            evidence/commit.txt
+          if-no-files-found: error
+      - name: Extract and validate existing PIN and UX patches
+        run: |
+          set -euo pipefail
+          mkdir nexa
+          unzip -q Nexa_Latest_GitHub_Ready.zip -d nexa
+          (cd nexa && python3 ../tools/patch_assets_pin_guard.py && python3 ../tools/check_assets_pin_guard.py)
+          python3 tools/preflight_ux.py nexa
+          (cd nexa && python3 ../tools/patch_ux_first_pass.py && python3 ../tools/check_ux_first_pass.py)
+      - name: Compare every Phase A input against its verified hash
+        run: |
+          python3 security/phase-a/preflight.py nexa | tee evidence/preimages.json
+      - name: Apply Phase A only when all input hashes match
+        run: python3 security/phase-a/apply_phase_a.py nexa
+      - name: Save combined tested-source candidate
+        run: |
+          (cd nexa && zip -qr ../Nexa-Phase-A-Source.zip .)
+          sha256sum Nexa-Phase-A-Source.zip > evidence/candidate.sha256
+      - name: Upload candidate source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Phase-A-Source
+          path: Nexa-Phase-A-Source.zip
+          if-no-files-found: error
+      - name: Upload preparation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Phase-A-Preparation-Evidence
+          path: evidence/
+          if-no-files-found: warn
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Phase-A-Source
+      - run: mkdir nexa && unzip -q Nexa-Phase-A-Source.zip -d nexa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Run Phase A JVM and source contract checks
+        working-directory: nexa
+        run: |
+          bash tools/test_security_phase_a.sh
+          python3 tools/test_phase_a_contract.py
+      - name: Build isolated debug app and compile instrumentation
+        working-directory: nexa
+        run: gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleDebug assembleDebugAndroidTest
+      - name: Verify isolated package identity
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging "$apk" > apk-badging.txt
+          head -1 apk-badging.txt > apk-identity.txt
+          grep -F "package: name='com.example.silenttimer.regression'" apk-identity.txt
+          sha256sum "$apk" > apk.sha256
+      - name: Upload the isolated APK and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Phase-A-ISOLATED-TEST-APK
+          path: |
+            nexa/app/build/outputs/apk/debug/app-debug.apk
+            nexa/apk-identity.txt
+            nexa/apk.sha256
+          if-no-files-found: error
+  regression:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-Phase-A-Source
+      - run: mkdir nexa && unzip -q Nexa-Phase-A-Source.zip -d nexa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the complete Android 14 emulator regression suite (including Phase A)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true connectedDebugAndroidTest
+      - name: Upload regression reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Phase-A-Android-Regression-Reports
+          path: |
+            nexa/app/build/reports/androidTests/**
+            nexa/app/build/outputs/androidTest-results/**
+          if-no-files-found: warn

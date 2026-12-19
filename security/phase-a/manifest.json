@@ -1,0 +1,82 @@
+[
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/SecurityHardeningPhaseATest.java",
+    "before": null,
+    "after": "6816ce01f89259bc8f188bfdaf85bfa47254cd5a132c21ec37ec8add3caedab0"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AccountSetupActivity.java",
+    "before": "a7bbadb513e65de2300f4fd8ce28e7e345d990bcdd63bfc4a5b67331ac3c7ace",
+    "after": "260b57a86eed5f376e4f99d89149eacd2b88f77cdd09f2563d2fba4d8b71342f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "72f0a5c9955e35cf30ac1af1d8d2375f9de50042d6109d4d3a48bd3fb878b61d",
+    "after": "4ff7ad0641c54a4adaf9d2c3ea72062317fd472adb0abb22c2c173162b769031"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SecurityActivity.java",
+    "before": "582fe2e0fef36faf21e27bb4e193bcadac213d60f0a3aa9951bb0f67097ce432",
+    "after": "8132fca810a1cf3504fadc5e9bed5842141793acb3f1888d2f98fc5a1cef0009"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "f3ba0c976c31f3c81cb5053b87b0ffc484ed99b4c2fce00c953b696d48c4c0b4",
+    "after": "20458dad7ea09e6390ba94a6b497da0df3f803f4d4ce2d8ac03ce7d84b20b38a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UnlockActivity.java",
+    "before": "aaf7d95ec6bcb08cfb77d72c79f16452f5c74d61617e4b409e7f0cfd84a4766e",
+    "after": "3c7f617754f4e011777805df8eb90a038395bf5e3d002593210c7e5fe58cad8b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VaultActivity.java",
+    "before": "c538f879994c4e6450efeaafbd85f1280555ba5c2f9a90e0238ba723900a2095",
+    "after": "cda43c8b1adb3f5fab5670c6babce128597dbf4211433953efdcff32eb4977c7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VaultBackupUtil.java",
+    "before": "a8fc54853a1fe6058457b336b8e1483c9147460d8f8a461c0c30cb765992e4be",
+    "after": "773472a1d87186502fedb19183fa8ab4ca5de8224668c8ebb827a9afebb90855"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VaultCrypto.java",
+    "before": "0c0fbdbc1e336b60e0fe1b1fafe6507e40b61afd1af256e5f14dc7a3f8e29469",
+    "after": "051c9daf1ac168f6ae75f7927e0851704484781ff8ff5fcf47dcb834380e7748"
+  },
+  {
+    "path": "tools/phase_a_jvm/ParseJava.java",
+    "before": null,
+    "after": "9cf5bc45f0adfda6ac7a07fea8a0b2aee6ccdfe712abc6d01394abcb84a871d8"
+  },
+  {
+    "path": "tools/phase_a_jvm/android/security/keystore/KeyGenParameterSpec.java",
+    "before": null,
+    "after": "dab5c2c0886f318342681f0a62f9b0c3d8c65c3396cfab15a21b754c2debdc4e"
+  },
+  {
+    "path": "tools/phase_a_jvm/android/security/keystore/KeyProperties.java",
+    "before": null,
+    "after": "0878134bfa45c1d702062202470efe76d7b2c9902adee1544a3507954d8a847a"
+  },
+  {
+    "path": "tools/phase_a_jvm/android/util/Base64.java",
+    "before": null,
+    "after": "80674ee68596617167ce12dac4210a38b67de097aa140348002b3747e8a26ee3"
+  },
+  {
+    "path": "tools/phase_a_jvm/com/example/silenttimer/CryptoSmoke.java",
+    "before": null,
+    "after": "6eff39a0a5f77744291335f739a23a55d5569088a3a70edfc4abc9a3febb00a7"
+  },
+  {
+    "path": "tools/test_phase_a_contract.py",
+    "before": null,
+    "after": "92f48555ad174cab6d8ebacd8216998636f26f5b9fcbc8468dec3148cb40c0e7"
+  },
+  {
+    "path": "tools/test_security_phase_a.sh",
+    "before": null,
+    "after": "fc1d806f967413100ba65c7d135561f7644129be5c218a027160ff27aff36ee3"
+  }
+]
