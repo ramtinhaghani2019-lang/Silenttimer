@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify and replace just four libpngx binaries; no network or fallback."""
-import hashlib,json,pathlib,re,subprocess,sys,tempfile,zipfile
+import copy,hashlib,json,pathlib,re,subprocess,sys,tempfile,zipfile
 original,new,bin_dir,license_path,out=map(pathlib.Path,sys.argv[1:6])
 commit=sys.argv[6]
 assert commit=='cd952f49f95bb27154ae77dbb103032d95f6e580'
@@ -53,7 +53,7 @@ with tempfile.TemporaryDirectory() as t,zipfile.ZipFile(original) as src:
     assert notice not in names
     with zipfile.ZipFile(dest,'w') as target:
         for info in src.infolist():
-            target.writestr(info,replace.get(info.filename,src.read(info.filename)))
+            target.writestr(copy.copy(info),replace.get(info.filename,src.read(info.filename)))
         target.writestr(notice,license_path.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(dest) as target:
         assert set(target.namelist())==set(names)|{notice}

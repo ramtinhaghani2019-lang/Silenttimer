@@ -22,7 +22,7 @@
   {
     "path": "tools/ocr_native/repack.py",
     "before": null,
-    "after": "a6dc7251352d2250838fc2cf4a8f1de8fc03f6e017a6baf93473a1cb34ff7afc"
+    "after": "f1f58d6a654bde6cd75f5f2d79a54f3bb82f34f23e4ebc174c33bde6b5a3cd52"
   },
   {
     "path": "tools/ocr_native/resolve/build.gradle",
