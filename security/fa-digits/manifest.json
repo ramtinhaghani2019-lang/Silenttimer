@@ -1,0 +1,42 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "b212fa5290994937f740d78491fe24c3aee21dced5666382286f6efa524c6969",
+    "after": "5bbba8aaa39f45a757691c62b07bb646157861b76b04c41b03bd556bc3854d50"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PersianIntegerReaderTest.java",
+    "before": null,
+    "after": "07298d95bf485a3c7119de6027f3cfe9c609f86adfa0cddbfacda0e38fbc5dc5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetReceiptOcr.java",
+    "before": "3fb9943cd5a0b986a43a4defe98356003e27cfb2dc78af8b46ccd02119048a86",
+    "after": "abb49051d74dbbd5df46126f4edc853f5f5bfe2390ddedea9fcf3b3ed05eb941"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersianIntegerReader.java",
+    "before": null,
+    "after": "172a2b7aedd2c86e0ebb3aa47c7e60ad136e6147b6c2f6e6f78194c7e7610b2b"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "af14fbb7b757d171176b5bd3e2a698b9c1f7437b6efb2b9412e3a6844a2bd6e5",
+    "after": "c646367585f72837da4faeb68dd585f50dfa8c7fb04cad463de7f9504db36f51"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "3d30eab01aef8bf549e5adaf39cbafbfbcc176b401c2f6409a213ed64725798d",
+    "after": "a01a09300bbc1464b06582d58afa5e59ff5cc3e95db83384b8db93c5371f3d9f"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "195756729ce2dccefee6ef2281f393bf73107074a2cc2bcbc87770c5c6a31796",
+    "after": "ce7e4e82619eae907f6cf64f5490da438ed5357fc4520d693bf5b04efa7c68c0"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "943964a88b83cfca597cc88f9fdce28a70b3b9a665a0440a4a1fe7d1b291b107",
+    "after": "a1c27d77cd802e532491a661ce448c09830943c023c631ac918050db2e6051cd"
+  }
+]
