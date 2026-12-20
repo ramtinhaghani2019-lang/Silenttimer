@@ -1,0 +1,42 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "5bbba8aaa39f45a757691c62b07bb646157861b76b04c41b03bd556bc3854d50",
+    "after": "5cb97418bba509c0eaca9d4acf106c075d779d5388f68732e7ab73e3d3b6dadd"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PersianCellTest.java",
+    "before": null,
+    "after": "4099ecbb400eab64d3fc8ee229c74d8a43dc703bd27bb756d8bddc63ba56ba0c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetReceiptOcr.java",
+    "before": "abb49051d74dbbd5df46126f4edc853f5f5bfe2390ddedea9fcf3b3ed05eb941",
+    "after": "3c44ebc78341706026c66cba7efa8e67a43bd45266631f3f09fdceefed0bc3c5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersianIntegerReader.java",
+    "before": "172a2b7aedd2c86e0ebb3aa47c7e60ad136e6147b6c2f6e6f78194c7e7610b2b",
+    "after": "ee3df7b5f914fda5f77a9ac06a24428751987ac09d279a3459d060abad79ee51"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "c646367585f72837da4faeb68dd585f50dfa8c7fb04cad463de7f9504db36f51",
+    "after": "2e856cae71f4894a73a599dbe125f4e16396c5ba15f80516ff9ceb01106d39b8"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "a01a09300bbc1464b06582d58afa5e59ff5cc3e95db83384b8db93c5371f3d9f",
+    "after": "c7e416c4461ed19595bfa7f23e05c33fca4254c2b7cb1fe5749f575b19d52edc"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "ce7e4e82619eae907f6cf64f5490da438ed5357fc4520d693bf5b04efa7c68c0",
+    "after": "203c83f5b7c7cee084db40121c0f2b7cb8fd925f3996630d05d7508c501b9c89"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "a1c27d77cd802e532491a661ce448c09830943c023c631ac918050db2e6051cd",
+    "after": "ab430a778e71d450582f6e17c5af38febc000a74e2c28927747b5d15ecda2c5f"
+  }
+]
