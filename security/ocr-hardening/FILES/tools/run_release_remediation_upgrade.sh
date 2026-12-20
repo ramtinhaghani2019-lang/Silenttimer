@@ -38,9 +38,13 @@ adb shell am instrument -w -e class com.example.silenttimer.ReleaseRemediationUp
 grep -F 'OK (1 test)' upgrade-evidence/verify.txt
 adb shell am instrument -w -e class com.example.silenttimer.OcrNativeParityTest com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee upgrade-evidence/ocr-candidate.txt
 grep -F 'OK (1 test)' upgrade-evidence/ocr-candidate.txt
-grep '^INSTRUMENTATION_STATUS: nexa_ocr_' upgrade-evidence/ocr-baseline.txt | sort > upgrade-evidence/ocr-baseline-values.txt
-grep '^INSTRUMENTATION_STATUS: nexa_ocr_' upgrade-evidence/ocr-candidate.txt | sort > upgrade-evidence/ocr-candidate-values.txt
+sed -n 's/^.*INSTRUMENTATION_STATUS: \(nexa_ocr_[a-z]*=.*\)$/INSTRUMENTATION_STATUS: \1/p' upgrade-evidence/ocr-baseline.txt | sort > upgrade-evidence/ocr-baseline-values.txt
+sed -n 's/^.*INSTRUMENTATION_STATUS: \(nexa_ocr_[a-z]*=.*\)$/INSTRUMENTATION_STATUS: \1/p' upgrade-evidence/ocr-candidate.txt | sort > upgrade-evidence/ocr-candidate-values.txt
 test "$(wc -l < upgrade-evidence/ocr-baseline-values.txt)" -eq 3
+test "$(wc -l < upgrade-evidence/ocr-candidate-values.txt)" -eq 3
+for key in english persian png; do
+    test "$(grep -c "^INSTRUMENTATION_STATUS: nexa_ocr_${key}=" upgrade-evidence/ocr-baseline-values.txt)" -eq 1
+done
 diff -u upgrade-evidence/ocr-baseline-values.txt upgrade-evidence/ocr-candidate-values.txt | tee upgrade-evidence/ocr-parity-diff.txt
 echo 'PASS synthetic OCR parity across same emulator and PNG decoder smoke test' | tee upgrade-evidence/ocr-parity-result.txt
 echo 'PASS in-place install + same signing certificate + synthetic PIN, recovery, Keystore Vault, reminders, preferences, media and limiter preserved' | tee upgrade-evidence/result.txt

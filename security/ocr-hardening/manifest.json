@@ -47,7 +47,7 @@
   {
     "path": "tools/run_release_remediation_upgrade.sh",
     "before": "670a0f02063e74c2d0ff7a94072257d2d97a0ae157df8b98b0bb33a0b00e2146",
-    "after": "d399d69e308c6ebbc53f89828bee4d0bd70ea5ab02c3fa0185c114b428aaa96c"
+    "after": "3d30eab01aef8bf549e5adaf39cbafbfbcc176b401c2f6409a213ed64725798d"
   },
   {
     "path": "tools/test_final_rc_contract.py",
