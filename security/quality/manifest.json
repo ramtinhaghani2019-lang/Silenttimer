@@ -1,0 +1,52 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "5cb97418bba509c0eaca9d4acf106c075d779d5388f68732e7ab73e3d3b6dadd",
+    "after": "ecd046d60d69f12cee54b488eb3328e8a32cd50bbb88d32416be985613dec5e6"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/ReceiptQualityTest.java",
+    "before": null,
+    "after": "cef998b8586dc566bd5f9a6da447e109968147586a6bd01a6ef1d278e135fcb8"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetReceiptOcr.java",
+    "before": "3c44ebc78341706026c66cba7efa8e67a43bd45266631f3f09fdceefed0bc3c5",
+    "after": "0db3f5d58ba8d9402eb394cb34edde0ce5c828d5eb1d332dcac8d871df38399a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetReceiptParser.java",
+    "before": "8366ca2fc1a5f52deeb1a8361a6809b898dd839488473a748b6eb61b2368d94b",
+    "after": "138047fe721c3dff28de34f07a8c023ca3b84025441f26d62a22f217ad5700b5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "a7593446491d588a83758c55d55c880e4be6de5d5da9572f69aa6e5816bd07f9",
+    "after": "7aea72d66b963efa8b7fcfd9e283819a8c62341ba7d220b78a095babbb1d8b3a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReceiptQuality.java",
+    "before": null,
+    "after": "1839fab0d21635a588fb66830dc5da427e240085e21aeeee248dd8654ce9ec8f"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "2e856cae71f4894a73a599dbe125f4e16396c5ba15f80516ff9ceb01106d39b8",
+    "after": "0742b6d10e2b03f19650760580aa51b95f8bc6ebd657c0400e82b4b9ab8d03de"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "c7e416c4461ed19595bfa7f23e05c33fca4254c2b7cb1fe5749f575b19d52edc",
+    "after": "937bf90e4c7cca000cd799bb301b20bf1e3a492decd4b1012239101132d9eee7"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "203c83f5b7c7cee084db40121c0f2b7cb8fd925f3996630d05d7508c501b9c89",
+    "after": "ade94aaecd57f9a8f6597e0746ebca8a4722876c1003a40e59c587407289a6f0"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "ab430a778e71d450582f6e17c5af38febc000a74e2c28927747b5d15ecda2c5f",
+    "after": "cea34974f4ecf4a5d090715718cbe91353c70fe275fc7a3784943cab5c028087"
+  }
+]
