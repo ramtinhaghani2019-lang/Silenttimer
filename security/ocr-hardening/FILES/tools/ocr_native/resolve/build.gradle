@@ -1,0 +1,7 @@
+repositories { google(); mavenCentral(); maven { url 'https://jitpack.io' } }
+configurations { original { transitive = false } }
+dependencies { original 'cz.adaptech.tesseract4android:tesseract4android:4.9.0@aar' }
+tasks.register('copyOriginal', Copy) {
+    from configurations.original
+    into layout.buildDirectory.dir('original')
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "085aefc41a2dd365a8ddff42e9147af23c64c29946dc43d18d5059117e785a71",
+    "after": "b212fa5290994937f740d78491fe24c3aee21dced5666382286f6efa524c6969"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/OcrNativeParityTest.java",
+    "before": null,
+    "after": "bfd4c5f375015606192a06aac76a1d9ac3fdcb96550bab07e4f0ad429c29bfa7"
+  },
+  {
+    "path": "tools/ocr_native/baseline-sha256.json",
+    "before": null,
+    "after": "11a5abb6bb2ed9137412e195501eb2cb3575803ba60e8963f2e37ae441259903"
+  },
+  {
+    "path": "tools/ocr_native/prepare.sh",
+    "before": null,
+    "after": "20a8e95dcc7f520d1e7d71b35ba515d0f2d1011887e08847f07e67796500f53a"
+  },
+  {
+    "path": "tools/ocr_native/repack.py",
+    "before": null,
+    "after": "a6dc7251352d2250838fc2cf4a8f1de8fc03f6e017a6baf93473a1cb34ff7afc"
+  },
+  {
+    "path": "tools/ocr_native/resolve/build.gradle",
+    "before": null,
+    "after": "b506a393e6da0282db440b14a40fa404daabbbf2dc5f386eca0c02e4d3739503"
+  },
+  {
+    "path": "tools/ocr_native/resolve/settings.gradle",
+    "before": null,
+    "after": "3e7d987775b122cd186dfb6fd0af7b128fcc409301afa44510581fdb6bbd3655"
+  },
+  {
+    "path": "tools/ocr_native/verify_apk.py",
+    "before": null,
+    "after": "0ee3a9dc465aed78fa0d99b990367de60fbc1054764b1c5826029bc405355a5f"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "1b1085e2960268db7fd700bb08928f957cfd24eee53040e1a2bf1d177628df1f",
+    "after": "af14fbb7b757d171176b5bd3e2a698b9c1f7437b6efb2b9412e3a6844a2bd6e5"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "670a0f02063e74c2d0ff7a94072257d2d97a0ae157df8b98b0bb33a0b00e2146",
+    "after": "d399d69e308c6ebbc53f89828bee4d0bd70ea5ab02c3fa0185c114b428aaa96c"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "6c5c39e2361a10e72a12e69f5840bfe796b1924410d8079a58c1f3a428cfc4b9",
+    "after": "195756729ce2dccefee6ef2281f393bf73107074a2cc2bcbc87770c5c6a31796"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "6c1c0fa87e1ef18dc612eda2660e4ed43f31af8bf6460162bbf80e5551c14b11",
+    "after": "943964a88b83cfca597cc88f9fdce28a70b3b9a665a0440a4a1fe7d1b291b107"
+  }
+]
