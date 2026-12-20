@@ -17,7 +17,7 @@
   {
     "path": "app/src/main/java/com/example/silenttimer/PersianIntegerReader.java",
     "before": "172a2b7aedd2c86e0ebb3aa47c7e60ad136e6147b6c2f6e6f78194c7e7610b2b",
-    "after": "ee3df7b5f914fda5f77a9ac06a24428751987ac09d279a3459d060abad79ee51"
+    "after": "0f266e0edb925beb4667cd64225a985e09e85714c5a1c7fafb9d414d03fdd7d7"
   },
   {
     "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",

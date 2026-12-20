@@ -39,7 +39,7 @@ final class PersianIntegerReader {
                 low=Math.min(low,v);high=Math.max(high,v);
             }
             if(high-low<32||high<170)return out;
-            int cutoff=(low+high)/2;
+            int cutoff=low+(high-low)*155/255;
             for(int i=0;i<px.length;i++){
                 int p=px[i];
                 px[i]=(Color.red(p)*3+Color.green(p)*6+Color.blue(p))/10<cutoff?Color.BLACK:Color.WHITE;
@@ -53,7 +53,7 @@ final class PersianIntegerReader {
             }
             if(used && start<0)start=x;
             if(!used && start>=0){
-                if(start==0||x==w||top==0||bottom==h||out.size()>=20)return new ArrayList<>();
+                if(start==0||x==w||top==0||bottom==h||out.size()>=(adaptive?20:15))return new ArrayList<>();
                 out.add(new Glyph(px,w,start,x,top,bottom));
                 start=-1;top=h;bottom=0;
             }
@@ -125,13 +125,29 @@ final class PersianIntegerReader {
     static String readCell(Bitmap image,String kind){
         List<Glyph> cells=split(image,true);
         if(cells.size()<3)return "";
-        int height=0,base=0;
-        for(Glyph g:cells)if(g.height>height){height=g.height;base=g.top+g.height;}
+        // Infer the baseline and scale from the best matching tall digit.
+        // The tallest glyph is not necessarily a one and can have a descender.
+        int height=0;
+        for(Glyph g:cells)height=Math.max(height,g.height);
         if(height<18)return "";
+        double anchor=3,scale=0,base=0;
+        for(Glyph g:cells)if(g.height>=height*.85){
+            for(Glyph[] set:Templates.digits)for(int i=1;i<10;i++){
+                Glyph ref=set[i];
+                if(ref==null)continue;
+                double cost=g.distance(ref);
+                if(cost<anchor){
+                    anchor=cost;
+                    scale=g.height/(double)ref.height;
+                    base=g.top+(145-ref.top)*scale;
+                }
+            }
+        }
+        if(anchor>.21)return "";
         StringBuilder token=new StringBuilder();
         int last=-1;
         for(Glyph g:cells){
-            if(g.width<2||g.height<2||last>=0&&g.left-last>height*.70)return "";
+            if(g.width<2||g.height<2||last>=0&&g.left-last>height*.95)return "";
             last=g.left+g.width;
             double best=3,second=3;
             char winner='?';
@@ -143,7 +159,7 @@ final class PersianIntegerReader {
                 if(set[1]==null)continue;
                 for(int k=0;k<set.length;k++){
                     Glyph ref=set[k];if(ref==null)continue;
-                    double scale=height/(double)set[1].height;
+
                     double dy=Math.abs((base-g.top-g.height)-(145-ref.top-ref.height)*scale)/height;
                     double size=Math.abs(g.height-ref.height*scale)/height;
                     if(dy>.19||size>.21)continue;
