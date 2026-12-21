@@ -1,0 +1,57 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "5c0e1e0d1a6bdb0107a1b1edbf281d51bba66528a840bb638494f0bafbef8c9b",
+    "after": "60214e8deba9702ad98e3826d8f4ef1e01dfd8f274afba1292df39f95809a9eb"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PilotTransferTest.java",
+    "before": null,
+    "after": "3dc94e88c0bff4f21f67ed1c9fe3462fe9c0a4136661be3a7cd8c958d57186ba"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "4cd8737bb55841255bb6b9235b8e0434fbf4601ed6e312116651a41ed53f58af",
+    "after": "0c048efca5c54aca3fc569af8a79b755458883b653cc5fba6011296c7ac450f4"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PilotTransfer.java",
+    "before": null,
+    "after": "771c767cfdd0992843bbf5345649b786e21139b073fe149e3b7efe846748772f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "885a19886acc505d4b56dd485742426487f4d7f718575d6d15bb3b9e0a513c4d",
+    "after": "eecee535e114c8f1e4014e42c8c7ec302b94ebcf3f8ac851da733f7984d9a457"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "04efab4e9d4550b821e1ed88ab36676d828a9f1dcd45e0e065be204fcb642135",
+    "after": "53f2436371185e550ebf00aeda3d1045a7e093d317ebc944cd4af0214a934544"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": null,
+    "after": "104959a6d879ecf1e3b5a6d86aeb92b80e245e500983b4850f232325ef58e4ea"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "77651a1306f72cb9d55141adc7bcfcbbde1a0a4accb23b768b65a6697dbf96ea",
+    "after": "614ffa5560ec6368338c2dfda7d77073c415be4a49ca6a19ab920bea6a910612"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "edbd24c30b4a53461ae9bd8b2c4b235310fb436388636830002e6ed006c86115",
+    "after": "6c8853d6bbaa3913d81aca05648666d4e24ffbcb7c7808b6f1ab3b26378d5b99"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "77109fe566ddd8c95a15310864cc8dc8786342b597d96d46cfd46a045d0c3c3b",
+    "after": "d8e15d3e2af60761b7f0a5ac5a0ffd273d1795b165e30904d7751b0f462e936d"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "4c7eb212aa4bc2a2fe0d55cb01dd92e6e01067a9b1d9498935b74fc188737205",
+    "after": "c06dfcde395ac60ad1822fffa5e38718f10351b6e35017b892eda99c6e24f350"
+  }
+]
