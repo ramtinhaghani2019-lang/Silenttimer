@@ -1,0 +1,57 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "91bf3ce7b0a92303f0c1672a37262a9cde096c32b46a81341fd28d3f34325bb7",
+    "after": "d4445ce4b52d4147e4ba58d9e98d3a4174a2eb3fa6fafff75fe6441debb125e8"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/HealthDashboardTest.java",
+    "before": null,
+    "after": "da6d9ee7074806fdd424d33b6439e1b8f86be42e54742760f4fdd84e02e8b0b0"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/HealthDashboard.java",
+    "before": null,
+    "after": "e256409887ffb0e94b238c98df1a43c55051c005c73cf41a52a3e978c7443523"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "3c73cad85b5b3b1d610e03701d92fa33a19865b4ab31667c3a439e872f5a2e96",
+    "after": "bce97902461d33889bdf57a6a8cdb20d29a888487683ee49bd089ebfde6bbf6c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsDirectory.java",
+    "before": "5e10236c4c5cdf0f15b8a02bc5d21dc66316b30a2a06d4a811cfc40c74bd7a82",
+    "after": "799add23178c284b2148c15b94a47880b3a6a54be29a99b22decd085797ceb48"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "0679b8147504c17c489ce0ecb5d51eedd9d1d25905ced3b536ba3664e5aa41eb",
+    "after": "f1cda51d80ffce074c974277565073009949a945d4edc3d658433a4ddf6e04e5"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "13eb13eb3e0a003c9f7a9bb62c9d62e129fc1a98265a5ac4290a21c9b203e125",
+    "after": "60eea57f343a0be45e831e95ee0d1ef8dabe8e7e707fd7a69579196d0ae2d8a5"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "2f5286c68f2bd9741320804124b6a83872eaa3cdf8a3dffc51ad6d24e2bc6072",
+    "after": "aca9cf4f12f01aeb5de9e9843a6241175dc61398a17c22f8fe79fe25687099ab"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "f83c9b6b08f9216dcaf5d6100bc48f6721ccbe4e98edb3e600929cf2e18dc6da",
+    "after": "4c75526a3e2258da07db9dcc5fc0b387b38fac48bfd376ab66dcef3d2f55a3d6"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "30cbb967725f5a48434790e2c56db8b3137a095406d72ea44cdb8e668230c62b",
+    "after": "f9a5b55849d487b9e9fdab7c6d6bb8e5dd23fba67105649badc7d64e8f3bffe0"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "3b119b82a43c4628d65aa65c8155df5c5e5cf5a580ca91732ab9fd7a92784e46",
+    "after": "1eea299804d0ae384f4ce99cd3d8ef57753334adf4a42d34c413d10a7c3d3cff"
+  }
+]
