@@ -1,0 +1,67 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "b33ca8bea244c9b0455195a8da861dc4be5ff3594d7287bb92b6e38dc1d97ee3",
+    "after": "91bf3ce7b0a92303f0c1672a37262a9cde096c32b46a81341fd28d3f34325bb7"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/BackupScheduleTest.java",
+    "before": null,
+    "after": "782092b9a1f916eee72b474e73268e3752d1c80278de2960c25e0e74fee65f24"
+  },
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "before": "ed5712ca1bdd4583c73f81e06b5a7b3cb848ba533f1fa902f9ac87b9a99a0d55",
+    "after": "0cd1c3071970b58368f18eb5bfc19d31785b7b72f9b20890020914b906493c2e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupReminderJob.java",
+    "before": null,
+    "after": "36c17f1597f914664be972793d615136fb15ea7e6e3616f31f0bdc655ca9f651"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupSchedule.java",
+    "before": null,
+    "after": "88e68fe06cab6b3817e72c88713ac545440bc2a05d3443cb3eb893753580ba8f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaApplication.java",
+    "before": "e1b6750539f184fdc9db29efcd43371cf22613ab5e2768702357631f68474df6",
+    "after": "f0b7de6ab65c24da3dde9480f171d13d44a0c7c8b2949dc40cddcdf11c9244b6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "8a6e8a016d92d458de93c04f6252e77928881d2bdbb3ad3dc522a161efa8c765",
+    "after": "3c73cad85b5b3b1d610e03701d92fa33a19865b4ab31667c3a439e872f5a2e96"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "41699adaa0acf855475ac7f4200efb305c49d26c6753e46cdf0dc86558bceb11",
+    "after": "0679b8147504c17c489ce0ecb5d51eedd9d1d25905ced3b536ba3664e5aa41eb"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "2eec9692bb80a7ce7868c5ccaf3db02c2566b0a590493c939f2196e1221a47f4",
+    "after": "13eb13eb3e0a003c9f7a9bb62c9d62e129fc1a98265a5ac4290a21c9b203e125"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "396e1393cd2acc834d564434066f2efb0bb697063e9d62969a6518fdf9a0e5a9",
+    "after": "2f5286c68f2bd9741320804124b6a83872eaa3cdf8a3dffc51ad6d24e2bc6072"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "02ac168c1e51df4d7360fba4cc74e52841b4dc992ee0627835b08214032d83b2",
+    "after": "f83c9b6b08f9216dcaf5d6100bc48f6721ccbe4e98edb3e600929cf2e18dc6da"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "f7b04a7805f01448b2e78ad1fffa2d40b764fc7588682a961db53cee5bed418b",
+    "after": "30cbb967725f5a48434790e2c56db8b3137a095406d72ea44cdb8e668230c62b"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "93aa24fc000b80ba1938646616a123028b82a8d72ec71919cc7e069f5b2d26bf",
+    "after": "3b119b82a43c4628d65aa65c8155df5c5e5cf5a580ca91732ab9fd7a92784e46"
+  }
+]
