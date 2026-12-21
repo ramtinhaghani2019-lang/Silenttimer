@@ -1,0 +1,47 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "ecd046d60d69f12cee54b488eb3328e8a32cd50bbb88d32416be985613dec5e6",
+    "after": "abe232906b6e04d8f05d4c841cca20810218f10e56f05f749d573849207346df"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/ReceiptReviewTest.java",
+    "before": null,
+    "after": "ba3dcfa5ff4a8ecd395cdf2ba60bd9476227a76a88beac4e1f890f4df2ae1f16"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetReceiptOcr.java",
+    "before": "0db3f5d58ba8d9402eb394cb34edde0ce5c828d5eb1d332dcac8d871df38399a",
+    "after": "3b6502306712f078d6be108f7aabb4686f8156d15cd94ddf185e05928cef50fa"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "7aea72d66b963efa8b7fcfd9e283819a8c62341ba7d220b78a095babbb1d8b3a",
+    "after": "94fd1cb12086e0d7c0602b17156507882481cb613d8fcf417d600e69cb9ed643"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReceiptReview.java",
+    "before": null,
+    "after": "772e642fd29aec4bd429d6ea03fbc3a69456b545387eea58670867181fdb7f96"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "0742b6d10e2b03f19650760580aa51b95f8bc6ebd657c0400e82b4b9ab8d03de",
+    "after": "889cc3347e0447ad0cf3875ffabd24e4da115bb05c63377377f09cd26d08a5dd"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "937bf90e4c7cca000cd799bb301b20bf1e3a492decd4b1012239101132d9eee7",
+    "after": "80647253c0e83ce4996694f286024775dfa68813e762596cef74cd9b194b9895"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "ade94aaecd57f9a8f6597e0746ebca8a4722876c1003a40e59c587407289a6f0",
+    "after": "ee9227f6771135b8b1aa5174d8e1a6eacc65106ebca6bf8b2779f16dfc8fead9"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "cea34974f4ecf4a5d090715718cbe91353c70fe275fc7a3784943cab5c028087",
+    "after": "4af0573444a3c45753c0af46f1cc2d08786e1443c71b12b1714f2ced56ce6e92"
+  }
+]
