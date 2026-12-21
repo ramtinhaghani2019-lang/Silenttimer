@@ -1,0 +1,42 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "0356f50978ec3dc75859c87d2b4c9078994fbfb242ee76c25d34423451fcbd17",
+    "after": "5c0e1e0d1a6bdb0107a1b1edbf281d51bba66528a840bb638494f0bafbef8c9b"
+  },
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "before": "08a10a20734a6edb6a0139bdb69c58160a1977f89abcec9fd356053267181acc",
+    "after": "ed5712ca1bdd4583c73f81e06b5a7b3cb848ba533f1fa902f9ac87b9a99a0d55"
+  },
+  {
+    "path": "tools/pilot_sign.py",
+    "before": null,
+    "after": "b3e9cc44662db3a113e414217a5817c1c8de8db1dd231b50a994eabccb546cde"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "a38b574bbef10c4f7c8161daaa21c72db1518640871d79d70dd140ffea34d556",
+    "after": "04efab4e9d4550b821e1ed88ab36676d828a9f1dcd45e0e065be204fcb642135"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "1d39a0e1f9324d12fd0edbf12d73473d472163040395a9b6746529f95c64e05e",
+    "after": "77651a1306f72cb9d55141adc7bcfcbbde1a0a4accb23b768b65a6697dbf96ea"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "7e1dbe016debfa8919e19982ff21724f18d56fdd206537a8edacf688d22d116d",
+    "after": "edbd24c30b4a53461ae9bd8b2c4b235310fb436388636830002e6ed006c86115"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": null,
+    "after": "77109fe566ddd8c95a15310864cc8dc8786342b597d96d46cfd46a045d0c3c3b"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "5695b97567339950195da8e8ccfbf41588520d52738a085f9d8dc2b1b24d9bdd",
+    "after": "4c7eb212aa4bc2a2fe0d55cb01dd92e6e01067a9b1d9498935b74fc188737205"
+  }
+]
