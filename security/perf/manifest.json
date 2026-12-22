@@ -1,0 +1,72 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "49d5daffd9d0cae5ee428cfa405e5cbb88805e1326dd427dcfc486059778607f",
+    "after": "86a51d399d3fd0f0da9203b1f82d71e430e2758d376361e2931326b2a2657e97"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PerformanceTest.java",
+    "before": null,
+    "after": "0a3dbeb1369c0586f0893b3841077f94faaa928c046f33eb5cee44e53859564a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AppPrefs.java",
+    "before": "66329e53ce39ec41d7bbbcd4621a96df70ffeef0cdd086976576c9c4b087d2ad",
+    "after": "15dc8805aeb8fdbc27dce433298037ebf0369f284d90cdd42607d115f029b2b5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/HomeRefreshGate.java",
+    "before": "f353271f0e17e97a876f0187d78b9f66655c7e671c35563f132b1d8e478b7e7f",
+    "after": "b129156ba38221b66a269d619faad927af0ae89e00b8ed15f3bb407a231ec5dc"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "9fcdf60efb46ef0b1f4f0ae9e74570e9f0abacd1cee793af54e378cc88aa478e",
+    "after": "86a9aa3a847efafdc8e23d8ea23d6c63c5e01c8339ff97cf00091fd53961f1d6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MarketHistoryView.java",
+    "before": "f69b0ab59a2fba0a2df9d27f9e16f83771f7625fe53b8a759669437a248c1ddd",
+    "after": "765c815b0d096dd65a9e2a004a0eddeef60847d6690b021447395f80dd2dbb20"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/RingTimerView.java",
+    "before": "5a5f25af5c7aacf424f60086b630698d09d6f5e216b02c6fd5f37052dbb1e81d",
+    "after": "f318949e72446f01909031c5be7f3127ed00d4f14de3eb1fb5d93711e23d0696"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UiKit.java",
+    "before": "5fe5f1b70f6ecedac2f40631673ee392357bdbe742a292535d5944241b8b3cad",
+    "after": "ef03ac9f044e8827090fc788553aefc1c686626d4781f7b4e819adba2aa8779b"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "d523062beddb310797b7e08b52bc74d8028b3c81fd7b7ee3a58d81b8fed9260c",
+    "after": "8ecd258fb0589b88de22af6162428fbfde5d662f46ad6d5033d7e9d3d40f7257"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "0be1484c5820702af1b552c7f513a1f26d72bca5fcb9f5976201193a8d9a34a1",
+    "after": "3e804699f9764a7b0fd20d54b8ca2453925265eeaa0016f393fc8faaf3aba96b"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "17a08cb941226f45a881c1d561a2fca696b2db239d266f1a3f8563a66bcee9a7",
+    "after": "938dba5c4240e250273164fc1f4ccb9c34cab2b89725144b6dd8609a7bb24f3b"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "bc4030537cfa82732f1df7199b3bd4d1e5d113174c92dd61c5a573a02bdc99af",
+    "after": "8f75e5bd7db80763150fabe038e304910b65e09b8b9e35bda03672338f6647c9"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "70a8965019407cca0d7506ef5d32a692224da9766f74b61b1a025436bbb4b81b",
+    "after": "ab2b20acbfccf77fa809489d873783dc6c31ac9cebc315d047d6d61b33284547"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "aa61779f329e840bfaea4fadec8ba8fdb284699ac882de0ae35e5dcedc617d2b",
+    "after": "9f880ec1bf15930b09d65fc080da6f2f02cb552dfc61c6d17532db18672e020f"
+  }
+]
