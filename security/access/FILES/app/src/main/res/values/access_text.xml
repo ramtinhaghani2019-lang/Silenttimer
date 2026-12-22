@@ -1,0 +1,21 @@
+<resources>
+<string name="nx_widget_title">نکسا</string>
+<string name="nx_widget_ready">نکسا آماده است</string>
+<string name="nx_widget_active">حالت بی‌صدا فعال است</string>
+<string name="nx_widget_clear">امروز مورد فوری ندارید</string>
+<string name="nx_widget_attention">%1$s مورد نیازمند توجه</string>
+<string name="nx_widget_half">۳۰ دقیقه</string>
+<string name="nx_widget_hour">۶۰ دقیقه</string>
+<string name="nx_widget_stop">توقف</string>
+<string name="nx_bubble_open">نمایش زمان باقی‌مانده</string>
+<string name="nx_bubble_close">زمان باقی‌مانده %1$s، جمع کردن تایمر</string>
+<string name="nx_bubble_time">◷  %1$s   ‹</string>
+<string name="nx_zoom">بزرگ‌نمایی تصویر</string>
+<string name="nx_reset">بازگشت به اندازهٔ اصلی تصویر</string>
+<string name="nx_chart">نمودار قیمت، برای مرور قیمت‌ها انتخاب کنید</string>
+<string name="nx_empty_chart">نمودار قیمت، داده‌ای موجود نیست</string>
+<string name="nx_point">نقطهٔ %1$s از %2$s، %3$s %4$s، %5$s</string>
+<string name="nx_next_event">%1$s مناسبت بعدی: %2$s • %3$s ›</string>
+<string name="nx_next_reminder">نوبت بعدی: %1$s • %2$s</string>
+<string name="nx_summary">%1$s یادآور • %2$s دارو • %3$s کار • %4$s پرداخت</string>
+</resources>

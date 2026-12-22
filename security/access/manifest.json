@@ -1,0 +1,77 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "b05837f6ecb5bac0c57cad2780ef0d17061ef3fc42ab0795cb9b67d4ac991ca7",
+    "after": "a85570cabc02d85d92fe964b0be23d36a5ad038857029ba493fb65ca1358455d"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/AccessTest.java",
+    "before": null,
+    "after": "2a198352c7ca73277af717776f8ad825e44e4e4874bfc7f217158f6763020a28"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "1438d2360aeee344e7e3bf6be92a5ab5af4e92d7fda6eeb75dbd3cfd1acf1128",
+    "after": "c280f17837d3d28903cd7a1dce8935900d9e4e6768a0dfb691e9e420b75f0ebe"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MarketHistoryView.java",
+    "before": "765c815b0d096dd65a9e2a004a0eddeef60847d6690b021447395f80dd2dbb20",
+    "after": "4954d523f7e4dd0a64fee7ce878078888ff1f0bbd64bac5334ea11739a2ac48d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaWidgetProvider.java",
+    "before": "5b1e04d2dbed288d398fa1f54f956e1837071179e96b97c8ce2736c4098fa464",
+    "after": "d00a14fc120471bac4ac24dff7f85ad0ec21a278f3226eedacccddf29be8ddfc"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SilentTimerService.java",
+    "before": "d1850e11055b5ab1c77c4a8d7f3930552952a40644c4b3e54148154bfc171566",
+    "after": "9f07b321ab70bc1038035ffcd3f7242f143c4fc879709f355bb533df6952dbd7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ZoomImageView.java",
+    "before": "c0350ab7468b593c40ff1ea3b4ea45bbe2f5b31eccc6b9ca7b3bb1eea7b0bb7e",
+    "after": "45878a88071a5e73bf4fcca7a93b4b4ccbb5cd2b101731c26049d367124fb7a6"
+  },
+  {
+    "path": "app/src/main/res/layout/nexa_widget.xml",
+    "before": "c7eddec40ef7317171a5809fea2a730c5340554c52ca4c4433e95b432f157fb9",
+    "after": "11a18d62d6bf7e5d5b07d4e868ac5e099633859eac6694f926d6795757db3f93"
+  },
+  {
+    "path": "app/src/main/res/values/access_text.xml",
+    "before": null,
+    "after": "3230986e8b18a3f187bbe1882e2c856406520bf09e6b7d3a7e4724e7a6b920a9"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "a7df22282b9fdd8e5c88c84eabfdd40c08a75ae58c4a05198fa84b4b8d9b21c9",
+    "after": "eaf699982319480e1d5fb906529c66d681f2d799c6a1331986a83ab21793fda0"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "eebc92b9e3882ad3dfb7e8d3930c5ea9b5d1890ff141206801d3ed90aad0f1ee",
+    "after": "5ae971b43d05e2cbe7d4f591c2a237b2e45e5c9bdde584b8d115a5fc9a3c0c7e"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "f88cf2ef25ada0f25226db3f270fc17a183f5d4be052f8df22a42057ea73473b",
+    "after": "13d09dfd021c78319e45e68b171cbacf2ca8dec023e28209e21b9556fc8ee7bc"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "e2d110d0e7c4a43438a4d6f9ba0ecf7a4a91089801c397191352295d23318234",
+    "after": "d0fea2406f676bb12446bdd31736d8894a95e561aae034cd156af3c4cac7b3e3"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "679235dbc732779de884ceae8033e0ff7de4d10b6a60570b76a9673e02dfb67d",
+    "after": "edd6d99cd648139981bf47f77397365e4675058844457c98e979f31d1d09d1b3"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "59dc925e8e4d5aaacb68b3c2ad06e81dd0e3fd30a2025abc005953284862f76d",
+    "after": "9a42e11e15a52a75f9f65a4dc1fd31f4ed2c24954f529c14bf90b5cff3189b36"
+  }
+]
