@@ -1,0 +1,162 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "86a51d399d3fd0f0da9203b1f82d71e430e2758d376361e2931326b2a2657e97",
+    "after": "b05837f6ecb5bac0c57cad2780ef0d17061ef3fc42ab0795cb9b67d4ac991ca7"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PersianUiTest.java",
+    "before": null,
+    "after": "b6fda918b5c4776b318b6a0db74f5a773afd97f29c49491597cf48f272671c61"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "94fd1cb12086e0d7c0602b17156507882481cb613d8fcf417d600e69cb9ed643",
+    "after": "26d0d639f43acb049f1532ae3f878489b57699866af9b7a600564ed49027b999"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/CaseActivity.java",
+    "before": "93a19eda21dd99608f267080db3cc67e0073d5efb4595dde540df8f90d40bd32",
+    "after": "0a34aa2ebb4eb7cfb2995b3ff633a7d9c9336226b5b3c3f82ca75a1d6d9e2d8f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FileCenterActivity.java",
+    "before": "8c91e1f3d964a273fc4619bc1056d1dbc8266999f8983f2815a83b7e9b10396a",
+    "after": "43574371029ca2b4009b150cd21de6afc6b57c84ba513ddee208a86b0f1aa117"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/HomeUi.java",
+    "before": "fcd941dc966faf43318ee3c7ac7ad58e58a72ec293a4ea8b83a4926c29987041",
+    "after": "313c9aa125e97ae6d4ebd5ed0bacb2d3284e189db7303d23f4bc0f7d8de0ccbc"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/LedgerActivity.java",
+    "before": "cd4c937cc409dd53d651c144cf01c7d2172913cb0c318e45fc024ecc361f742f",
+    "after": "f5cc1d1cc23723074053b316e4a6b4ded14bfbc1427a57a375927bef630c973d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "86a9aa3a847efafdc8e23d8ea23d6c63c5e01c8339ff97cf00091fd53961f1d6",
+    "after": "1438d2360aeee344e7e3bf6be92a5ab5af4e92d7fda6eeb75dbd3cfd1acf1128"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MedicineActivity.java",
+    "before": "aa1bd01d5d05b151e23df6c9194cb1e539e723c241480c93194aecd105bd5675",
+    "after": "743d38c5e1fa1e30f39ab4ac7a4f377c6ace277dc1416de6ae9170748d203191"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ModulesActivity.java",
+    "before": "a41be259095231d03efe7a816e87f188856c86ab2f4d52dfc5a26cb2a5bc4a50",
+    "after": "bd8e0d995d449540a4f5507720d1dec3e47695b658e242ef43e425b04ce4d760"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaActionUi.java",
+    "before": "a45f5b1545bc3b7de8b85f06d88ca61e74e82821c2bfe4f6d07cddd5e1e071cd",
+    "after": "6a76e063dc78b55f2093dc0e0503a460b9665401d6359bfa7196c770aa73bc6d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaAgendaUi.java",
+    "before": "237b5e6212f51815c2db97d59d9a99d9e2257f721825c59cf123cd569f236315",
+    "after": "bead8a857e593521defd0ce07b9c88f623f993229b9befb9ed8739b7bb2935ec"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaArchiveUi.java",
+    "before": "4007c6f5f030aa5c84d0a65fd9e499242c1ed05dc95566d1e7a6d94eb5f6a184",
+    "after": "42ceb3ee40c9b2f20c7538ee50a0c97c08eef5573f79e5096ff94036b03fba48"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaAssetsUi.java",
+    "before": "3ff3225024a8d650f485b57b1fc9ffaef74fac1e15e1392cb549e1e41785ad44",
+    "after": "cbb7b2ed1813670cac9e6bf2d0e13e5d42c4f665b75e4bb65cc14e90a01f75a9"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaCareUi.java",
+    "before": "1b511e917ce52d3e255eb0130dca0301c9b7b70f7b927291d1c46ee4d6af3a1c",
+    "after": "b4966128cba79bc5e6508139e7a4c83700e6a251b9f5efc188c5dd84a7f58dc6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaGarageUi.java",
+    "before": "3a875ff279fa494287a9fc412c92a8daa6d14d8bfbaf14228fd9a07eaa92f230",
+    "after": "9a87fa1585fe157d60966bf2671d5f560cd0c1f84d24ed18f9b1f8dccd058c6f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaMedicineUi.java",
+    "before": "44c9ff0cd5bddf7631ab51ece7260028e06171ee7fe1fa5e0a4f9cfbc5cafe2c",
+    "after": "65ba6a92849c9aaa6b85ea66f1ef871ab90f826b697b770f0b1f7c0c71f2963f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaReminderUi.java",
+    "before": "01b6593892db29d214a840c841029b34723aa55ddfbadaf814641a35f2b81c44",
+    "after": "905418a420a03a1ae7f062c5134dd5438e56db87d8256dc652954971a8b23dc0"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaSafetyUi.java",
+    "before": "7e1348e4a09081db524f1fbedb16f57dd21c0cc6700c38a09c8af3ee0623132c",
+    "after": "3aab06faa28da9d9de8f2c962559dc94ce1108b60ae8a9180c26c51e6d0a8e7c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NotificationChannelHelper.java",
+    "before": "f976ac4c8d104fb0640be74bcbe4305600469c00f23d1a39bacc6d3fd3ebc076",
+    "after": "42513dbaf423b55a11e9237e35f505b3d39017babc29259a486d28f19352c0c7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/RemindersActivity.java",
+    "before": "0698227f13b75d839710b82d6ad049c1e9ec0c34abb6303d87c631853ffbf88b",
+    "after": "d0c70cbe0e6e63fb0bea04aaef1f33616b08c8da0b984171696b216e51904a2f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayActivity.java",
+    "before": "017f7b417fc6f4155af47c5fd0bc2b046ef74bacf9b38fd96f76df719e07eda6",
+    "after": "29922632005a0d7e70791b991c3a487735c2b5d2cb8ea8d0ba923a984a808665"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UiKit.java",
+    "before": "ef03ac9f044e8827090fc788553aefc1c686626d4781f7b4e819adba2aa8779b",
+    "after": "88ab4e03e5f53114198e520084000d38cd59c692929d4712d0abd59e9c463f68"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VaultActivity.java",
+    "before": "9070b5615695008f762ad2c0bb9a3f4ac4caf1d8cc6e6bd3b913205693594e46",
+    "after": "1cca69b2203b8d3a1ec1d4e6f3ebf166f1a3d4d169098c35b652e5e309dc21ec"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VoiceQuickAddActivity.java",
+    "before": "54a64c8cf68d65fe1cab186d26c311cc319c3ffbf7d8713a49ba387ed374667d",
+    "after": "dd0bf9be864fa548244c485d56cfdb198b4085afa24a6782172bd881f21cbbf5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherActivity.java",
+    "before": "1061f01417bc409cf423ad13bf41126045c313ec2d74a6293dd9b7fac961da00",
+    "after": "f932c67450fceb0dadd535348ab93ca771b8fdd1a355576129d5fa3513276a5f"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "8ecd258fb0589b88de22af6162428fbfde5d662f46ad6d5033d7e9d3d40f7257",
+    "after": "a7df22282b9fdd8e5c88c84eabfdd40c08a75ae58c4a05198fa84b4b8d9b21c9"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "3e804699f9764a7b0fd20d54b8ca2453925265eeaa0016f393fc8faaf3aba96b",
+    "after": "eebc92b9e3882ad3dfb7e8d3930c5ea9b5d1890ff141206801d3ed90aad0f1ee"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "938dba5c4240e250273164fc1f4ccb9c34cab2b89725144b6dd8609a7bb24f3b",
+    "after": "f88cf2ef25ada0f25226db3f270fc17a183f5d4be052f8df22a42057ea73473b"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "8f75e5bd7db80763150fabe038e304910b65e09b8b9e35bda03672338f6647c9",
+    "after": "e2d110d0e7c4a43438a4d6f9ba0ecf7a4a91089801c397191352295d23318234"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "ab2b20acbfccf77fa809489d873783dc6c31ac9cebc315d047d6d61b33284547",
+    "after": "679235dbc732779de884ceae8033e0ff7de4d10b6a60570b76a9673e02dfb67d"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "9f880ec1bf15930b09d65fc080da6f2f02cb552dfc61c6d17532db18672e020f",
+    "after": "59dc925e8e4d5aaacb68b3c2ad06e81dd0e3fd30a2025abc005953284862f76d"
+  }
+]
