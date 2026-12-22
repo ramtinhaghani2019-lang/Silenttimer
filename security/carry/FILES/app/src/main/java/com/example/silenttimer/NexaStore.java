@@ -992,6 +992,12 @@ public final class NexaStore {
             if(requireSession&&!SecurityGate.matches(token))return false;
             HomeTransfer home=HomeTransfer.read(root);
             if(home!=null){
+                // Keep the journal's fixed store indices even for a file without annual occasions.
+                if(stores.size()==2){
+                    SharedPreferences annual=portableStore(c,2);
+                    java.util.Map<String,?> retained=new java.util.HashMap<>(annual.getAll());
+                    stores.add(annual);old.add(retained);next.add(retained);
+                }
                 for(int i=3;i<=4;i++){
                     SharedPreferences sp=portableStore(c,i);
                     stores.add(sp);
@@ -1002,7 +1008,7 @@ public final class NexaStore {
             // The authenticated undo log is durable before the first store is modified.
             RestoreJournal.prepare(c,old);
             if(requireSession&&!SecurityGate.matches(token))throw new IllegalStateException("Restore session expired");
-            for(int i=0;i<stores.size();i++)if(!replacePortablePrefs(stores.get(i),i,next.get(i)))throw new IllegalStateException("Restore failed");
+            for(int i=0;i<stores.size();i++)if((i!=2||root.has("annual_occasions"))&&!replacePortablePrefs(stores.get(i),i,next.get(i)))throw new IllegalStateException("Restore failed");
             RestoreJournal.complete(c);
             return true;
         }catch(Exception e){

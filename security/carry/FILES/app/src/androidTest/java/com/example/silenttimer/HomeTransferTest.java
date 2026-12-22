@@ -95,4 +95,15 @@ public class HomeTransferTest {
         assertFalse(BackupHealth.check(dst,0,sealed,null,PASS,SecurityGate.token()).isEmpty());
         assertEquals(MONEY,HomePresets.active(dst));assertEquals("destination",NexaStore.accountName(dst));
     }
+
+    @Test public void carryMissingOccasions()throws Exception{
+        JSONObject mixed=new JSONObject(NexaStore.exportJson(src));mixed.remove("annual_occasions");
+        SharedPreferences annual=dst.getSharedPreferences("nexa_annual_occasions",0);
+        annual.edit().putString("test","retained").apply();
+        PilotTransfer preview=PilotTransfer.review(dst,PortableBackupUtil.seal(mixed.toString(),PASS),PASS,SecurityGate.token());
+        assertTrue(preview.apply(dst));
+        assertEquals("retained",annual.getString("test",""));
+        assertEquals(HEALTH,HomePresets.active(dst));
+        assertTrue(HomeSchedule.load(dst).enabled());
+    }
 }

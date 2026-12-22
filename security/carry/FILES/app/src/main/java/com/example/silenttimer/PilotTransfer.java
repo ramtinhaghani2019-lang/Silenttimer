@@ -23,6 +23,7 @@ final class PilotTransfer {
         for(int i=0;i<3;i++){
             Map<String,?> current=PortableBackupPolicy.portable(i,NexaStore.portableStore(c,i).getAll());
             before.add(current);
+            if(i==2&&!root.has(SECTIONS[i]))continue;
             Map<String,Object> next=NexaStore.decodePortable(i,root.getJSONObject(SECTIONS[i]),current);
             incoming+=next.size();
             for(String key:current.keySet())if(!next.containsKey(key))removed++;

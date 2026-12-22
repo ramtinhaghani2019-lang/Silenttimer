@@ -7,12 +7,12 @@
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/HomeTransferTest.java",
     "before": null,
-    "after": "33ba50c68e8cfb5b7fe586f95f32e4d434e3007b29b98a4cc5701fafb3d1367f"
+    "after": "0dcc01606cde0c81b3f3dcf48f8f3739dfa36cfa999c499718bba5ee86a15554"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/HomeTransfer.java",
     "before": null,
-    "after": "8e3bda748d1bfc63ddd2c8896f73cd035672946391bcfd7754a35524eae0061a"
+    "after": "61b6a5079397c9828a117dba95308c0d840334c3d6267425a64886636c901bb4"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
@@ -22,12 +22,12 @@
   {
     "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
     "before": "0c048efca5c54aca3fc569af8a79b755458883b653cc5fba6011296c7ac450f4",
-    "after": "cb2998335b869cb675ab83776ffd126d978a5a0676f61188c3b15dfccd8e878b"
+    "after": "0f1396046161846e0481f6d9b44c5cb87f15cc43fd85e7bfb11ef7224107970a"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/PilotTransfer.java",
     "before": "ea9a491c5a8e58d4b912b3f2185a0bb50f94f4259c19a447e30803b577e18d53",
-    "after": "ed60d164d98253194a02ec7c16ebf82fdbfa147180a335cef6e299c36a974ded"
+    "after": "721b1742d126c1a3e492588225675b6c2955bab37e10fc6e473d6e372401adf5"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/PortableBackupPolicy.java",

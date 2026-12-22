@@ -27,7 +27,7 @@ final class HomeTransfer {
     }
     static HomeTransfer read(JSONObject root)throws Exception{
         if(!root.has(KEY))return null;
-        if(!Integer.valueOf(2).equals(root.get("schema"))||!root.has("annual_occasions"))
+        if(!Integer.valueOf(2).equals(root.get("schema")))
             throw new IllegalArgumentException();
         return new HomeTransfer(root.getJSONObject(KEY));
     }
