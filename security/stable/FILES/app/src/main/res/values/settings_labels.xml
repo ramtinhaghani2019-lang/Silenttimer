@@ -1,0 +1,7 @@
+<resources>
+    <string name="nx_audio_level">شدت صدا: %1$s٪</string>
+    <string name="nx_audio_floor">شدت صدا: %1$s٪ (حداقل ایمن %2$s٪)</string>
+    <string name="nx_settings_count">%1$s بخش از %2$s بخش تنظیمات</string>
+    <string name="nx_period">یادآوری • %1$s</string>
+    <string name="nx_vibration">لرزش برای این دسته از هشدارها</string>
+</resources>

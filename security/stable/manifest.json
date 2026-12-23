@@ -1,0 +1,62 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "a85570cabc02d85d92fe964b0be23d36a5ad038857029ba493fb65ca1358455d",
+    "after": "b2d28b4be812ee8bd567cc81491336e830b27165276d4241e6494f5ce30fd8e4"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/TimerBubbleTest.java",
+    "before": null,
+    "after": "9588ba2eb501a6c8f733772fe731b68e83b1ec21d07b2a8b2afe0909485c054b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "ff11414cd565fb4c567824019671496ebdb4c03dd6ed031324b9e65df6f93d62",
+    "after": "aef7fdaf00d701eadb8d311fbbf1cf645d773876b96151ff045c7b9545048a26"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SilentTimerService.java",
+    "before": "9f07b321ab70bc1038035ffcd3f7242f143c4fc879709f355bb533df6952dbd7",
+    "after": "a00b621801443926ec804d6379b9564e8cce3649a47acf01da2fb22ff065e5bc"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TimerBubbleView.java",
+    "before": null,
+    "after": "2128864242fe498d76a98b7ddda4ff85f39e5121bc8a2503c2bd3bb6e3fd2069"
+  },
+  {
+    "path": "app/src/main/res/values/settings_labels.xml",
+    "before": null,
+    "after": "5f018ecd103b25728f2b2ae29b96ac9125229f404326ab550005144021732071"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "eaf699982319480e1d5fb906529c66d681f2d799c6a1331986a83ab21793fda0",
+    "after": "eb3c8b7d305b8daba0215374eec2495d23a05e6e4457d1cb163678a5d17449a2"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "5ae971b43d05e2cbe7d4f591c2a237b2e45e5c9bdde584b8d115a5fc9a3c0c7e",
+    "after": "5ee49f45d0b98873f0e5f02c7776c017739c34a6d3041e5181031391cdac1c36"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "13d09dfd021c78319e45e68b171cbacf2ca8dec023e28209e21b9556fc8ee7bc",
+    "after": "2ae29bd57c8e9170f5ede5d771191d735b9801925ca1c63abd4a2e3cf9d07cdd"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "d0fea2406f676bb12446bdd31736d8894a95e561aae034cd156af3c4cac7b3e3",
+    "after": "07161e4ee538311eea5185be75510a983c6dfb894d2c3a13e0cf020e16e368e4"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "edd6d99cd648139981bf47f77397365e4675058844457c98e979f31d1d09d1b3",
+    "after": "a6381aa30d2eb6f79d6dfca12572217e7008a7e971f0ed1b9ca53499654f6e23"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "9a42e11e15a52a75f9f65a4dc1fd31f4ed2c24954f529c14bf90b5cff3189b36",
+    "after": "0eb7b5cfeb262b57d1d0a956c7c064d58750ca254cdab7cc9ec43237f45800f2"
+  }
+]
