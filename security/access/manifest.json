@@ -17,7 +17,7 @@
   {
     "path": "app/src/main/java/com/example/silenttimer/MarketHistoryView.java",
     "before": "765c815b0d096dd65a9e2a004a0eddeef60847d6690b021447395f80dd2dbb20",
-    "after": "4954d523f7e4dd0a64fee7ce878078888ff1f0bbd64bac5334ea11739a2ac48d"
+    "after": "06fc3da915bb2494bbb76cfac7d9d4cef2fb230c5804ca9ac4b0a2853a12aaf0"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/NexaWidgetProvider.java",

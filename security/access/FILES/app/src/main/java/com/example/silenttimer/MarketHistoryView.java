@@ -169,7 +169,7 @@ public final class MarketHistoryView extends View {
         highlighted=i;invalidate();
         String date=times.get(i)>100000000000L?PersianDateUtil.pretty(times.get(i)):"";
         setContentDescription(PersianFinancialDisplay.digits(getContext().getString(R.string.nx_point,
-            i+1,values.size(),PersianFinancialDisplay.amount2(values.get(i)),priceUnit,date)));
+            String.valueOf(i+1),String.valueOf(values.size()),PersianFinancialDisplay.amount2(values.get(i)),priceUnit,date)));
         if(listener!=null)listener.onSelect(times.get(i),values.get(i));
     }
     @Override public boolean performClick(){
