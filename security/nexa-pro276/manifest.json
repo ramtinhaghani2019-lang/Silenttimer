@@ -1,0 +1,167 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "4106620278cc530ac8715d5a2b5691c30cebe7c51f40cc831fed49634c08842a",
+    "after": "cac9d8dedf9e56bc6ccd9c692cc1f1aaf5127523346eb02aebdd690ff188d39c"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/FinanceReminderTest.java",
+    "before": null,
+    "after": "a30ce1791605bd82db70a5a6f08d6924672c285b0e25336cee2f83be36215062"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03PlannerUiTest.java",
+    "before": null,
+    "after": "9bcbc02129bc5edaa518d979ba45f6c0222ed40282a2651537da7e4dea2902c8"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/ReceiptReviewTest.java",
+    "before": "ba3dcfa5ff4a8ecd395cdf2ba60bd9476227a76a88beac4e1f890f4df2ae1f16",
+    "after": "b9d71e56614bf32156d6f16253e2022e4ddd8b1e8f60571fd4fb7083459af4be"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/UnifiedRecordSearchTest.java",
+    "before": null,
+    "after": "b5ddb8acb65da21e409a90e7b7567f7c848a8af18b78bf65ae7d3511677a4bc5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AlertEditor.java",
+    "before": "21de6b2fb6aed029b8cea637b4488f3a46d351122c3075c40c3d50cbb7f87b3e",
+    "after": "3209564e3e57330b0e405ba628f0ca611efcaa7c9bdc4b0153746634b66995d7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "26d0d639f43acb049f1532ae3f878489b57699866af9b7a600564ed49027b999",
+    "after": "000f27052a9d2ec869051562f7fc6185502debd6ef3d0738c034b96b5e5a2791"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/DocsActivity.java",
+    "before": "63e6e9be8b6e7660492e82f54aac853078cebde20c09ee33d2abdb16d1492faf",
+    "after": "11409933fa38af50de3de5bf62029e4c8be4b4cf0155a8cc2d882862ef414cd7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FinanceReminderController.java",
+    "before": null,
+    "after": "4232ea30a4da5d9e7ea30d36bc16e507f785257f2c3ed55537398b7d1b072b2d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FinanceReminderPolicy.java",
+    "before": null,
+    "after": "4959b4ddce338903ca8463730149d4d74ac6980f98c31a13b7eb78d37009d5e8"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaCareUi.java",
+    "before": "b4966128cba79bc5e6508139e7a4c83700e6a251b9f5efc188c5dd84a7f58dc6",
+    "after": "76b3073c89c8f001b5be18637011ec9cf0742d8667b76cc9df900b9ac5e47f1a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaReminderUi.java",
+    "before": "905418a420a03a1ae7f062c5134dd5438e56db87d8256dc652954971a8b23dc0",
+    "after": "171333e1f0b5105e8c4633c1fa271201415fa270bf1aa60a284875a0231ba836"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "554c0fe21a6bd9760353dc4644b29919f5a55a59c146f3c0882876efe5b85407",
+    "after": "0bea0208157e853021c8693b0ec1b1aabdb26225dbb09b2716da608d438a98cb"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersianDatePickerHelper.java",
+    "before": "2a0b1b44051891475e8a3f4144559f20ba34cf8ac5fe76a4bbed6c9933a64ba6",
+    "after": "8fe16cc32bba2a8959c8956fb233cf97c39bb63d09e6771f73a2048dc219c1c2"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java",
+    "before": "971e7544a86c8df9ff6374e3282219cbe5519d04b3095b5e77e088f33c270651",
+    "after": "212b9871b6318ac19bb08981434fd2d4d34141cc6859bdeb749224f29193517c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PlannerUi.java",
+    "before": null,
+    "after": "f9a8909e1ba3a9865ded5837260cfc78e1d1b6e83b13ad9f4004f8c495100443"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReceiptReview.java",
+    "before": "46e4fab0c3bdeaab52f5cf7d5a4b77f7eea393ba40e5c93bc5033be0d0847155",
+    "after": "b61a61a405319681edee15215c354b929ecc96a925396ffd2b033137fa1a4eb6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReceiptReviewMetadata.java",
+    "before": null,
+    "after": "326372ccd36c81a5f647832da0b73d87bb626b7099376f4a618189ce73c78a2c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReminderEditActivity.java",
+    "before": "91dec5006dd7b97a7f7d68a2ebd6ee1963687fd9eef7b3b78edce477ba97982e",
+    "after": "9bcc5ff1943ab3b0a9c5b77eb489626db1d9b2c2d97656473871afb4b352df8e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/RemindersActivity.java",
+    "before": "d0c70cbe0e6e63fb0bea04aaef1f33616b08c8da0b984171696b216e51904a2f",
+    "after": "e671f1935e5052cef53388b4d99bf26eb91a88de69583842b2931d9fecf3cd1a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/RepeatIntervalPicker.java",
+    "before": "65620c419cce47d5dff41e8bf3f516fefbcb69620a9203dc436a546f9b8f003e",
+    "after": "93e37147a7b275e3ad8ac9a8a10af3b33c2e64168a20998331c3a6d03ca60fad"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SearchActivity.java",
+    "before": "85cbc36a0d81db9f40ae20d7b9947fdd7a86af03c848a6bb0a2b140a3ad8d757",
+    "after": "21d67cbb55530f73bf3eb791bbc52c1e84c8c85a8b06f8464248d072283511aa"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UiKit.java",
+    "before": "88ab4e03e5f53114198e520084000d38cd59c692929d4712d0abd59e9c463f68",
+    "after": "462fac5771ed53223bf02be85987bc5f37afc2136493d0a35cbf30b99a01292e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UnifiedRecordSearch.java",
+    "before": null,
+    "after": "06f18e6d808a317fd4e12170ad5cd229fcb02a3320d96fc6eef28f58e2545c60"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "1a26196bd0e7851927481d40ae93c29d70dff443591cd66f43a2b1dc738552c4",
+    "after": "d08929097824f5bd2df27a7dd13af3473033aece1f9ed49beec168be3b110e42"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "818b195c645020734900ee79742044d6a59feeec023f979e959a88f8da2dd367",
+    "after": "acfe08ce3dd68be73c8ed9bed464df2fe300d17a486fa7cdffe5a4e1653a4126"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "f650c1b92216bc70e5b51bceb72f9690124abd49b1e28db62bc0cb1e7644c17e",
+    "after": "527d1a870af0cc95cd7d917369fafb646b6f60afa86f9c1647af104463c98829"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "874bf3494beeade999e989a8b593f742a7dbfd56c6006a35d7122aca39b377ed",
+    "after": "0365a1eac30c00072ffba297eb4bc8913d27d58dfe48207f9e65af40343c4410"
+  },
+  {
+    "path": "tools/test_r03_planner_rollout.py",
+    "before": null,
+    "after": "cafc4d5dff49cdc6c33ae0c6df99e9eacfdef0ba51e975d598ae982792a0d2e2"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "4a788424e5fcc7b7c0e9f16f00c2bc5aa694ace466239e51fbf9d098bae0ec2b",
+    "after": "a9d0ffe5113dd4680dbc7eeab1a4c443781adb1305c19bf652d782aca811939d"
+  },
+  {
+    "path": "tools/tests/FinanceReminderPolicySmokeTest.java",
+    "before": null,
+    "after": "b39f96b07b04a3c9d434a4943809b6732d77615d38a2d3b6dd5317e520e38975"
+  },
+  {
+    "path": "tools/tests/ReceiptReviewMetadataSmokeTest.java",
+    "before": null,
+    "after": "7d78b1d6651e962554ff71d792f1ef616e659f2c8b32268302c1ce64c9318132"
+  },
+  {
+    "path": "tools/tests/UnifiedRecordSearchSmokeTest.java",
+    "before": null,
+    "after": "8684352181d13f807f8bfcbc4ef33c0e90981ce7aebb13980668dc019d6c16aa"
+  }
+]
