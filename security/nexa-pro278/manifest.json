@@ -1,0 +1,142 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "3de88b283efeca749e79378bfcdaebec7d1a2c79c16b6b63cac28d4c51535ba6",
+    "after": "8cede207d8af1cbc021e27e49f33235d1b64174e939dfbd675bcd4b4412e9929"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/FocusHistoryTest.java",
+    "before": null,
+    "after": "9fcb86e20eee21a978021d50d12715f8695400bfea81d04e367b2de5b93f7ca7"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PersonalFinanceTest.java",
+    "before": "a491b622e4f0fff6e795844c80e615dc27ca5dfbb1c48c454b3326042a66d8ca",
+    "after": "3ce5c713843853dacdcda2bbb7811520608c3539f33484f68c7e5e4ed85bf736"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03LifeUiTest.java",
+    "before": null,
+    "after": "08a14b8649a6c14db085b16ace0ad8c320790ca2c5783468f44fb789992af842"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AnnualOccasionsActivity.java",
+    "before": "c240d928ee71a060bccabbebadace2498a901b19397ea063c1415d84588b1026",
+    "after": "8ec17abb62a17fd7216ba38b5a430e160517601307e124126f9a68178fd87d87"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FinanceCategorySuggestion.java",
+    "before": null,
+    "after": "9e748ff8e20a45113f8ff3b2eae2366f669bcbd3d2e58bae0c1694a4964e2525"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FocusHistoryPolicy.java",
+    "before": null,
+    "after": "323086ee3a3c60499415faf298c411891bf57812412493fbc0bad59cf2740022"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/GarageActivity.java",
+    "before": "b6ca4eb6a1a66f20cdc9f14dd3c7b308fa6ae03d49e6fb8bc280d553473cf5e0",
+    "after": "36ae195424dc0069ff1be36f483ecc535d514519554341b32bb9f87e01ac3da3"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/HistoryActivity.java",
+    "before": "28526d47f77234810847fbd64f20368fdcbed000e379586f808e31d573c926fd",
+    "after": "07b69dbafcab1b06f77d5c2a1cf972071efac3b3af7d287ef5e98a83120dd5d0"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/HistoryScopePolicy.java",
+    "before": "5c6f77421dc0221d8e144ba08a215d9f977f8909e15e65316eeb5c8b5c525f4a",
+    "after": "4e75954566c0c0add608a3f082608cf9359979b0fcbdefa52d4b7265f3438e25"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/HomeCareActivity.java",
+    "before": "9f4b211e3cc6a4022ed5a2f7983832939695843062e18ae305bd36f2a453668f",
+    "after": "21eff447a548e2a18ed2fb1a50b01e34cd751b7a1dfc3ccecde9392bd35ef696"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaGarageUi.java",
+    "before": "9a87fa1585fe157d60966bf2671d5f560cd0c1f84d24ed18f9b1f8dccd058c6f",
+    "after": "c935901f9da83b6d973faa44c4451ea86bc8a51979202fe63fafac5032578796"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaListActivity.java",
+    "before": "50efc51e4d308aa89b8b3d9630dfa447c4232b69ec6142e904225d8435f1e954",
+    "after": "abced00da9a12e064c16cfeae0f995cbd2973c5ae4e2e7c496310eb6aabccb9a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/OccasionEditActivity.java",
+    "before": "ee01efc79fe5ba6bf96d9439bd5613fbc41e9e862e610ceab99b7e60c40bc05f",
+    "after": "31ac56c329499d48461e7859376ecca599d43d94e19af11fbb23d2d547d2e95b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java",
+    "before": "212b9871b6318ac19bb08981434fd2d4d34141cc6859bdeb749224f29193517c",
+    "after": "e2f536dc6355ec514dc8894683b2369561079743713957048026d3ed7115caeb"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03LifeUi.java",
+    "before": null,
+    "after": "7328ace5908d04f426891641073a84736f22d1f4ff6ddc91b01a2ee941b4b2dc"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PlannerUi.java",
+    "before": "947f731dd00ff245cc7985cdd2ce04a115420ac02cab6a438f302825abdd4c48",
+    "after": "1f9cd2c14a9b17703d9680e85fcd36e037b6db390ed9a34ef8ce4007f43b0ef3"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VehicleActivity.java",
+    "before": "2b5db6c1248a2929f6cfed1c5a470faaf3b698eb9d94e4228d6e9cb576167e7b",
+    "after": "ee3e75e1b33fd8787ddfb51cefddc69b4359ace0cc2fa13e186e63e6085a2af4"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "04d61a45a0380b8bb88a7a15761323e3eec4c3075086f14265840ff385e6cd1c",
+    "after": "2e244b0cea4dc43c63ed07d078f2d056caab742b62a042053efab411e12c54e7"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "76812bee213916365922b0843e89787130b7d78261da3ca845cda212ec3fef33",
+    "after": "fb77dfaec4fdc2feec86c8798b97e4005d1a17bef18b0f8df0e6e1fbb712f060"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "7d1462b1ffc64982ae6bf5c9f1369759f45eccf0e604e3b659278b8804070c33",
+    "after": "a1b34bc271ca8bd76329aba490d808c884dc9c05d461692c00662fbbc2687225"
+  },
+  {
+    "path": "tools/test_focus_history_rollout.py",
+    "before": null,
+    "after": "6e055a1fd8c01f9011f9309e3625f01b2f2defd7bc07034b7d942b20c8a1a695"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "516fe46da8667a02a327bdec1da6b1b948d762c02e631f85f232a41b87dddf9c",
+    "after": "1bc8bd62143c718c86b36401d4f8b4db6675090bacf0832961c620e329aeef7d"
+  },
+  {
+    "path": "tools/test_r03_finance_rollout.py",
+    "before": "e6354e9d519a13c37347c700ac2b3a8dd07dcdf683fee1129dcc515b15c4ab6f",
+    "after": "170786f5747f9a11dadc7efd7a97fa5e4ccd0a5d0375b9007b69dd008fe49da1"
+  },
+  {
+    "path": "tools/test_r03_life_rollout.py",
+    "before": null,
+    "after": "b4b4e128a7fad80adbd7167eeddb755b8012320955f7afcdc8d5781a91a51f1f"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "5ee4c65cbb0433da46e772c482ec2931a99e18b3956ec59d4ef63195d76e33c2",
+    "after": "9a80aa71ba0c7139bcbe2d59a675e868cabce5bc4fe8379e21f8e7c5984adbd5"
+  },
+  {
+    "path": "tools/tests/FinanceCategorySuggestionSmokeTest.java",
+    "before": null,
+    "after": "095f9e177be22d99eb7122f7eefa0b854452ec5680f6a48dd7376e85ee5555d3"
+  },
+  {
+    "path": "tools/tests/FocusHistoryPolicySmokeTest.java",
+    "before": null,
+    "after": "e5fb404d1a98416513dd89a849b1f42a99eda614c66cd533a4e5437c8a906164"
+  }
+]
