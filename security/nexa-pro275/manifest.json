@@ -1,0 +1,127 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "88502247b97332f4d4f59678274433ba64d36af5e7096f2768cbc093bbdf7692",
+    "after": "4106620278cc530ac8715d5a2b5691c30cebe7c51f40cc831fed49634c08842a"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/DocumentPlannerTest.java",
+    "before": null,
+    "after": "6ab471c96b18cc35c57fb9ff67135409f05de14cd075ae6abf0b7555a26d65bc"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/PersonalFinanceReportTest.java",
+    "before": null,
+    "after": "31401752d86ace6c37302f5ac66acf19f5c2a8d425c3a8a69ab826d049168318"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03PageUiTest.java",
+    "before": null,
+    "after": "84e666e35c5c7a36f12b667a49cc00cee86895ffa70487af52198459c6bc0cfd"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/DocsActivity.java",
+    "before": "9378bc78f17646dc0df1e5c9f688c46ae646e3ef5f3d8eb6fba575823b434152",
+    "after": "63e6e9be8b6e7660492e82f54aac853078cebde20c09ee33d2abdb16d1492faf"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/DocumentExpiryPolicy.java",
+    "before": null,
+    "after": "2f8ce7bc769d94347f9d24b86b65c76d740c8257e0338c44d972b73bad699415"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/DocumentReminderController.java",
+    "before": null,
+    "after": "aeeb6fda70a2cf17ef2b4225dc51b30d0da0144a3385c51c54801009e4c6abb6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ModulesActivity.java",
+    "before": "bd8e0d995d449540a4f5507720d1dec3e47695b658e242ef43e425b04ce4d760",
+    "after": "cf6273911b789ceac654eaeba2264829cd79e5a7b525061bea44aa334e5c9a4a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaAgendaUi.java",
+    "before": "bead8a857e593521defd0ce07b9c88f623f993229b9befb9ed8739b7bb2935ec",
+    "after": "0336dd20996b6c4179bc331c31e227b6d131daad1caef624d60b4bf5d9bbda26"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinance.java",
+    "before": "151fdb64db0fe37b872ee514a5c3223f769bd76393a49a1b67b30fafabb8f1df",
+    "after": "fb3d6b29bf2d99a36696b65c61e480d2b90f071e339dab7ac3ab34070c9022a2"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java",
+    "before": "c29b89afbb553092f32bce361a4088fc5effb81d7d1ae429b0a0327c880c46cf",
+    "after": "971e7544a86c8df9ff6374e3282219cbe5519d04b3095b5e77e088f33c270651"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceReport.java",
+    "before": null,
+    "after": "d2523d22ba1df7dfbdee5b35a162949c82f37c82354f90e67e3de3788f5bf3ad"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceReportPdf.java",
+    "before": null,
+    "after": "9f4044bf97d8e57e197870b41e464d9e8abf06de2ffe637866fdeb3d21a6b6bd"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03HomeUi.java",
+    "before": "443764629da34ab0c4c907d2263bb09145d53e45264c2de895c5029bd09df597",
+    "after": "d56e81be87ab0c3cc8cbae300a058ca6c4f507f3461ee00c386fa19d23876c39"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PageUi.java",
+    "before": null,
+    "after": "9675e6b6b9dae15dcd73de06f1bf44a9c584dc8a7aaeb16e8ebd3ab4d3497c3d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TimelineActivity.java",
+    "before": "59d9e88e2a4a4fca7ada893bf58aed2811f3db40ab359e19d014127fdcb7947e",
+    "after": "516e1cf032643896f3467cd05317632a4986da5d1823a93c8e36b5dab4436598"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayActivity.java",
+    "before": "29922632005a0d7e70791b991c3a487735c2b5d2cb8ea8d0ba923a984a808665",
+    "after": "843f6d9d54be4557d7264a0f7ca59bd36d4e2d838317cef182d373cf14746cb9"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "c81e57b93d60215b39deeb71bc86aac5326b2009407495d05531ff1a659c6ebc",
+    "after": "1a26196bd0e7851927481d40ae93c29d70dff443591cd66f43a2b1dc738552c4"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "29964ac18fd65597176d06aa5c97869e180ab153db7bbae5a0bca28257c0d7e8",
+    "after": "818b195c645020734900ee79742044d6a59feeec023f979e959a88f8da2dd367"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "b7173a36e0623afe1fe4e356f6228ac32da89ccebe74cd72d12503a6cad600bc",
+    "after": "f650c1b92216bc70e5b51bceb72f9690124abd49b1e28db62bc0cb1e7644c17e"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "dfad7687059e4a201c397a2b7d0e6c13999acdb01fcb04ea233ec872d37ba0df",
+    "after": "874bf3494beeade999e989a8b593f742a7dbfd56c6006a35d7122aca39b377ed"
+  },
+  {
+    "path": "tools/test_r03_page_rollout.py",
+    "before": null,
+    "after": "ebae24c2c915e8a9630120e2f62a9bf599162cfc908f4671128befaa776900c3"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "326b84e1594fbaa068cab8b8cae040982829cb05ccaf89607a84f19d365230fd",
+    "after": "4a788424e5fcc7b7c0e9f16f00c2bc5aa694ace466239e51fbf9d098bae0ec2b"
+  },
+  {
+    "path": "tools/tests/DocumentExpiryPolicySmokeTest.java",
+    "before": null,
+    "after": "62bd6806bfd5381806bcbd02d00e89822ee29f01d750546824e8d62eb4e3e513"
+  },
+  {
+    "path": "tools/tests/PersonalFinanceReportSmokeTest.java",
+    "before": null,
+    "after": "cef8ebcb68f1205d76b77d8f24ed359831dc8e5079fd9654240678aed51105ab"
+  }
+]
