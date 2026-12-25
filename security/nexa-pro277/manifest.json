@@ -1,0 +1,142 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "cac9d8dedf9e56bc6ccd9c692cc1f1aaf5127523346eb02aebdd690ff188d39c",
+    "after": "3de88b283efeca749e79378bfcdaebec7d1a2c79c16b6b63cac28d4c51535ba6"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/GeneralBackupReviewTest.java",
+    "before": null,
+    "after": "6fcb2543d0d6340bf1f0d37e551ef195562f2b1bd0579dd6ff85bfe967b9863c"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03FinanceUiTest.java",
+    "before": null,
+    "after": "dd507f89a6d0e55ae423507914aff88eb68a0087dacb65354ec176f3b6c3342a"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03QuickAddUiTest.java",
+    "before": null,
+    "after": "3bc10be294c4115f22c651c018e442ae11e524989181b7be1a681693e7474581"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AlertEditor.java",
+    "before": "3209564e3e57330b0e405ba628f0ca611efcaa7c9bdc4b0153746634b66995d7",
+    "after": "9867ee2be7d615316e2cc7864112a90c5a396cbe00a65f7887362b5a9ad5f7f5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupHealth.java",
+    "before": "b01084f45b56f3e2d1b44cdfdaa4c271ea6e2d5d20a2178c8ab8f7b97b19bc72",
+    "after": "3b992c6ae868533e2f270c2831952fe1be93545a1feb02b5bb013e07de9caa21"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BillsActivity.java",
+    "before": "4a7da0fdc5e666c1454d04d9cac557a0bfd7645cd1b11c222743d7afc0fa39b4",
+    "after": "53b735fe101815757a71c278843c68f6f6b486187c17fe9fe6c415262769d379"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FinanceBackupStats.java",
+    "before": null,
+    "after": "f330a0a931c9be793bb8b571d64fbd8be0b9c02e0ab89650629da29dc2fc5b84"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/LedgerActivity.java",
+    "before": "f5cc1d1cc23723074053b316e4a6b4ded14bfbc1427a57a375927bef630c973d",
+    "after": "91841055d2976718be1c868cfa09aaf0d60d6fae2a3517ce1539c3cba39ff87a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PilotTransfer.java",
+    "before": "0fda022b1539507a3aa0e61d5fbb1c1637897d502cef4fddbfeeae6d93076a98",
+    "after": "f4a34692f4272536fb22fa2efc764e921f8a2f72a43347337ffecc88a1ccea8b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/QuickAddActivity.java",
+    "before": "70d61593af888b9dd87925b4c2fd5e7eca031cf3f7518251d84ca18377056325",
+    "after": "72932db70a9df78b1f3359cce8f970dab7d7cbe31aa4fa0122c140fb639daa6a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/QuickRouteFilter.java",
+    "before": null,
+    "after": "9ebb70a1701799f5e24341d037e110cc15ab6d98a01e5b37e4ca270ffee8844a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03FinanceUi.java",
+    "before": null,
+    "after": "2da0f2c91ef9af0b2c1748b524d1760616d83a536a0124d7c09806113d941970"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PlannerUi.java",
+    "before": "f9a8909e1ba3a9865ded5837260cfc78e1d1b6e83b13ad9f4004f8c495100443",
+    "after": "947f731dd00ff245cc7985cdd2ce04a115420ac02cab6a438f302825abdd4c48"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03QuickAddUi.java",
+    "before": null,
+    "after": "14bbceaf3668bd5bd068a354b65628e694f51dfe345ae94eb010ce0bd577e00c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ReminderEditActivity.java",
+    "before": "9bcc5ff1943ab3b0a9c5b77eb489626db1d9b2c2d97656473871afb4b352df8e",
+    "after": "102df2e4736923b7ca127033c4a3b47c6a19f757dccbd66464c7a71b4edd0510"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "aef7fdaf00d701eadb8d311fbbf1cf645d773876b96151ff045c7b9545048a26",
+    "after": "6b2afd9e6e9442340b76aa19f232d2e93f0ea74960492ffa7092638423fc1f6e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UiKit.java",
+    "before": "462fac5771ed53223bf02be85987bc5f37afc2136493d0a35cbf30b99a01292e",
+    "after": "73fbb0a72de352f0f2f227794d132885ff4f90e4925948430d8db6f9201f7aea"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/VoiceQuickAddActivity.java",
+    "before": "dd0bf9be864fa548244c485d56cfdb198b4085afa24a6782172bd881f21cbbf5",
+    "after": "665abe52e64135643b7eecb6a0e5a3f9810a921ebbf25a3890aae0b4b92d9f2a"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "d08929097824f5bd2df27a7dd13af3473033aece1f9ed49beec168be3b110e42",
+    "after": "04d61a45a0380b8bb88a7a15761323e3eec4c3075086f14265840ff385e6cd1c"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "acfe08ce3dd68be73c8ed9bed464df2fe300d17a486fa7cdffe5a4e1653a4126",
+    "after": "76812bee213916365922b0843e89787130b7d78261da3ca845cda212ec3fef33"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "527d1a870af0cc95cd7d917369fafb646b6f60afa86f9c1647af104463c98829",
+    "after": "7d1462b1ffc64982ae6bf5c9f1369759f45eccf0e604e3b659278b8804070c33"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "0365a1eac30c00072ffba297eb4bc8913d27d58dfe48207f9e65af40343c4410",
+    "after": "516fe46da8667a02a327bdec1da6b1b948d762c02e631f85f232a41b87dddf9c"
+  },
+  {
+    "path": "tools/test_r03_finance_rollout.py",
+    "before": null,
+    "after": "e6354e9d519a13c37347c700ac2b3a8dd07dcdf683fee1129dcc515b15c4ab6f"
+  },
+  {
+    "path": "tools/test_r03_planner_rollout.py",
+    "before": "cafc4d5dff49cdc6c33ae0c6df99e9eacfdef0ba51e975d598ae982792a0d2e2",
+    "after": "ebdca1301b13cb297990e5bd46509a316bb91f142490e33bf19079e221a6c814"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "a9d0ffe5113dd4680dbc7eeab1a4c443781adb1305c19bf652d782aca811939d",
+    "after": "5ee4c65cbb0433da46e772c482ec2931a99e18b3956ec59d4ef63195d76e33c2"
+  },
+  {
+    "path": "tools/tests/FinanceBackupStatsSmokeTest.java",
+    "before": null,
+    "after": "a5a2e5b013ce6ac4d91654f7f664f0ef10c14e7b072c188093206ddb0bfb8e94"
+  },
+  {
+    "path": "tools/tests/QuickRouteFilterSmokeTest.java",
+    "before": null,
+    "after": "931c3a1ece4a16f4903ba9e842e3647623e288cf1738ffc23a0c86c0215a56ac"
+  }
+]
