@@ -1,0 +1,52 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "e2038114d288b851fb4c606f692fb156defe5c55c2483bc2cae232cf14717ed7",
+    "after": "78c5eae873d73358993473ee8a1204de6e2011ca06ce3e468feb5ef27bcb0689"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/FinanceRegistrationFlowTest.java",
+    "before": null,
+    "after": "797b3824ee5c71c5bfdc69c67d670e7f8982b5c937d48c18b3046f0d7879d5dd"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java",
+    "before": "abe07b26bfd28d44143745a3459e024609babe7f4812d02e4d16262d5a2fa265",
+    "after": "2b8201bb21bcf988641638f3c7905bf2c40a19748d5d4c17d5c039d0f22bf7b2"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "96d1f65b7cdc38e8205e37ae9f0be79feab60f0144289ffae18c89bfe725c4c8",
+    "after": "3cef820e9b1ea584453dce77e1e1297c4f10dbc177f179fc50b2339852d0673d"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "358db84bec7b85338503ef0a0b691f41ad4c3b703b803af734eac40347a9c840",
+    "after": "8cdadaa9952a07c99d6385402b886b9498040af8e32ce3e2f40426c9903cb80b"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "7b80cffc5a4900a81acc1284a5ed4f86549d094cd1437c273155cf28bfdbe599",
+    "after": "871b5bdc8cf51906a2f278a1d15a345ce324594518fe67cc0a1ba5c2cd6c72a5"
+  },
+  {
+    "path": "tools/test_finance_registration_flow.py",
+    "before": null,
+    "after": "e29025fdc1b97c264de8403bcaf4bf9527c7a3b9d63f29fc813fcfdcafb8137e"
+  },
+  {
+    "path": "tools/test_nexa_reorganization.py",
+    "before": "40fda3fc8bd69923f5d479bda2c3353bc1a0c7940e9d01db899212305dca33e7",
+    "after": "e8f1a762bb2f9b4348506fd86dd1e5a1d223648e4f1961677316bfc47b689d72"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "bafe116d0ec45c44c05d38c148fa7122e8d4db458249bc7e47be99b5168715a1",
+    "after": "c7fb610734e6377cdbde7a9ee95e8efb68dcd8d2d0a3795c0867dd80726d1488"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "ba9f21cd1eac9e8bf60128a1569fe4a7aba65d98ec3bf9b7c56ee99c1ab0d8fa",
+    "after": "c0d6d0d6bcc10e7ff8860232ab3ed9c5f1c35f59f7152cc101c82a411e2eaa8c"
+  }
+]
