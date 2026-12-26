@@ -68,7 +68,7 @@ public class PickerMigrationFixture {
         clickDesc("بازیابی صندوق امن");setFields(VAULT);clickText("ادامه");choose("Nexa_QA_Vault.nexavault");waitApp(c);waitText("تأیید انتقال صندوق امن");assertTrue(NexaStore.readVaultStrict(c).isEmpty());clickText("تأیید جایگزینی");
         until(()->NexaStore.readVaultStrict(c).size()==1,"vault restore");vault(c);common(c);assertEquals(digest,photo(c));assertTrue(NexaStore.verifyPin(c,DST_PIN));assertTrue(NexaStore.verifyRecoveryCode(c,DST_RECOVERY));assertTrue(c.getSharedPreferences("migration_test_only",0).edit().putString("photo_digest",digest).commit());mark("vault restore and destination identity verified");
     }
-    @Test public void verifySourceStillPresent()throws Exception{Context c=context(SOURCE,280);common(c);String digest=photo(c);assertEquals(c.getSharedPreferences("migration_test_only",0).getString("photo_digest",""),digest);vault(c);assertTrue(NexaStore.verifyPin(c,SRC_PIN));assertTrue(NexaStore.verifyRecoveryCode(c,SRC_RECOVERY));System.out.println("SYNTHETIC_PHOTO_SHA256="+digest);}
+    @Test public void verifySourceStillPresent()throws Exception{Context c=context(SOURCE,280);common(c);String digest=photo(c);assertEquals(c.getSharedPreferences("migration_test_only",0).getString("photo_digest",""),digest);vault(c);assertTrue(NexaStore.verifyPin(c,SRC_PIN));assertTrue(NexaStore.verifyRecoveryCode(c,SRC_RECOVERY));report("SYNTHETIC_PHOTO_SHA256",digest);}
     @Test public void verifyDestinationAfterRestart()throws Exception{Context c=context(DEST,282);common(c);assertEquals(c.getSharedPreferences("migration_test_only",0).getString("photo_digest",""),photo(c));vault(c);assertTrue(NexaStore.verifyPin(c,DST_PIN));assertTrue(NexaStore.verifyRecoveryCode(c,DST_RECOVERY));}
     private android.app.Instrumentation inst(){return InstrumentationRegistry.getInstrumentation();}
     private android.app.UiAutomation ui(){return inst().getUiAutomation();}
@@ -78,7 +78,22 @@ public class PickerMigrationFixture {
         while(android.os.SystemClock.elapsedRealtime()<end){if(check.value())return;Thread.sleep(250);}
         fail("Timeout at "+stage);
     }
-    private void mark(String stage){System.out.println("PICKER_STAGE: "+stage);}
+    private void report(String key,String value){Bundle b=new Bundle();b.putString(key,value);inst().sendStatus(2,b);}
+    private void mark(String stage){report("PICKER_STAGE",stage);}
+    // Dump only resource IDs, classes, bounds and control state of the disposable system picker.
+    // Text values are excluded, including any editable field contents.
+    private void pickerEvidence(String stage){
+        android.view.accessibility.AccessibilityNodeInfo r=root();
+        if(r==null||!str(r.getPackageName()).endsWith(".documentsui"))return;
+        StringBuilder b=new StringBuilder(stage);
+        for(android.view.accessibility.AccessibilityNodeInfo n:nodes(r)){
+            if(!n.isVisibleToUser())continue;
+            android.graphics.Rect rect=new android.graphics.Rect();n.getBoundsInScreen(rect);
+            b.append("|").append(str(n.getViewIdResourceName())).append(":").append(str(n.getClassName())).append(":").append(rect.toShortString()).append(":click=").append(n.isClickable()).append(":enabled=").append(n.isEnabled());
+            if(!n.isEditable())for(String label:new String[]{"Downloads","Save","Open","Show roots","Open navigation drawer"})if(label.equalsIgnoreCase(str(n.getText()))||label.equalsIgnoreCase(str(n.getContentDescription())))b.append(":label=").append(label);
+        }
+        report("PICKER_UI",b.toString());
+    }
     private android.view.accessibility.AccessibilityNodeInfo root(){return ui().getRootInActiveWindow();}
     private String str(CharSequence s){return s==null?"":s.toString();}
     private java.util.ArrayList<android.view.accessibility.AccessibilityNodeInfo> nodes(android.view.accessibility.AccessibilityNodeInfo root){
@@ -87,7 +102,7 @@ public class PickerMigrationFixture {
     }
     private android.view.accessibility.AccessibilityNodeInfo find(String value,boolean description){
         for(android.view.accessibility.AccessibilityNodeInfo n:nodes(root())){
-            if(n.isVisibleToUser()&&value.equals(str(description?n.getContentDescription():n.getText())))return n;
+            if(n.isVisibleToUser()&&value.equalsIgnoreCase(str(description?n.getContentDescription():n.getText())))return n;
         }return null;
     }
     private boolean activate(android.view.accessibility.AccessibilityNodeInfo n){
@@ -124,20 +139,64 @@ public class PickerMigrationFixture {
     }
     private void waitApp(Context c)throws Exception{until(()->root()!=null&&c.getPackageName().equals(str(root().getPackageName())),"Nexa in foreground");}
     private void picker()throws Exception{until(()->root()!=null&&str(root().getPackageName()).endsWith(".documentsui"),"real Android DocumentsUI picker");}
+    private boolean docNode(android.view.accessibility.AccessibilityNodeInfo n){
+        return n!=null&&n.isVisibleToUser()&&n.isEnabled()&&str(n.getPackageName()).endsWith(".documentsui");
+    }
+    private boolean tapVisible(android.view.accessibility.AccessibilityNodeInfo n)throws Exception{
+        if(!docNode(n))return false;
+        android.graphics.Rect bounds=new android.graphics.Rect();n.getBoundsInScreen(bounds);if(bounds.isEmpty())return false;
+        long time=android.os.SystemClock.uptimeMillis();
+        android.view.MotionEvent down=android.view.MotionEvent.obtain(time,time,android.view.MotionEvent.ACTION_DOWN,bounds.centerX(),bounds.centerY(),0);
+        android.view.MotionEvent up=android.view.MotionEvent.obtain(time,time+60,android.view.MotionEvent.ACTION_UP,bounds.centerX(),bounds.centerY(),0);
+        try{return ui().injectInputEvent(down,true)&&ui().injectInputEvent(up,true);}finally{down.recycle();up.recycle();}
+    }
+    private android.view.accessibility.AccessibilityNodeInfo documentLabel(String label, boolean inRoots){
+        android.view.accessibility.AccessibilityNodeInfo best=null;
+        for(android.view.accessibility.AccessibilityNodeInfo n:nodes(root())){
+            if(!docNode(n)||!(label.equalsIgnoreCase(str(n.getText()))||label.equalsIgnoreCase(str(n.getContentDescription()))))continue;
+            if(inRoots){
+                android.view.accessibility.AccessibilityNodeInfo parent=n;
+                boolean inList=false;
+                while(parent!=null){String id=str(parent.getViewIdResourceName());if(id.endsWith(":id/roots_list")||id.endsWith(":id/roots")||id.endsWith(":id/roots_fragment")||str(parent.getClassName()).endsWith("ListView")||str(parent.getClassName()).endsWith("RecyclerView")){inList=true;break;}parent=parent.getParent();}
+                if(!inList)continue;
+            }
+            // Prefer a clickable row/button over a matching non-interactive title.
+            if(n.isClickable())return n;
+            if(best==null||(!hasClickableAncestor(best)&&hasClickableAncestor(n)))best=n;
+        }return best;
+    }
+    private boolean hasClickableAncestor(android.view.accessibility.AccessibilityNodeInfo n){while(n!=null){if(n.isClickable())return true;n=n.getParent();}return false;}
+    private boolean documentClick(String label,boolean inRoots)throws Exception{
+        android.view.accessibility.AccessibilityNodeInfo n=documentLabel(label,inRoots);
+        if(n==null)return false;
+        if(activate(n))return true;
+        return tapVisible(n);
+    }
     private void downloads()throws Exception{
-        picker();
-        // The system drawer exposes Downloads; use only the real system UI.
+        picker();pickerEvidence("picker entry");
+        // On some Android versions Downloads is already the active destination.
+        // Match the system breadcrumb only when no roots row is visible.
         android.view.accessibility.AccessibilityNodeInfo menu=find("Show roots",true);
         if(menu==null)menu=find("Open navigation drawer",true);
         if(menu==null)menu=find("Show roots",false);
-        if(menu!=null){assertTrue(activate(menu));clickText("Downloads");}
-        else {assertNotNull("Downloads destination shown",find("Downloads",false));}
-        Thread.sleep(500);
+        if(menu!=null){assertTrue("open picker drawer",activate(menu)||tapVisible(menu));Thread.sleep(750);pickerEvidence("drawer opened");
+            // Prefer the actual roots-list row, avoiding duplicate toolbar title text.
+            if(documentLabel("Downloads",true)!=null){assertTrue("Downloads roots row",documentClick("Downloads",true));}
+            else {
+                // Older API may not expose roots-list ID. Choose exact label with a clickable ancestor, or tap its current bounds.
+                assertTrue("Downloads visible label",documentClick("Downloads",false));
+            }
+        }else {assertNotNull("Downloads destination shown",documentLabel("Downloads",false));}
+        Thread.sleep(700);pickerEvidence("Downloads selected");
     }
     private void saveAs(String filename)throws Exception{
-        downloads();setFields(filename);clickText("Save");
+        downloads();setFields(filename);Thread.sleep(300);pickerEvidence("filename entered");
+        // API 26 renders the all-caps SAVE button; API 35 uses Save.
+        until(()->documentLabel("Save",false)!=null,"visible enabled save action");
+        assertTrue("system Save action",documentClick("Save",false));Thread.sleep(500);
     }
     private void choose(String filename)throws Exception{
-        downloads();clickText(filename);
+        downloads();until(()->documentLabel(filename,false)!=null,"file visible in Downloads");
+        assertTrue("system file selection",documentClick(filename,false));Thread.sleep(500);
     }
 }

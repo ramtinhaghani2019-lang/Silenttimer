@@ -49,7 +49,7 @@ run(){ local pkg=$1 method=$2; shift 2; adb shell am instrument -w -e class "$fi
 # Only actual DocumentsUI UI actions create files; no raw payload via instrumentation.
 run "$src" sourcePickerExport | tee "$evidence/source-picker.txt"
 grep -F 'OK (1 test)' "$evidence/source-picker.txt"
-for label in 'cancel picker' 'general export via picker' 'multi-MiB media export via picker' 'vault export via picker'; do grep -F "PICKER_STAGE: $label" "$evidence/source-picker.txt"; done
+for label in 'cancel picker' 'general export via picker' 'multi-MiB media export via picker' 'vault export via picker'; do grep -F "PICKER_STAGE=$label" "$evidence/source-picker.txt"; done
 # Verify files actually exist in Downloads and media is larger than 2 MiB; only sizes, not file bytes, are logged.
 for name in Nexa_QA_General.nexabackup Nexa_QA_Photos.nexamedia Nexa_QA_Vault.nexavault; do
   size=$(adb shell stat -c %s "/sdcard/Download/$name" | tr -d '\r')
@@ -64,7 +64,7 @@ digest=$(sed -nE 's/^.*SYNTHETIC_PHOTO_SHA256=([0-9a-f]{64}).*$/\1/p' "$evidence
 [[ $digest =~ ^[0-9a-f]{64}$ ]]
 run "$dst" destinationPickerImport -e expectedPhotoDigest "$digest" | tee "$evidence/destination-picker.txt"
 grep -F 'OK (1 test)' "$evidence/destination-picker.txt"
-for label in 'general import via picker and explicit review' 'multi-MiB media restore verified' 'vault restore and destination identity verified'; do grep -F "PICKER_STAGE: $label" "$evidence/destination-picker.txt"; done
+for label in 'general import via picker and explicit review' 'multi-MiB media restore verified' 'vault restore and destination identity verified'; do grep -F "PICKER_STAGE=$label" "$evidence/destination-picker.txt"; done
 adb shell am force-stop "$dst"
 run "$dst" verifyDestinationAfterRestart | tee "$evidence/destination-after-restart.txt"
 grep -F 'OK (1 test)' "$evidence/destination-after-restart.txt"
