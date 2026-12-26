@@ -48,9 +48,11 @@ run(){ local pkg=$1 method=$2; shift 2; adb shell am instrument -w -e class "$fi
 # Export the three encrypted, wholly synthetic streams through the instrumentation result.
 # Raw transfer data stays in ephemeral workdir, is not uploaded as an artifact.
 run "$src" exportFrom280 > "$work/export.raw"
-sed '/^INSTRUMENTATION_STATUS: MIGRATION_.*=/d' "$work/export.raw" > "$evidence/export.txt"
+# AndroidJUnitRunner may prefix the first status line with the fixture class.
+sed -E '/INSTRUMENTATION_STATUS: MIGRATION_(GENERAL|MEDIA|VAULT|DIGEST)=/d' "$work/export.raw" > "$evidence/export.txt"
+if grep -q 'INSTRUMENTATION_STATUS: MIGRATION_' "$evidence/export.txt"; then echo 'Unrecognized transfer status; refusing artifact export' >&2; exit 1; fi
 grep -F 'OK (1 test)' "$evidence/export.txt"
-get(){ sed -n "s/^INSTRUMENTATION_STATUS: MIGRATION_$1=//p" "$work/export.raw"; }
+get(){ sed -nE "s/^(com\.example\.silenttimer\.CrossPackageMigrationFixture:)?INSTRUMENTATION_STATUS: MIGRATION_$1=([A-Za-z0-9+\/=]+)$/\2/p" "$work/export.raw"; }
 for k in GENERAL MEDIA VAULT DIGEST; do test "$(get "$k" | wc -l)" = 1; done
 G=$(get GENERAL); M=$(get MEDIA); V=$(get VAULT); D=$(get DIGEST)
 for v in "$G" "$M" "$V" "$D"; do [[ $v =~ ^[A-Za-z0-9+/=]+$ ]]; test "${#v}" -lt 27000; done
