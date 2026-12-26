@@ -1,4 +1,4 @@
-name: Nexa independent migration 280 to 282
+name: Nexa independent file-picker migration 280 to 282
 on:
   push:
     branches: [nexa/migration-280-282]
@@ -263,7 +263,7 @@ jobs:
           path: nexa/ocr-native/
           if-no-files-found: error
   migration:
-    name: Distinct package migration API ${{ matrix.api-level }}
+    name: DocumentsUI distinct package migration API ${{ matrix.api-level }}
     needs: [prepare, native-build]
     strategy:
       fail-fast: false
@@ -303,7 +303,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Test synthetic exported backups between two installed apps
+      - name: Test actual DocumentsUI migration between two installed apps
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api-level }}
@@ -311,11 +311,11 @@ jobs:
           profile: pixel_6
           target: google_apis
           disable-animations: true
-          script: bash security/nexa-migration282/run_migration.sh source280 destination282 security/nexa-migration282/CrossPackageMigrationFixture.java migration-evidence
+          script: bash security/nexa-migration282/run_picker.sh source280 destination282 security/nexa-migration282/PickerMigrationFixture.java migration-evidence
       - name: Upload sanitized migration evidence, never backup data or keys
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: Nexa-Migration282-API-${{ matrix.api-level }}
+          name: Nexa-Picker282-API-${{ matrix.api-level }}
           path: migration-evidence/
           if-no-files-found: warn
