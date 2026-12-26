@@ -137,8 +137,8 @@ public class PickerMigrationFixture {
         if(find("بازیابی کامل اطلاعات عمومی",true)==null){android.view.accessibility.AccessibilityNodeInfo row=find("باز کردن 🗂 مرکز پشتیبان‌گیری و بازیابی",true);if(row!=null)assertTrue(activate(row));}
         Thread.sleep(500);
     }
-    private void waitApp(Context c)throws Exception{until(()->root()!=null&&c.getPackageName().equals(str(root().getPackageName())),"Nexa in foreground");}
-    private void picker()throws Exception{until(()->root()!=null&&str(root().getPackageName()).endsWith(".documentsui"),"real Android DocumentsUI picker");}
+    private void waitApp(Context c)throws Exception{until(()->{android.view.accessibility.AccessibilityNodeInfo observed=root();return observed!=null&&c.getPackageName().equals(str(observed.getPackageName()));},"Nexa in foreground");}
+    private void picker()throws Exception{until(()->{android.view.accessibility.AccessibilityNodeInfo observed=root();return observed!=null&&str(observed.getPackageName()).endsWith(".documentsui");},"real Android DocumentsUI picker");}
     private boolean docNode(android.view.accessibility.AccessibilityNodeInfo n){
         return n!=null&&n.isVisibleToUser()&&n.isEnabled()&&str(n.getPackageName()).endsWith(".documentsui");
     }
@@ -147,8 +147,14 @@ public class PickerMigrationFixture {
         android.graphics.Rect bounds=new android.graphics.Rect();n.getBoundsInScreen(bounds);if(bounds.isEmpty())return false;
         long time=android.os.SystemClock.uptimeMillis();
         android.view.MotionEvent down=android.view.MotionEvent.obtain(time,time,android.view.MotionEvent.ACTION_DOWN,bounds.centerX(),bounds.centerY(),0);
-        android.view.MotionEvent up=android.view.MotionEvent.obtain(time,time+60,android.view.MotionEvent.ACTION_UP,bounds.centerX(),bounds.centerY(),0);
-        try{return ui().injectInputEvent(down,true)&&ui().injectInputEvent(up,true);}finally{down.recycle();up.recycle();}
+        down.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+        try{
+            if(!ui().injectInputEvent(down,true))return false;
+            Thread.sleep(60);
+            android.view.MotionEvent up=android.view.MotionEvent.obtain(time,android.os.SystemClock.uptimeMillis(),android.view.MotionEvent.ACTION_UP,bounds.centerX(),bounds.centerY(),0);
+            up.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+            try{return ui().injectInputEvent(up,true);}finally{up.recycle();}
+        }finally{down.recycle();}
     }
     private android.view.accessibility.AccessibilityNodeInfo documentLabel(String label, boolean inRoots){
         android.view.accessibility.AccessibilityNodeInfo best=null;
@@ -202,26 +208,28 @@ public class PickerMigrationFixture {
     private boolean documentActive(){android.view.accessibility.AccessibilityNodeInfo r=root();return r!=null&&str(r.getPackageName()).endsWith(".documentsui");}
     private void choose(String filename)throws Exception{
         downloads();until(()->documentLabel(filename,false)!=null,"file visible in Downloads");
-        // On API26 the file label and its ancestors are non-clickable accessibility nodes;
-        // selecting the actual visible file tile uses a real touch on that exact label, not a parent action.
-        android.view.accessibility.AccessibilityNodeInfo row=documentLabel(filename,false);
-        assertTrue("tap system file label",tapVisible(row));Thread.sleep(750);pickerEvidence("after exact file tap");
+        android.view.accessibility.AccessibilityNodeInfo row=documentLabel(filename,false);assertNotNull(row);
+        android.view.accessibility.AccessibilityNodeInfo tile=row;
+        // API35 trace identified an enabled clickable item_root card enclosing the exact filename.
+        while(tile.getParent()!=null){String here=str(tile.getViewIdResourceName());if(here.endsWith(":id/item_root"))break;android.view.accessibility.AccessibilityNodeInfo up=tile.getParent();String id=str(up.getViewIdResourceName());if(id.endsWith(":id/dir_list")||id.endsWith(":id/file_list"))break;tile=up;}
+        android.graphics.Rect bounds=new android.graphics.Rect();tile.getBoundsInScreen(bounds);android.graphics.Rect label=new android.graphics.Rect();row.getBoundsInScreen(label);
+        android.view.accessibility.AccessibilityNodeInfo observed=root();assertNotNull(observed);android.graphics.Rect screen=new android.graphics.Rect();observed.getBoundsInScreen(screen);
+        String parentId=tile.getParent()==null?"":str(tile.getParent().getViewIdResourceName());
+        assertTrue("exact matching tile in observed file list",bounds.contains(label)&&bounds.height()<screen.height()/2&&(str(tile.getViewIdResourceName()).endsWith(":id/item_root")||parentId.endsWith(":id/dir_list")||parentId.endsWith(":id/file_list")));
+        // Invoke the exact file card's click, not a generic ancestor; otherwise real touchscreen tap.
+        boolean clicked=tile.isClickable()&&tile.performAction(android.view.accessibility.AccessibilityNodeInfo.ACTION_CLICK);
+        if(!clicked)assertTrue("touch exact matching file tile",tapVisible(tile));
+        Thread.sleep(1500);pickerEvidence("after exact file-card activation");
         if(documentActive()){
             android.view.accessibility.AccessibilityNodeInfo confirm=documentLabel("Open",false);
-            if(confirm!=null){assertTrue("system Open selected file",tapVisible(confirm));Thread.sleep(500);}
-            else {
-                // Older picker may activate its thumbnail tile rather than its nameplate. Find enclosing card from
-                // the observed current matching label and tap its visible center. Never select any other row.
-                row=documentLabel(filename,false);assertNotNull("same file remains visible",row);
-                android.view.accessibility.AccessibilityNodeInfo tile=row;
-                while(tile.getParent()!=null){android.view.accessibility.AccessibilityNodeInfo up=tile.getParent();String id=str(up.getViewIdResourceName());if(id.endsWith(":id/dir_list")||id.endsWith(":id/file_list"))break;tile=up;}
-                android.graphics.Rect bounds=new android.graphics.Rect();tile.getBoundsInScreen(bounds);android.graphics.Rect label=new android.graphics.Rect();row.getBoundsInScreen(label);
-                android.graphics.Rect screen=new android.graphics.Rect();root().getBoundsInScreen(screen);String parentId=tile.getParent()==null?"":str(tile.getParent().getViewIdResourceName());assertTrue("tile bounded around exact matching label in observed file list",bounds.contains(label)&&bounds.height()<screen.height()/2&&(parentId.endsWith(":id/dir_list")||parentId.endsWith(":id/file_list")));
-                assertTrue("tap exact containing file tile",tapVisible(tile));Thread.sleep(750);pickerEvidence("after exact tile tap");
-                confirm=documentLabel("Open",false);
-                if(documentActive()&&confirm!=null){assertTrue("system Open selected file",tapVisible(confirm));Thread.sleep(500);}
+            if(confirm!=null){assertTrue("system Open selected file",tapVisible(confirm));Thread.sleep(1500);}
+            else if(clicked){
+                // If accessibility click returned true without transition, re-read exact filename and use a
+                // real touch sourced as a touchscreen. No fabricated result, no other file or provider.
+                row=documentLabel(filename,false);assertNotNull("same file remains visible",row);assertTrue(tapVisible(row));Thread.sleep(1500);pickerEvidence("after touchscreen file selection");
+                confirm=documentLabel("Open",false);if(documentActive()&&confirm!=null){assertTrue(tapVisible(confirm));Thread.sleep(1000);}
             }
         }
-        assertFalse("actual system picker must close after selection",documentActive());
+        until(()->!documentActive(),"system picker closes after actual selection");
     }
 }
