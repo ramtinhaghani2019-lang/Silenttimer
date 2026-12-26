@@ -68,12 +68,24 @@ public class NexaOccasionSearchRouteTest {
     private Map<String,String> snapshot(){Map<String,String> m=new LinkedHashMap<>();for(String k:prior.keySet())m.put(k,prefs.getString(k,null));m.put("annual",annual.getString("items",null));return m;}
     private void select(Activity a,String tag){inst.runOnMainSync(()->{View v=root(a).findViewWithTag(tag);assertNotNull(v);assertTrue(v.performClick());});}
     private Activity search(String q){
-        Activity a=launch(new Intent(c,SearchActivity.class));
+        Activity a=launch(new Intent(c,SearchActivity.class));query(a,q);return a;
+    }
+    private void query(Activity a,String q){
         inst.runOnMainSync(()->{
             EditText field=(EditText)findView(root(a),"عبارت جست‌وجو در همه بخش‌های نکسا",true);assertNotNull(field);field.setText(q);
             View go=findView(root(a),"اجرای جست‌وجو در همه بخش‌های نکسا",true);assertNotNull(go);assertTrue(go.performClick());
             for(int i=0;i<6;i++)assertNotNull(root(a).findViewWithTag("nexa_search_filter_"+i));
-        });return a;
+        });
+    }
+    private void backToSearch(Activity destination,Activity search){
+        inst.runOnMainSync(destination::finish);
+        long end=SystemClock.elapsedRealtime()+8000;
+        while(SystemClock.elapsedRealtime()<end){
+            inst.waitForIdleSync();
+            boolean[] focused={false};inst.runOnMainSync(()->focused[0]=search.hasWindowFocus());
+            if(focused[0])return;SystemClock.sleep(120);
+        }
+        fail("Search page did not resume after returning from actual destination");
     }
     @Test public void searchIncludesExactAnnualOccasionWithoutChangingIt(){
         OccasionStore.save(c,occasion("annual-test295","تولد آزمایشی مستقل 295",false));
@@ -106,9 +118,12 @@ public class NexaOccasionSearchRouteTest {
         NexaStore.CaseItem hearing=new NexaStore.CaseItem();hearing.id="case295";hearing.title="پرونده نمونه 295";hearing.whenMillis=System.currentTimeMillis();NexaStore.addCase(c,hearing);
         NexaStore.TodoItem todo=new NexaStore.TodoItem();todo.id="todo295";todo.title="کار نمونه 295";todo.dueMillis=System.currentTimeMillis();NexaStore.addTodo(c,todo);
         Map<String,String> raw=snapshot();
-        Activity h=follow(search("نگهداری نمونه 295"),HomeCareActivity.class,"نگهداری نمونه 295",false);waitSelected(h,"nexa_home_row_home295");
-        Activity k=follow(search("پرونده نمونه 295"),CaseActivity.class,"پرونده نمونه 295",false);waitSelected(k,"nexa_case_row_case295");
-        Activity t=follow(search("کار نمونه 295"),NexaListActivity.class,"کار نمونه 295",false);waitSelected(t,"nexa_todo_row_todo295");
+        Activity original=search("نگهداری نمونه 295");
+        Activity h=follow(original,HomeCareActivity.class,"نگهداری نمونه 295",false);waitSelected(h,"nexa_home_row_home295");
+        backToSearch(h,original);query(original,"پرونده نمونه 295");
+        Activity k=follow(original,CaseActivity.class,"پرونده نمونه 295",false);waitSelected(k,"nexa_case_row_case295");
+        backToSearch(k,original);query(original,"کار نمونه 295");
+        Activity t=follow(original,NexaListActivity.class,"کار نمونه 295",false);waitSelected(t,"nexa_todo_row_todo295");
         assertEquals(raw,snapshot());
     }
     @Test public void globalSearchServiceOpensExactVehicleHistory(){
