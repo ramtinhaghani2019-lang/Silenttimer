@@ -57,15 +57,15 @@ public class PickerMigrationFixture {
     }
     @Test public void destinationPickerImport()throws Exception{
         Context c=context(DEST,282);assertTrue(PersonalFinanceStore.load(c).entries.isEmpty());assertTrue(NexaStore.shoppingReceipts(c).isEmpty());assertTrue(NexaStore.readVaultStrict(c).isEmpty());assertTrue(NexaStore.setPin(c,DST_PIN));assertTrue(NexaStore.setRecoveryCode(c,DST_RECOVERY));
-        open(c,DST_PIN);clickDesc("بازیابی کامل اطلاعات عمومی");choose("Nexa_QA_General.nexabackup");waitApp(c);
+        open(c,DST_PIN);clickDesc("بازیابی کامل اطلاعات عمومی");choose(testFile("generalFile"));waitApp(c);
         setFields(GENERAL);clickText("بررسی فایل");waitText("بررسی قبل از جایگزینی");assertTrue(PersonalFinanceStore.load(c).entries.isEmpty());clickText("تأیید جایگزینی");
         until(()->PersonalFinanceStore.load(c).entries.size()==1,"general restore");common(c);assertTrue(NexaStore.readVaultStrict(c).isEmpty());assertFalse(AttachmentStore.isOwnedPath(c,NexaStore.shoppingReceipts(c).get(0).localPath));mark("general import via picker and explicit review");
         // General import intentionally locks the session. Re-enter settings with normal synthetic PIN verification, not with restored credentials.
-        open(c,DST_PIN);clickDesc("بازیابی تصاویر فاکتور خرید");setFields(MEDIA);clickText("انتخاب فایل");choose("Nexa_QA_Photos.nexamedia");waitApp(c);
+        open(c,DST_PIN);clickDesc("بازیابی تصاویر فاکتور خرید");setFields(MEDIA);clickText("انتخاب فایل");choose(testFile("mediaFile"));waitApp(c);
         until(()->AttachmentStore.isOwnedPath(c,NexaStore.shoppingReceipts(c).get(0).localPath),"media restore");
         String digest=photo(c);assertTrue(new File(NexaStore.shoppingReceipts(c).get(0).localPath).length()>2*1024*1024);
         assertEquals(InstrumentationRegistry.getArguments().getString("expectedPhotoDigest"),digest);mark("multi-MiB media restore verified");
-        clickDesc("بازیابی صندوق امن");setFields(VAULT);clickText("ادامه");choose("Nexa_QA_Vault.nexavault");waitApp(c);waitText("تأیید انتقال صندوق امن");assertTrue(NexaStore.readVaultStrict(c).isEmpty());clickText("تأیید جایگزینی");
+        clickDesc("بازیابی صندوق امن");setFields(VAULT);clickText("ادامه");choose(testFile("vaultFile"));waitApp(c);waitText("تأیید انتقال صندوق امن");assertTrue(NexaStore.readVaultStrict(c).isEmpty());clickText("تأیید جایگزینی");
         until(()->NexaStore.readVaultStrict(c).size()==1,"vault restore");vault(c);common(c);assertEquals(digest,photo(c));assertTrue(NexaStore.verifyPin(c,DST_PIN));assertTrue(NexaStore.verifyRecoveryCode(c,DST_RECOVERY));assertTrue(c.getSharedPreferences("migration_test_only",0).edit().putString("photo_digest",digest).commit());mark("vault restore and destination identity verified");
     }
     @Test public void verifySourceStillPresent()throws Exception{Context c=context(SOURCE,280);common(c);String digest=photo(c);assertEquals(c.getSharedPreferences("migration_test_only",0).getString("photo_digest",""),digest);vault(c);assertTrue(NexaStore.verifyPin(c,SRC_PIN));assertTrue(NexaStore.verifyRecoveryCode(c,SRC_RECOVERY));report("SYNTHETIC_PHOTO_SHA256",digest);}
@@ -195,8 +195,33 @@ public class PickerMigrationFixture {
         until(()->documentLabel("Save",false)!=null,"visible enabled save action");
         assertTrue("system Save action",documentClick("Save",false));Thread.sleep(500);
     }
+    private String testFile(String key){
+        String name=InstrumentationRegistry.getArguments().getString(key);
+        assertNotNull(name);assertTrue(name.matches("Nexa_QA_(General|Photos|Vault)[.][A-Za-z0-9.]+"));return name;
+    }
+    private boolean documentActive(){android.view.accessibility.AccessibilityNodeInfo r=root();return r!=null&&str(r.getPackageName()).endsWith(".documentsui");}
     private void choose(String filename)throws Exception{
         downloads();until(()->documentLabel(filename,false)!=null,"file visible in Downloads");
-        assertTrue("system file selection",documentClick(filename,false));Thread.sleep(500);
+        // On API26 the file label and its ancestors are non-clickable accessibility nodes;
+        // selecting the actual visible file tile uses a real touch on that exact label, not a parent action.
+        android.view.accessibility.AccessibilityNodeInfo row=documentLabel(filename,false);
+        assertTrue("tap system file label",tapVisible(row));Thread.sleep(750);pickerEvidence("after exact file tap");
+        if(documentActive()){
+            android.view.accessibility.AccessibilityNodeInfo confirm=documentLabel("Open",false);
+            if(confirm!=null){assertTrue("system Open selected file",tapVisible(confirm));Thread.sleep(500);}
+            else {
+                // Older picker may activate its thumbnail tile rather than its nameplate. Find enclosing card from
+                // the observed current matching label and tap its visible center. Never select any other row.
+                row=documentLabel(filename,false);assertNotNull("same file remains visible",row);
+                android.view.accessibility.AccessibilityNodeInfo tile=row;
+                while(tile.getParent()!=null){android.view.accessibility.AccessibilityNodeInfo up=tile.getParent();String id=str(up.getViewIdResourceName());if(id.endsWith(":id/dir_list")||id.endsWith(":id/file_list"))break;tile=up;}
+                android.graphics.Rect bounds=new android.graphics.Rect();tile.getBoundsInScreen(bounds);android.graphics.Rect label=new android.graphics.Rect();row.getBoundsInScreen(label);
+                android.graphics.Rect screen=new android.graphics.Rect();root().getBoundsInScreen(screen);String parentId=tile.getParent()==null?"":str(tile.getParent().getViewIdResourceName());assertTrue("tile bounded around exact matching label in observed file list",bounds.contains(label)&&bounds.height()<screen.height()/2&&(parentId.endsWith(":id/dir_list")||parentId.endsWith(":id/file_list")));
+                assertTrue("tap exact containing file tile",tapVisible(tile));Thread.sleep(750);pickerEvidence("after exact tile tap");
+                confirm=documentLabel("Open",false);
+                if(documentActive()&&confirm!=null){assertTrue("system Open selected file",tapVisible(confirm));Thread.sleep(500);}
+            }
+        }
+        assertFalse("actual system picker must close after selection",documentActive());
     }
 }

@@ -50,19 +50,25 @@ run(){ local pkg=$1 method=$2; shift 2; adb shell am instrument -w -e class "$fi
 run "$src" sourcePickerExport | tee "$evidence/source-picker.txt"
 grep -F 'OK (1 test)' "$evidence/source-picker.txt"
 for label in 'cancel picker' 'general export via picker' 'multi-MiB media export via picker' 'vault export via picker'; do grep -F "PICKER_STAGE=$label" "$evidence/source-picker.txt"; done
-# Verify files actually exist in Downloads and media is larger than 2 MiB; only sizes, not file bytes, are logged.
-for name in Nexa_QA_General.nexabackup Nexa_QA_Photos.nexamedia Nexa_QA_Vault.nexavault; do
-  size=$(adb shell stat -c %s "/sdcard/Download/$name" | tr -d '\r')
+# Inspect the actual filenames chosen by the system; Android versions may append MIME extensions.
+# Only this isolated emulator's three synthetic prefix matches are read; preserve the real display names.
+declare -A names
+for kind in General Photos Vault; do
+  mapfile -t matches < <(adb shell "find /sdcard/Download -maxdepth 1 -type f -name 'Nexa_QA_${kind}.*'" | tr -d '\r')
+  if [[ ${#matches[@]} != 1 ]]; then echo "Expected exactly one synthetic $kind file" >&2; adb shell "find /sdcard/Download -maxdepth 1 -type f -name 'Nexa_QA_*'" | tr -d '\r' > "$evidence/synthetic-filenames.txt"; exit 1; fi
+  path=${matches[0]}; name=${path##*/}
+  [[ $name =~ ^Nexa_QA_${kind}\.[A-Za-z0-9.]+$ ]]; names[$kind]=$name
+  size=$(adb shell stat -c %s "$path" | tr -d '\r')
   [[ $size =~ ^[0-9]+$ ]]; test "$size" -gt 0
   echo "$name: $size bytes" >> "$evidence/file-sizes.txt"
-  if [[ $name == *Photos* ]]; then test "$size" -gt 2097152; fi
+  if [[ $kind == Photos ]]; then test "$size" -gt 2097152; fi
 done
 adb shell am force-stop "$src"
 run "$src" verifySourceStillPresent | tee "$evidence/source-before-import.txt"
 grep -F 'OK (1 test)' "$evidence/source-before-import.txt"
 digest=$(sed -nE 's/^.*SYNTHETIC_PHOTO_SHA256=([0-9a-f]{64}).*$/\1/p' "$evidence/source-before-import.txt" | sort -u)
 [[ $digest =~ ^[0-9a-f]{64}$ ]]
-run "$dst" destinationPickerImport -e expectedPhotoDigest "$digest" | tee "$evidence/destination-picker.txt"
+run "$dst" destinationPickerImport -e expectedPhotoDigest "$digest" -e generalFile "${names[General]}" -e mediaFile "${names[Photos]}" -e vaultFile "${names[Vault]}" | tee "$evidence/destination-picker.txt"
 grep -F 'OK (1 test)' "$evidence/destination-picker.txt"
 for label in 'general import via picker and explicit review' 'multi-MiB media restore verified' 'vault restore and destination identity verified'; do grep -F "PICKER_STAGE=$label" "$evidence/destination-picker.txt"; done
 adb shell am force-stop "$dst"
