@@ -336,7 +336,7 @@ jobs:
           head -1 apk-badging.txt > apk-identity.txt
           grep -F "package: name='com.example.silenttimer.regression'" apk-identity.txt
           grep -F "versionCode='283'" apk-identity.txt
-          grep -F "versionName='5.4.260'" apk-identity.txt
+          grep -F "versionName='5.4.261'" apk-identity.txt
           ! grep -F "application-debuggable" apk-badging.txt
           sha256sum "$apk" > apk.sha256
           "$aapt" dump permissions "$apk" > apk-permissions.txt
@@ -426,11 +426,7 @@ jobs:
             grep -F 'OK (1 test)' orbit-widget-proof/home-render.txt
             adb shell am instrument -w -e class com.example.silenttimer.R03OrbitInternalUiTest#actualOrbitInternalWidgetsNarrowBothThemes com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner > orbit-widget-proof/internal-render.txt
             grep -F 'OK (1 test)' orbit-widget-proof/internal-render.txt
-            for mode in light dark; do
-              adb exec-out run-as com.example.silenttimer.regression cat cache/orbit-native-$mode.png > orbit-widget-proof/home-$mode.png
-              adb exec-out run-as com.example.silenttimer.regression cat cache/orbit-internal-synthetic-$mode.png > orbit-widget-proof/internal-orbit-$mode.png
-              adb exec-out run-as com.example.silenttimer.regression cat cache/classic-internal-synthetic-$mode.png > orbit-widget-proof/internal-classic-$mode.png
-            done
+            for mode in light dark; do adb exec-out run-as com.example.silenttimer.regression cat cache/orbit-native-$mode.png > orbit-widget-proof/home-$mode.png && adb exec-out run-as com.example.silenttimer.regression cat cache/orbit-internal-synthetic-$mode.png > orbit-widget-proof/internal-orbit-$mode.png && adb exec-out run-as com.example.silenttimer.regression cat cache/classic-internal-synthetic-$mode.png > orbit-widget-proof/internal-classic-$mode.png || exit 1; done
             python3 -c 'from pathlib import Path; import struct; files=list(Path("orbit-widget-proof").glob("*.png")); assert len(files)==6; [(print(p,struct.unpack(">II",p.read_bytes()[16:24])), (p.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n") or (_ for _ in ()).throw(AssertionError(p))) for p in files]'
       - name: Upload regression reports
         if: always()
