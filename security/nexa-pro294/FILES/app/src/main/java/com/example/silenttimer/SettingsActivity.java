@@ -699,7 +699,7 @@ public class SettingsActivity extends Activity {
                                 .setTitle("مقایسه پشتیبان با مقصد")
                                 .setMessage(compared.detail+"\n\n"+compared.summary)
                                 .setPositiveButton("بستن",null);
-                            if(compared.reminders.count()>0)builder.setNeutralButton("افزودن یادآورهای غایب",(d,w)->{
+                            if(compared.reminders.count()>0)builder.setNeutralButton("افزودن یادآورهای غایب",(reportDialog,choice)->{
                                 if(!transferActive(token,epoch)||!hubReady()){compared.discard();return;}
                                 handed[0]=true;
                                 android.app.AlertDialog recovery=R03PlannerUi.plannerDialog(SettingsActivity.this)

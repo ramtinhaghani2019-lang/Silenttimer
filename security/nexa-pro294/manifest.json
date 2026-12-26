@@ -22,7 +22,7 @@
   {
     "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
     "before": "addfaa9c793039f80616a45a282f6ebcd66c2e49cbda42c5710811859f30ad35",
-    "after": "670123e04a7f8b43bdad9d8aa1d164a4fc5d5bb23c7882da7c14022e6450ed9c"
+    "after": "720a486aaceba6c9e8ecec959f3fe500c49a0b2d5a9e2d574410183db0d2d2e7"
   },
   {
     "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
@@ -52,7 +52,7 @@
   {
     "path": "tools/test_r03_private_page_rollout.py",
     "before": "f040ff6c3cbd64da2607961836eecb3a44ea61c5564512b410b9926183faf85e",
-    "after": "77a2bcd497b531aa80936582d1fcf4a1a026a71fec4c8e1d9f1d6182d8e8ad8b"
+    "after": "6908462bf5fe44e3931b229c80b3c4e938c14aebeb67cf1d4af1b5a9a096aa02"
   },
   {
     "path": "tools/test_release_remediation_contract.py",
