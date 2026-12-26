@@ -1,0 +1,62 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "b6f0b833b9eabfa5ac53550dba2a76e8ebfa428b97fd15d80508865beaf9f9c4",
+    "after": "caf5fc503b9c2bde55cd3a04def5d0a6ec9e82a386a09dee270a69951a90bc41"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03OrbitHomeUiTest.java",
+    "before": null,
+    "after": "0bc81a472d5ee7a0ba882c1d0d1726ab575923d8f12a7ead34b7f03a9787c2b3"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "ac880948fac044db116e9bf4f3a3ff9926346b776cf19481f3619889aeaafd94",
+    "after": "0e3bede57804fc6d2b925982bbc4bc2287310c2ab4e86254455da4dc7b1790d5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03OrbitHomeUi.java",
+    "before": null,
+    "after": "d4907bbf8b59d2a644f3da054c0621ced70864375d30495ce39137b0d9e8ca6b"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "066e19e5b40629bd59184ff457ae52e6b6d0fea77a3e7dcf1dce4c0598fc6d7b",
+    "after": "3138ac5026067eea6097481d13f3b394ee16fc83a3519526aa5e399c5440f4ef"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "93a4eda0cdf6c2c9136d496653c4a41f99f20d6a05e1625d3c92a55b10516288",
+    "after": "dd04f5774beaab115020d8d2884d27616aa6cefc52f0d8ced619f36c9e6057c5"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "b6e96a33267602ff57bc36537e234fa328d6090e5fa9f5d7add0d82f283d541f",
+    "after": "7df9c144f97c8069167b765ae92917e3c9e59e73db30cba067be939b9087c62b"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "92acc043821bfb9baf41df9cfb55cf25f35061daa8eab5c7c54fc1551aba887b",
+    "after": "e99e678a2fb6fbfed80986b87fcbd8654ed19089eb3180cb51a5782b1dc9e5d4"
+  },
+  {
+    "path": "tools/test_r03_home_scope.py",
+    "before": "6785e2fa26c6adf50e5850b03baea2117609fae2be32ce4c8ff941a6eaee2994",
+    "after": "90109e5e78bd86f5fef600e1c98f578795732e34c8d802b9d2fe6fa148d9008f"
+  },
+  {
+    "path": "tools/test_r03_luxury_home.py",
+    "before": "ea77c14e2895f7cd874b059a59e2b7a2c0cbd102567f0f070418404390880dbb",
+    "after": "05e498e71c5158865b1532f9c6084a94a640cb406449f41e5e76fb14f6f85703"
+  },
+  {
+    "path": "tools/test_r03_orbit_home.py",
+    "before": null,
+    "after": "c2f2135ecd480e66bc0672ad8bd6345a070af43d14df977a84d80e7081565062"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "c4bd6256d18c0be723d17fff7a25964e4863c7547c16d46103c79d1c257e773c",
+    "after": "96b9795d91d3969963d9717117cea913aab758f7628d10758f9c0fbb707106c1"
+  }
+]

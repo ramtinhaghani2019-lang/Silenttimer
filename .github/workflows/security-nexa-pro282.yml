@@ -1,0 +1,517 @@
+name: Nexa Pro candidate 282
+on:
+  push:
+    branches: [nexa/pro-282]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the exact repository ZIP and check signing material
+        run: |
+          set -euo pipefail
+          test "$(git hash-object Nexa_Latest_GitHub_Ready.zip)" = 49256db2ec32a7a638d56e8b3cd888d6d87cc7d0
+          python3 tools/check_source_security.py
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          sha256sum Nexa_Latest_GitHub_Ready.zip > evidence/original.sha256
+          unzip -tq Nexa_Latest_GitHub_Ready.zip
+      - name: Preserve exact baseline for reconciliation
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Exact-Baseline
+          path: |
+            Nexa_Latest_GitHub_Ready.zip
+            evidence/original.sha256
+            evidence/commit.txt
+          if-no-files-found: error
+      - name: Extract and validate existing PIN and UX patches
+        run: |
+          set -euo pipefail
+          mkdir nexa
+          unzip -q Nexa_Latest_GitHub_Ready.zip -d nexa
+          (cd nexa && python3 ../tools/patch_assets_pin_guard.py && python3 ../tools/check_assets_pin_guard.py)
+          python3 tools/preflight_ux.py nexa
+          (cd nexa && python3 ../tools/patch_ux_first_pass.py && python3 ../tools/check_ux_first_pass.py)
+      - name: Reproduce successful Phase A with its exact preimages
+        run: |
+          python3 security/phase-a/preflight.py nexa | tee evidence/phase-a-preimages.json
+          python3 security/phase-a/apply_phase_a.py nexa
+      - name: Verify and apply Phase B to the successful Phase A source
+        run: |
+          python3 security/phase-b/preflight.py nexa | tee evidence/phase-b-preimages.json
+          python3 security/phase-b/apply_phase_b.py nexa
+      - name: Verify and apply Phase C on the successful Phase B source
+        run: |
+          python3 security/phase-c/preflight.py nexa | tee evidence/phase-c-preimages.json
+          python3 security/phase-c/apply_phase_c.py nexa
+      - name: Apply final RC to exact verified Build 245
+        run: |
+          python3 security/final-rc/preflight.py nexa | tee evidence/final-rc-preimages.json
+          python3 security/final-rc/apply_final_rc.py nexa
+      - name: Apply remediation on exact verified Build 246
+        run: |
+          python3 security/release-remediation/preflight.py nexa | tee evidence/remediation-preimages.json
+          python3 security/release-remediation/apply_remediation.py nexa
+      - name: Apply guarded OCR upgrade on exact verified Build 247
+        run: |
+          python3 security/ocr-hardening/preflight.py nexa | tee evidence/ocr-preimages.json
+          python3 security/ocr-hardening/apply_ocr.py nexa
+      - name: Apply Persian integer recognition to Build 248
+        run: |
+          python3 security/fa-digits/preflight.py nexa > evidence/fa-preimages.json
+          python3 security/fa-digits/apply_ocr.py nexa
+      - name: Apply numeric cells to Build 249
+        run: |
+          python3 security/numbers/preflight.py nexa > evidence/numeric-preimages.json
+          python3 security/numbers/apply_ocr.py nexa
+      - name: Apply quality checks on Build 250
+        run: |
+          python3 security/quality/preflight.py nexa > evidence/quality-preimages.json
+          python3 security/quality/apply_ocr.py nexa
+      - name: Apply receipt review to Build 251
+        run: |
+          python3 security/review/preflight.py nexa > evidence/review-preimages.json
+          python3 security/review/apply_ocr.py nexa
+      - name: Apply market receipts to Build 252
+        run: |
+          python3 security/assets/preflight.py nexa > evidence/asset-preimages.json
+          python3 security/assets/apply_ocr.py nexa
+      - name: Apply framing to Build 253
+        run: |
+          python3 security/trim/preflight.py nexa > evidence/trim-preimages.json
+          python3 security/trim/apply_ocr.py nexa
+      - name: Apply Pilot release isolation to Build 254
+        run: |
+          python3 security/pilot/preflight.py nexa > evidence/pilot-preimages.json
+          python3 security/pilot/apply_ocr.py nexa
+      - name: Apply Pilot migration review to Build 255
+        run: |
+          python3 security/transfer/preflight.py nexa > evidence/transfer-preimages.json
+          python3 security/transfer/apply_ocr.py nexa
+      - name: Apply receipt media and Vault verification to Build 256
+        run: |
+          python3 security/media/preflight.py nexa > evidence/media-preimages.json
+          python3 security/media/apply_ocr.py nexa
+      - name: Apply backup center to Build 257
+        run: |
+          python3 security/hub/preflight.py nexa > evidence/hub-preimages.json
+          python3 security/hub/apply_ocr.py nexa
+      - name: Apply backup reminders to Build 258
+        run: |
+          python3 security/due/preflight.py nexa > evidence/due-preimages.json
+          python3 security/due/apply_ocr.py nexa
+      - name: Apply health dashboard to Build 259
+        run: |
+          python3 security/dash/preflight.py nexa > evidence/dash-preimages.json
+          python3 security/dash/apply_ocr.py nexa
+      - name: Apply notification inbox to Build 260
+        run: |
+          python3 security/inbox/preflight.py nexa > evidence/inbox-preimages.json
+          python3 security/inbox/apply_ocr.py nexa
+      - name: Apply home badge to Build 261
+        run: |
+          python3 security/badge/preflight.py nexa > evidence/badge-preimages.json
+          python3 security/badge/apply_ocr.py nexa
+      - name: Apply home layout to Build 262
+        run: |
+          python3 security/layout/preflight.py nexa > evidence/layout-preimages.json
+          python3 security/layout/apply_ocr.py nexa
+      - name: Apply home presets to Build 263
+        run: |
+          python3 security/presets/preflight.py nexa > evidence/presets-preimages.json
+          python3 security/presets/apply_ocr.py nexa
+      - name: Apply home schedule to Build 264
+        run: |
+          python3 security/rhythm/preflight.py nexa > evidence/rhythm-preimages.json
+          python3 security/rhythm/apply_ocr.py nexa
+      - name: Apply home transfer to Build 265
+        run: |
+          python3 security/carry/preflight.py nexa > evidence/carry-preimages.json
+          python3 security/carry/apply_ocr.py nexa
+      - name: Apply selective restore to Build 266
+        run: |
+          python3 security/pick/preflight.py nexa > evidence/pick-preimages.json
+          python3 security/pick/apply_ocr.py nexa
+      - name: Apply home undo to Build 267
+        run: |
+          python3 security/undo/preflight.py nexa > evidence/undo-preimages.json
+          python3 security/undo/apply_ocr.py nexa
+      - name: Apply performance to Build 268
+        run: |
+          python3 security/perf/preflight.py nexa > evidence/perf-preimages.json
+          python3 security/perf/apply_ocr.py nexa
+      - name: Apply RTL to Build 269
+        run: |
+          python3 security/rtl/preflight.py nexa > evidence/rtl-preimages.json
+          python3 security/rtl/apply_ocr.py nexa
+      - name: Apply accessibility to Build 270
+        run: |
+          python3 security/access/preflight.py nexa > evidence/access-preimages.json
+          python3 security/access/apply_ocr.py nexa
+      - name: Apply stability to Build 271
+        run: |
+          python3 security/stable/preflight.py nexa > evidence/stable-preimages.json
+          python3 security/stable/apply_ocr.py nexa
+      - name: Apply reboot to Build 272
+        run: |
+          python3 security/reboot/preflight.py nexa > evidence/reboot-preimages.json
+          python3 security/reboot/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro candidate to exact Build 273
+        run: |
+          python3 security/nexa-pro/preflight.py nexa > evidence/nexa-pro-preimages.json
+          python3 security/nexa-pro/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro refinements to candidate 274
+        run: |
+          python3 security/nexa-pro275/preflight.py nexa > evidence/nexa-pro275-preimages.json
+          python3 security/nexa-pro275/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro refinements to verified Build 275
+        run: |
+          python3 security/nexa-pro276/preflight.py nexa > evidence/nexa-pro276-preimages.json
+          python3 security/nexa-pro276/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro candidate to exact Build 276
+        run: |
+          python3 security/nexa-pro277/preflight.py nexa > evidence/nexa-pro277-preimages.json
+          python3 security/nexa-pro277/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro refinements to verified Build 277
+        run: |
+          python3 security/nexa-pro278/preflight.py nexa > evidence/nexa-pro278-preimages.json
+          python3 security/nexa-pro278/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro refinements to verified Build 278
+        run: |
+          python3 security/nexa-pro279/preflight.py nexa > evidence/nexa-pro279-preimages.json
+          python3 security/nexa-pro279/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro correction and visual refinements to candidate 279
+        run: |
+          python3 security/nexa-pro280/preflight.py nexa > evidence/nexa-pro280-preimages.json
+          python3 security/nexa-pro280/apply_ocr.py nexa
+      - name: Apply guarded Nexa Pro premium home refinement to verified Build 280
+        run: |
+          python3 security/nexa-pro281/preflight.py nexa > evidence/nexa-pro281-preimages.json
+          python3 security/nexa-pro281/apply_ocr.py nexa
+      - name: Archive verified Build 281 for isolated in-place upgrade test
+        run: |
+          (cd nexa && zip -qr ../Nexa-FA282-Upgrade-Baseline.zip .)
+          sha256sum Nexa-FA282-Upgrade-Baseline.zip > evidence/upgrade-baseline.sha256
+      - name: Upload upgrade baseline
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Upgrade-Baseline
+          path: Nexa-FA282-Upgrade-Baseline.zip
+          if-no-files-found: error
+      - name: Apply approved Orbit home redesign to verified Build 281
+        run: |
+          python3 security/nexa-pro282/preflight.py nexa > evidence/nexa-pro282-preimages.json
+          python3 security/nexa-pro282/apply_ocr.py nexa
+      - name: Save combined tested-source candidate
+        run: |
+          (cd nexa && zip -qr ../Nexa-FA282-Source.zip .)
+          sha256sum Nexa-FA282-Source.zip > evidence/candidate.sha256
+      - name: Upload candidate source
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Source
+          path: Nexa-FA282-Source.zip
+          if-no-files-found: error
+      - name: Upload preparation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Preparation-Evidence
+          path: evidence/
+          if-no-files-found: warn
+  native-build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Source
+      - run: mkdir nexa && unzip -q Nexa-FA282-Source.zip -d nexa
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Provision pinned Android NDK
+        run: |
+          set -euo pipefail
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          if test ! -x "$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"; then
+            manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            if test ! -x "$manager"; then manager="$(find -L "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)"; fi
+            test -x "$manager"
+            "$manager" --sdk_root="$ANDROID_HOME" "ndk;27.2.12479018"
+          fi
+          test -x "$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+      - name: Build verified native AAR from pinned upstream source
+        working-directory: nexa
+        run: bash tools/ocr_native/prepare.sh
+      - name: Upload native AAR and source provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Native
+          path: nexa/ocr-native/
+          if-no-files-found: error
+  build:
+    needs: [prepare, native-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Source
+      - run: mkdir nexa && unzip -q Nexa-FA282-Source.zip -d nexa
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Native
+          path: nexa/ocr-native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Run Phases A B C JVM and source contract checks
+        working-directory: nexa
+        run: |
+          bash tools/test_security_phase_a.sh
+          python3 tools/test_phase_a_contract.py
+          bash tools/test_security_phase_b.sh
+          python3 tools/test_phase_b_contract.py
+          bash tools/test_security_phase_c.sh
+          python3 tools/test_final_rc_contract.py
+          python3 tools/test_release_remediation_contract.py
+          python3 tools/test_r03_home_scope.py
+          python3 tools/test_r03_luxury_home.py
+          python3 tools/test_r03_orbit_home.py
+          python3 tools/test_build221_catalog_java.py
+          python3 tools/test_nexa_pro_route_preservation.py
+          python3 tools/test_r03_page_rollout.py
+          python3 tools/test_r03_planner_rollout.py
+          python3 tools/test_r03_finance_rollout.py
+          python3 tools/test_r03_life_rollout.py
+          python3 tools/test_r03_document_rollout.py
+          python3 tools/test_r03_time_rollout.py
+          python3 tools/test_r03_everyday_rollout.py
+          python3 tools/test_r03_private_page_rollout.py
+          python3 tools/test_assets_dark_hierarchy_237.py
+          python3 tools/test_focus_history_rollout.py
+          mkdir -p context-guard
+          javac -encoding UTF-8 -d context-guard tools/tests/R03ContextGuard.java
+          java -cp context-guard R03ContextGuard $(find app/src/main/java -name "*Activity.java" | sort)
+          mkdir -p pro-jvm
+          javac -encoding UTF-8 -d pro-jvm app/src/main/java/com/example/silenttimer/{AlertRules,ReminderOccurrenceGuard,ReminderRestorePolicy,BackgroundDiagnosticSanitizer,PersianDateUtil,PersonalFinance}.java tools/tests/{ReminderOccurrenceGuardSmokeTest,ReminderRestorePolicySmokeTest,BackgroundDiagnosticSanitizerSmokeTest,PersonalFinanceSmokeTest}.java
+          java -cp pro-jvm ReminderOccurrenceGuardSmokeTest
+          java -cp pro-jvm com.example.silenttimer.ReminderRestorePolicySmokeTest
+          java -cp pro-jvm com.example.silenttimer.BackgroundDiagnosticSanitizerSmokeTest
+          java -cp pro-jvm com.example.silenttimer.PersonalFinanceSmokeTest
+      - name: Build isolated non-debuggable release candidate and compile instrumentation
+        working-directory: nexa
+        run: gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleRelease assembleDebugAndroidTest
+      - name: Verify isolated package identity
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          apk=app/build/outputs/apk/release/app-release.apk
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging "$apk" > apk-badging.txt
+          head -1 apk-badging.txt > apk-identity.txt
+          grep -F "package: name='com.example.silenttimer.regression'" apk-identity.txt
+          grep -F "versionCode='282'" apk-identity.txt
+          grep -F "versionName='5.4.260'" apk-identity.txt
+          ! grep -F "application-debuggable" apk-badging.txt
+          sha256sum "$apk" > apk.sha256
+          "$aapt" dump permissions "$apk" > apk-permissions.txt
+          apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+          "$apksigner" verify --print-certs "$apk" > apk-signer.txt
+      - name: Verify actual APK native library and model hashes
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          python3 tools/ocr_native/verify_apk.py app/build/outputs/apk/release/app-release.apk ocr-native/native-build-evidence.json | tee apk-native-verification.json
+      - name: Upload the isolated APK and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-ISOLATED-RELEASE-APK
+          path: |
+            nexa/app/build/outputs/apk/release/app-release.apk
+            nexa/apk-identity.txt
+            nexa/apk.sha256
+            nexa/apk-permissions.txt
+            nexa/apk-signer.txt
+            nexa/apk-native-verification.json
+          if-no-files-found: error
+      - name: Assemble unsigned Pilot for offline signing
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaPilot=true assembleRelease
+          apk=app/build/outputs/apk/release/app-release-unsigned.apk
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging "$apk" > pilot-badging.txt
+          grep -F "package: name='com.example.silenttimer.pilot' versionCode='282'" pilot-badging.txt
+          grep -F "application-label:'Nexa Pilot'" pilot-badging.txt
+          ! grep -F application-debuggable pilot-badging.txt
+          python3 tools/ocr_native/verify_apk.py "$apk" ocr-native/native-build-evidence.json > pilot-native.json
+          sha256sum "$apk" > pilot.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Pilot-Unsigned
+          path: |
+            nexa/app/build/outputs/apk/release/app-release-unsigned.apk
+            nexa/pilot-badging.txt
+            nexa/pilot-native.json
+            nexa/pilot.sha256
+          if-no-files-found: error
+  regression:
+    needs: [prepare, native-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Source
+      - run: mkdir nexa && unzip -q Nexa-FA282-Source.zip -d nexa
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Native
+          path: nexa/ocr-native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the complete Android 14 emulator regression suite (including Phases A, B and C)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true connectedDebugAndroidTest
+            adb logcat -d -s NexaFrameBench:I > frame-benchmark.txt
+            mkdir -p orbit-widget-proof
+            for mode in light dark; do if adb exec-out run-as com.example.silenttimer.regression cat cache/orbit-native-$mode.png > orbit-widget-proof/$mode.png && test -s orbit-widget-proof/$mode.png; then echo "$mode rendered"; else rm -f orbit-widget-proof/$mode.png; echo "$mode proof unavailable"; fi; done
+      - name: Upload regression reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Android-Regression-Reports
+          path: |
+            nexa/frame-benchmark.txt
+            nexa/orbit-widget-proof/**
+            nexa/app/build/reports/androidTests/**
+            nexa/app/build/outputs/androidTest-results/**
+          if-no-files-found: warn
+  upgrade:
+    name: Upgrade Build 281 to 282 + recovery API ${{ matrix.api-level }}
+    needs: [prepare, native-build]
+    strategy:
+      fail-fast: false
+      matrix:
+        api-level: [26, 35]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Upgrade-Baseline
+      - run: |
+          mkdir nexa previous-rc
+          unzip -q Nexa-FA282-Source.zip -d nexa
+          unzip -q Nexa-FA282-Upgrade-Baseline.zip -d previous-rc
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Native
+          path: nexa/ocr-native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify in-place update and interrupted restore across process restart
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          working-directory: nexa
+          script: bash tools/run_release_remediation_upgrade.sh ../previous-rc
+      - name: Upload upgrade evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Upgrade-API-${{ matrix.api-level }}
+          path: nexa/upgrade-evidence/
+          if-no-files-found: warn
+  release-audit:
+    needs: [prepare, native-build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Source
+      - run: mkdir nexa && unzip -q Nexa-FA282-Source.zip -d nexa
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA282-Native
+          path: nexa/ocr-native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Inventory release dependencies and run Android lint
+        working-directory: nexa
+        run: |
+          mkdir -p audit-evidence
+          set +e
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true :app:dependencies --configuration releaseRuntimeClasspath > audit-evidence/release-dependencies.txt 2>&1
+          echo $? > audit-evidence/dependencies-exit.txt
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true lintRelease > audit-evidence/lint-release.txt 2>&1
+          echo $? > audit-evidence/lint-exit.txt
+          cp -r app/build/reports/lint-results-release* audit-evidence/ 2>/dev/null || true
+          test "$(cat audit-evidence/dependencies-exit.txt)" = 0 && test "$(cat audit-evidence/lint-exit.txt)" = 0
+      - name: Upload lint and dependency audit even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-FA282-Release-Audit
+          path: nexa/audit-evidence/
+          if-no-files-found: warn
