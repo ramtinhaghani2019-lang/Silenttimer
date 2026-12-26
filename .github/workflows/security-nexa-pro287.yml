@@ -456,7 +456,7 @@ jobs:
             adb shell am instrument -w -e class com.example.silenttimer.NexaPlanningFlowTest#actualTimelineRefreshFiltersAndCompletedStatus com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner > orbit-widget-proof/planning-render.txt
             grep -F 'OK (1 test)' orbit-widget-proof/planning-render.txt
             adb exec-out run-as com.example.silenttimer.regression cat cache/nexa287-timeline.png > orbit-widget-proof/planning-timeline.png
-            python3 -c 'from pathlib import Path; import struct; files=list(Path("orbit-widget-proof").glob("*.png")); assert len(files)==12; [(print(p,struct.unpack(">II",p.read_bytes()[16:24])), (p.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n") or (_ for _ in ()).throw(AssertionError(p))) for p in files]'
+            python3 -c 'from pathlib import Path; import struct; files=list(Path("orbit-widget-proof").glob("*.png")); assert len(files)==13; [(print(p,struct.unpack(">II",p.read_bytes()[16:24])), (p.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n") or (_ for _ in ()).throw(AssertionError(p))) for p in files]'
       - name: Upload regression reports
         if: always()
         uses: actions/upload-artifact@v4

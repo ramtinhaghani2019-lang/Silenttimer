@@ -132,19 +132,32 @@ public class NexaPlanningFlowTest {
         long now=System.currentTimeMillis();
         NexaStore.saveReminders(c,Collections.singletonList(reminder("nexa287_exact","قرار آزمایشی دقیق 287",now-120000L,true,false,"")));
         String raw=prefs.getString("reminders","");
-        Activity a=launch(TodayActivity.class);
+        Activity a=launch(TodayActivity.class);View[] firstRow={null};
         Activity editor=openFrom(a,ReminderEditActivity.class,()->{
             View row=findDescription(root(a),"، قرار آزمایشی دقیق 287، ",false);
-            assertNotNull(row);assertTrue(row.performClick());
+            assertNotNull(row);firstRow[0]=row;assertTrue(row.performClick());
         });
         assertEquals("nexa287_exact",editor.getIntent().getStringExtra("edit_id"));
         assertEquals(raw,prefs.getString("reminders",""));
         inst.runOnMainSync(editor::finish);inst.waitForIdleSync();
-        // Simulate stale display with deleted item; direct editor must not turn it into a new reminder.
-        NexaStore.saveReminders(c,Collections.emptyList());
+        // Wait for the real onResume rebuild, not just an idle queue during the transition.
+        boolean resumed=false;long deadline=SystemClock.elapsedRealtime()+6000;
+        while(SystemClock.elapsedRealtime()<deadline){
+            boolean[] ready={false};
+            inst.runOnMainSync(()->{
+                View row=findDescription(root(a),"، قرار آزمایشی دقیق 287، ",false);
+                ready[0]=row!=null&&row!=firstRow[0];
+            });
+            if(ready[0]){resumed=true;break;}SystemClock.sleep(120);
+        }
+        assertTrue("Today repopulates the still-existing reminder after return",resumed);
+        // Keep deletion and tap in one UI callback so onResume cannot refresh the stale row before tap.
         Activity overview=openFrom(a,RemindersActivity.class,()->{
             View row=findDescription(root(a),"، قرار آزمایشی دقیق 287، ",false);
-            assertNotNull(row);assertTrue(row.performClick());
+            assertNotNull("Visible row exists before synthetic deletion",row);
+            NexaStore.saveReminders(c,Collections.emptyList());
+            assertNull(NexaStore.reminder(c,"nexa287_exact"));
+            assertTrue(row.performClick());
         });
         assertFalse(overview.getIntent().hasExtra("edit_id"));
         assertTrue(NexaStore.reminders(c).isEmpty());
