@@ -1,0 +1,62 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "e950a00ca82736ac3feda0e146aa9bac437ba8703e75c581fe6e5f4f0eab3b71",
+    "after": "5dfd0aadd8d279018c8ad70d4f04cd7d0cca31d4f79d78cb989ad47eef075ebc"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaOccasionSearchRouteTest.java",
+    "before": null,
+    "after": "086377e9db67f270966599f22db6441bf446c74680a4747309c55370f8d945a7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AnnualOccasionsActivity.java",
+    "before": "1f5b03913d3e9672af479a6e6698bec599c147214a48db7a3d6da91e1fcc53d8",
+    "after": "5df9bd52f7f68e02c185aee2ee405894e82db735de7c9872421ed948296df518"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SearchActivity.java",
+    "before": "21d67cbb55530f73bf3eb791bbc52c1e84c8c85a8b06f8464248d072283511aa",
+    "after": "f8ade91d1843bc9e770e763df6456ddf77c47c0c2878a8e93e90e6ed007df29b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TimelineActivity.java",
+    "before": "e83f3e48e326f3a0e1ee76c7f925522f5cded0b544cb41890e2978b36fbd9625",
+    "after": "0526717fd612aba9c6fc9bc336eb9e0d69e16c09c661ab1ff307bfec55eaad9f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayActivity.java",
+    "before": "2eb2855776d8ddc56857b766b4afcb8e912aaecffb110b51989000e9f459f81f",
+    "after": "71dbb4932d2fab2ef2028877ae8aa523c869818afdaecc744155dd2d1b692d25"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "b2e83fa7dd81732c85e955efbef30c47e5dee9cf131bc5443111c4eeeae50961",
+    "after": "b3733aabe4c070dc1d2f07a70956aec31e2a7de74879fc0e520bda7a6c622f1a"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "6223ed2fe312714ddba869af5f173a9968baf0f4a13eee86e2c784dbbdf3f549",
+    "after": "d296ff1bc9c67358f2ddd4471a1b234dd8010e4a3edbda599b990b97b1ade1f0"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "403280a45093f773328e5d6d3fac6e2dd9ced32fd6913281e97fc28d0188eab8",
+    "after": "cdfd15fdb34ae7fc3127cd82179554a4ec37355254f2d711d70d79c41d19d1d9"
+  },
+  {
+    "path": "tools/test_nexa_occasion_search.py",
+    "before": null,
+    "after": "a369437e0ed1dce9553e94501e74e3952fa63b069e23c2760ab049a58e35542b"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "579d3dfe7c54b9d95ab683174db07248e7591ad20e2c67a03e5b29ffaf65cb1c",
+    "after": "ff53a9b0fb39f237eee8d8c3f2d7e20a2db70ed76662948ee4b42b0b361ab1e2"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "9065602d078a1404cdd3b9a74d05c85caad8016882fad8650a9b7cb47166f7fc",
+    "after": "8081e5e1966fc02103baffa4e761f10d2ed47829a6c730f11744e55a7ca8753b"
+  }
+]
