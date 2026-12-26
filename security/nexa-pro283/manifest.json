@@ -1,0 +1,107 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "caf5fc503b9c2bde55cd3a04def5d0a6ec9e82a386a09dee270a69951a90bc41",
+    "after": "cc1652d3fe7473c67ea6ab4c9f22703e19d94437aa74e8587f37620a369b6514"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03AppearanceTest.java",
+    "before": null,
+    "after": "a65d93228999baa1dbf6d6e1558bab503ffd51af0be163dfbfbf11b6c835bca4"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03OrbitInternalUiTest.java",
+    "before": null,
+    "after": "e3e83b73acfa1e051307d78e6d8c5e1b611da16086bb6cb357f47efb8d840299"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03OrbitLoginUiTest.java",
+    "before": null,
+    "after": "4145bd888d4c85e2be4ffabb4ea87a5e899c1bf11d28b1bedbfa25c3a77414fa"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AccountSetupActivity.java",
+    "before": "2ead0e894da353f27194a950321c84fafe40c456ecf6a7d4837f28b60a43f4a7",
+    "after": "2b8d3606e602be106edea39b01e091f378cf3acce11428326735256281ef4871"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AllowedCallsActivity.java",
+    "before": "eb36644b75d33b00d7732c7e30866a16036b5d1e05552798a8e8abf9fb262779",
+    "after": "14a76f8d59c06575a9cdd1ea11b17d7d202e782789734bc031f6d7f59a5da2e3"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "0e3bede57804fc6d2b925982bbc4bc2287310c2ab4e86254455da4dc7b1790d5",
+    "after": "ad78ca61a468e55ab6f2ac519f8ab9eca40014844db650b1e261cdcbd48958bd"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03Appearance.java",
+    "before": null,
+    "after": "ac6a902f4234ed53ab6efd6fd5ba5b013af5688f36fc38163551952443ce9ae6"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03HomeUi.java",
+    "before": "d56e81be87ab0c3cc8cbae300a058ca6c4f507f3461ee00c386fa19d23876c39",
+    "after": "4cbd6990bde12d844b837229e43744cfac35c346df87ab9cf290b8c720ac9619"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03OrbitHomeUi.java",
+    "before": "d4907bbf8b59d2a644f3da054c0621ced70864375d30495ce39137b0d9e8ca6b",
+    "after": "081dc3c45cea59f0bc3c4e09eefa37d52fcf640507564df602586ea4a5f631c8"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03OrbitInternalUi.java",
+    "before": null,
+    "after": "b78a08d693b7f565639d01477152a02069af4aaa765d81a82004d5b5424bc5e2"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03OrbitLoginUi.java",
+    "before": null,
+    "after": "adf46928f07313efe2194745dad79b238f19a0d0d8220ba6e31db8c259c8d13a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UnlockActivity.java",
+    "before": "39dad948e44693b8e141bb11b362ac94656005d430975623a393259a2443ed25",
+    "after": "b2de5d842d64353302e1b07bf221cd36bfc7ad640d7842f10ee289e2c1f04d71"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "3138ac5026067eea6097481d13f3b394ee16fc83a3519526aa5e399c5440f4ef",
+    "after": "3de72d9294b11f3264838dedb7dc8eec1360e857179d98b0b566309d761b454d"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "dd04f5774beaab115020d8d2884d27616aa6cefc52f0d8ced619f36c9e6057c5",
+    "after": "eece36e5a1a466421fc99a016b72c9c8ab30fcf02fe2107b0103b78d5502b9d9"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "7df9c144f97c8069167b765ae92917e3c9e59e73db30cba067be939b9087c62b",
+    "after": "1e5dd26e0db6a66e929f409030bacb02ea62774cec1fc4992c844d91a4e571f0"
+  },
+  {
+    "path": "tools/test_nexa_pro_route_preservation.py",
+    "before": "9a51c72a62d619cdc112375bb15534dfca34124d78d13c1bb389d9b12e30c87e",
+    "after": "d79ab833c8107c8748ee0f21c55410c528efde7fcd90acbef1120af6d505fe83"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "e99e678a2fb6fbfed80986b87fcbd8654ed19089eb3180cb51a5782b1dc9e5d4",
+    "after": "1d1180cc1170f248f4daf2a033eb41b7d2723a21582d18fdcb4f4f887eb56550"
+  },
+  {
+    "path": "tools/test_r03_appearance.py",
+    "before": null,
+    "after": "be840a195c443e46d2179edca07d78481fba448a42d6cb2bf4476c832c9b3dba"
+  },
+  {
+    "path": "tools/test_r03_login_scope.py",
+    "before": null,
+    "after": "b97773e894ea96470301dea92c0cc3b29c3d52ae29f81421f4dbded81b92d74b"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "96b9795d91d3969963d9717117cea913aab758f7628d10758f9c0fbb707106c1",
+    "after": "febb573fe87be51265b5bd04cbddcf8bfaf18cfa307817a466295d1fb2483abc"
+  }
+]
