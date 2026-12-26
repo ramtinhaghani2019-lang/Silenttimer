@@ -1,0 +1,87 @@
+plugins {
+    id 'com.android.application'
+}
+
+def pilotBuild = project.hasProperty('nexaPilot')
+if (pilotBuild && !project.hasProperty('nexaRegressionOnly')) {
+    throw new GradleException('Pilot requires an isolated build')
+}
+android {
+    namespace 'com.example.silenttimer'
+    compileSdk 35
+
+    // Needed for the regression test to compare installed package version
+    // with the version produced by the same Gradle configuration.
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.example.silenttimer"
+        manifestPlaceholders = [nexaDisplayName: pilotBuild ? 'Nexa Pilot' : 'Nexa']
+        minSdk 26
+        targetSdk 35
+        versionCode 281
+        versionName "5.4.259"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // Keep the existing update signing identity without publishing its key in source.
+    // GitHub Actions on the secure branch restores this file from repository secrets.
+    signingConfigs {
+        nexaStable {
+            if (!project.hasProperty('nexaRegressionOnly')) {
+                def keyPath = System.getenv('NEXA_KEYSTORE_PATH')
+                def storePass = System.getenv('NEXA_STORE_PASSWORD')
+                def keyName = System.getenv('NEXA_KEY_ALIAS')
+                def keyPass = System.getenv('NEXA_KEY_PASSWORD')
+                if (!keyPath || !storePass || !keyName || !keyPass) {
+                    throw new GradleException('Nexa production signing credentials are not configured')
+                }
+                storeFile file(keyPath)
+                storePassword storePass
+                keyAlias keyName
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (!project.hasProperty('nexaRegressionOnly')) signingConfig signingConfigs.nexaStable
+            if (project.hasProperty('nexaRegressionOnly')) applicationIdSuffix '.regression'
+        }
+        release {
+            minifyEnabled false
+            if (pilotBuild) {
+                applicationIdSuffix '.pilot'
+                // Deliberately unsigned. Private signing only after leaving CI.
+                signingConfig null
+            } else if (project.hasProperty('nexaRegressionOnly')) {
+                // A public RC must never carry the production package or signing identity.
+                applicationIdSuffix '.regression'
+                signingConfig signingConfigs.debug
+            } else {
+                signingConfig signingConfigs.nexaStable
+            }
+        }
+    }
+
+}
+
+
+dependencies {
+    // Local Persian/English OCR: screenshots never leave the device.
+    // Exact upstream 4.9.0 AAR, with only libpngx replaced by verified 1.6.59.
+    def hardenedAar = rootProject.file('ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar')
+    def checksum = rootProject.file('ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256')
+    if (!hardenedAar.isFile() || !checksum.isFile()) {
+        throw new GradleException('Verified OCR AAR absent; run tools/ocr_native/prepare.sh first')
+    }
+    def digest = java.security.MessageDigest.getInstance('SHA-256').digest(hardenedAar.bytes).encodeHex().toString()
+    if (digest != checksum.text.trim()) throw new GradleException('OCR AAR SHA-256 mismatch')
+    implementation files(hardenedAar)
+    implementation 'androidx.annotation:annotation:1.3.0'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+}

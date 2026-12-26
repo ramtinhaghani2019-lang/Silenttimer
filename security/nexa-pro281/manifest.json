@@ -1,0 +1,57 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "94dd297e5ee66642f557d4cac95e61a7d59960972860551ab6a76527282cfc02",
+    "after": "b6f0b833b9eabfa5ac53550dba2a76e8ebfa428b97fd15d80508865beaf9f9c4"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03LuxuryHomeUiTest.java",
+    "before": null,
+    "after": "71a5d833f375e268c000ed1f1fd04247e45e2486b5f5720f0f03ebcaba286b1f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "1581257cc2766fa3cb1c973d74b5c25f3fbaeccf690084baab72d4ad295e03f7",
+    "after": "ac880948fac044db116e9bf4f3a3ff9926346b776cf19481f3619889aeaafd94"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03LuxuryHomeUi.java",
+    "before": null,
+    "after": "014eb3a7eaa37d2e4bcb34e29bf944a112b7320ffa381d314e897474d6a90601"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "9acaccea294945530d7fe34ff006b3bfca18f2035cb68fe7df67a93a90a97f79",
+    "after": "066e19e5b40629bd59184ff457ae52e6b6d0fea77a3e7dcf1dce4c0598fc6d7b"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "15edeb1b0c4750a9cd31ebf704a8b486fe169e61706f9ce5c11f552deba6869a",
+    "after": "93a4eda0cdf6c2c9136d496653c4a41f99f20d6a05e1625d3c92a55b10516288"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "9409d2923d0c72fdc65fa23f51e852b79e832040731d4eef46d72dbadceac099",
+    "after": "b6e96a33267602ff57bc36537e234fa328d6090e5fa9f5d7add0d82f283d541f"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "35a4cc0a9fc110dd6574418f802b5e90d2f5d746d7d859fd4e13c6dd806e8f25",
+    "after": "92acc043821bfb9baf41df9cfb55cf25f35061daa8eab5c7c54fc1551aba887b"
+  },
+  {
+    "path": "tools/test_r03_home_scope.py",
+    "before": "363be52b025c79a323eb2b2b5d59080e0698f21652e73e8ea6ff4a5f98308569",
+    "after": "6785e2fa26c6adf50e5850b03baea2117609fae2be32ce4c8ff941a6eaee2994"
+  },
+  {
+    "path": "tools/test_r03_luxury_home.py",
+    "before": null,
+    "after": "ea77c14e2895f7cd874b059a59e2b7a2c0cbd102567f0f070418404390880dbb"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "1da6e7d57be3592f3b3d06e2046ebb9fcf4d966b2ff544f5da9f6f6d966c8e81",
+    "after": "c4bd6256d18c0be723d17fff7a25964e4863c7547c16d46103c79d1c257e773c"
+  }
+]
