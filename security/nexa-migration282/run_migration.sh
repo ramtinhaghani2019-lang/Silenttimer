@@ -34,7 +34,7 @@ unset NEXA_MIGRATION_TEST_PASSWORD
 grep -F "package: name='$src' versionCode='280'" "$evidence/source-badging.txt"; grep -F "package: name='$dst' versionCode='282'" "$evidence/destination-badging.txt"
 ! grep -F application-debuggable "$evidence/source-badging.txt"; ! grep -F application-debuggable "$evidence/destination-badging.txt"
 for pair in "source:$srcapk" "destination:$work/pilot.apk" "source-test:$srctest" "destination-test:$work/pilot-test.apk"; do "$apksigner" verify --print-certs "${pair#*:}" > "$evidence/${pair%%:*}-cert.txt"; done
-cert(){ sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$evidence/$1-cert.txt"; }
+cert(){ sed -nE 's/^(Signer #[0-9]+|V[0-9]+(\.[0-9]+)? Signer:) certificate SHA-256 digest: ([[:xdigit:]]{64})[[:space:]]*$/\3/p' "$evidence/$1-cert.txt" | tr '[:upper:]' '[:lower:]' | sort -u; }
 [[ $(cert source) =~ ^[0-9a-f]{64}$ && $(cert destination) =~ ^[0-9a-f]{64}$ ]]
 test "$(cert source)" != "$(cert destination)"
 test "$(cert source)" = "$(cert source-test)"
