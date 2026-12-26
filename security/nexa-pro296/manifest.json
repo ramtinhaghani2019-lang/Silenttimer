@@ -1,0 +1,92 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "5dfd0aadd8d279018c8ad70d4f04cd7d0cca31d4f79d78cb989ad47eef075ebc",
+    "after": "9d81d8c39170b6bfd49a394747a7aa14f5614dc7d427f0c84f91d51e234d89e3"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/LedgerRecoveryPlanTest.java",
+    "before": null,
+    "after": "c9de29b29026dd165371f82e3d02f9cd7692d24e056a89b19f7d77747a08b637"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaMedicineRouteTest.java",
+    "before": null,
+    "after": "47945bb8ef06aa20fc5f8ea45827337fce505639facd34698cb15c25ddd8b879"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupComparison.java",
+    "before": "6eac4fa1bb81b8ca9239e394177c38a067de10f34ca57502d5e173c14159926a",
+    "after": "374de096332614aedcf49976d1f8682ecb2cc4baf9364509483c1d7b9bef2d08"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/LedgerRecoveryPlan.java",
+    "before": null,
+    "after": "0e8cf239c52fd2d59503e1aa6e310d164ef671c03b9bca1f7bef2533c1873f42"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MedicineActivity.java",
+    "before": "2ec160cfcfce071e3fc3a56e06d16eb0a6bdc88d83b01eec87bc88d0f407530c",
+    "after": "3040c237687c1d7e996edafb02e63509c351359a0a8dd68020844614a3e3f105"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SearchActivity.java",
+    "before": "f8ade91d1843bc9e770e763df6456ddf77c47c0c2878a8e93e90e6ed007df29b",
+    "after": "09090ecbfda6addb1c423570f475f7a038f7d1807d6cd87bc6469dc3b8e1a767"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "720a486aaceba6c9e8ecec959f3fe500c49a0b2d5a9e2d574410183db0d2d2e7",
+    "after": "3b386308f7c78df63c145823db59c390126c676a423e2f7045d2fd99d3535861"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TimelineActivity.java",
+    "before": "0526717fd612aba9c6fc9bc336eb9e0d69e16c09c661ab1ff307bfec55eaad9f",
+    "after": "0c339566f48970177d03779d3e8d960ffe0b5d06d6dd9c2e4d8052973b233353"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayActivity.java",
+    "before": "71dbb4932d2fab2ef2028877ae8aa523c869818afdaecc744155dd2d1b692d25",
+    "after": "f9f423776a6d8a95532fbcd525846402f1bfbe8593442ae3a4289cfa0e582345"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "b3733aabe4c070dc1d2f07a70956aec31e2a7de74879fc0e520bda7a6c622f1a",
+    "after": "abf20bc88fba3054b25555747fe5b560df70c373ef58dffce4e8b4e5bc2574e2"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "d296ff1bc9c67358f2ddd4471a1b234dd8010e4a3edbda599b990b97b1ade1f0",
+    "after": "e1a85835b34632c658d1352454dd6893e47884c4c1d239e019f6d903bc98a72a"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "cdfd15fdb34ae7fc3127cd82179554a4ec37355254f2d711d70d79c41d19d1d9",
+    "after": "98770fea92980af7d5888a07e12f09dc3d06599b052148ec599913efb60f53e7"
+  },
+  {
+    "path": "tools/test_nexa_ledger_medicine.py",
+    "before": null,
+    "after": "4cbc66f80fecfd8bd5177fc8eedbf2df0607c696a801f83269f3459efff417ae"
+  },
+  {
+    "path": "tools/test_nexa_reorganization.py",
+    "before": "e8f1a762bb2f9b4348506fd86dd1e5a1d223648e4f1961677316bfc47b689d72",
+    "after": "905f275cd2bcbd147b133e764451030e5495100897e4bbaa514e127ecc1c57f4"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "ff53a9b0fb39f237eee8d8c3f2d7e20a2db70ed76662948ee4b42b0b361ab1e2",
+    "after": "9ad7eafde404de1e0616c1ff0c1899befff876597affa0a027a739466706645c"
+  },
+  {
+    "path": "tools/test_r03_private_page_rollout.py",
+    "before": "6908462bf5fe44e3931b229c80b3c4e938c14aebeb67cf1d4af1b5a9a096aa02",
+    "after": "987da56563fd26ba831c4ef23e93ce9b21d03a142d01723ecf67649f0a645ba1"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "8081e5e1966fc02103baffa4e761f10d2ed47829a6c730f11744e55a7ca8753b",
+    "after": "9454f8ebfe12445f37425996823c748808c3434ace56bf2a04bb63fe701a6d20"
+  }
+]
