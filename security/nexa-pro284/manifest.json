@@ -1,0 +1,72 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "cc1652d3fe7473c67ea6ab4c9f22703e19d94437aa74e8587f37620a369b6514",
+    "after": "3fef050e22ec848ee21ae9805eeaacca949e444719c9400276c6be11a4e3a295"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03OrbitFocusUiTest.java",
+    "before": null,
+    "after": "47575d0c9ffcd0b0ec9aa0848114201430b9df3668ad3bd685bcb98381ec8631"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/EmergencyActivity.java",
+    "before": "4b9631bceffc997c58834d517b8ee9bad58f1febb322592433db79b20e3b483e",
+    "after": "fc3c13fd0be046704f658a02dde774476e576b9a978ce230e3fdce4ed73a2636"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03OrbitFocusUi.java",
+    "before": null,
+    "after": "0cc6720d72dc9bf76a650b3af455c12d59d1bd6a3f684b56020d467eb91e9baf"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SilentHubActivity.java",
+    "before": "bc9879b1c4d7798e083abc757fb7be489e1172e90c00cc2e92f1cb8525a41d83",
+    "after": "cdde36f89d3a8acdc7e1654ee514903b1c357472be1eb4f3b94c822130e4e496"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SmartSilentActivity.java",
+    "before": "cd6df3cb88f3f42ca5fb9cf8e1de196149d12382d9980c2b3dad60df30d682b7",
+    "after": "485d4b128211285fe725e15a4744c9822c9645bdf112d14e1337adcc6ca357e1"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "3de72d9294b11f3264838dedb7dc8eec1360e857179d98b0b566309d761b454d",
+    "after": "a9740fd61fbcfe9d81a73390dee1a44700c84820a24cf17836f08ba1c9d89ef5"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "eece36e5a1a466421fc99a016b72c9c8ab30fcf02fe2107b0103b78d5502b9d9",
+    "after": "73b8adc990a498164ae8b20c3ba16a19783a07b4ef794ca2e4302c8975b56297"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "1e5dd26e0db6a66e929f409030bacb02ea62774cec1fc4992c844d91a4e571f0",
+    "after": "803f5ecca91715bce46b489fc18342409da0d49855c1bec91440cd4b4ba874a2"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "1d1180cc1170f248f4daf2a033eb41b7d2723a21582d18fdcb4f4f887eb56550",
+    "after": "78b5756bac178a57b4191ef7651d745822c24bac714dbc4643266648b64607fe"
+  },
+  {
+    "path": "tools/test_r03_everyday_rollout.py",
+    "before": "d6704b5ef3988c2daddaa4ab6d1e6beff23818c33eab969c37c783c287a1ade9",
+    "after": "66c8745470815fb1f14c4771d3086beefcbec6349554e740372e177aa39732a7"
+  },
+  {
+    "path": "tools/test_r03_orbit_focus_scope.py",
+    "before": null,
+    "after": "434a7b1455f63f1fb5282086a577a3dc33a07f8842966008186e126e4b55771a"
+  },
+  {
+    "path": "tools/test_r03_time_rollout.py",
+    "before": "b881edde1464b254462c4e9cee8b5da06fe54011335327b686a3a4f5a0ec98a0",
+    "after": "0c8565c84dfe6e98ef8a1e0d7e44658031f92ab643158386395836c518612209"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "febb573fe87be51265b5bd04cbddcf8bfaf18cfa307817a466295d1fb2483abc",
+    "after": "f163b3fdac96387324d1dc7b69cf8590bb6b6334252afa73f000522b1039e6b2"
+  }
+]
