@@ -1,0 +1,62 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "aefc9d23f1337aabe242e067c4c73b95ba5e5f420c39ad346302b88a58ff8e11",
+    "after": "4cd9261dfe0583d043e286873d8e1f930f1c9e7d2134fbe3d330da94ddb41fc1"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaDailyRouteTest.java",
+    "before": null,
+    "after": "13a0a6518e16223a2fc2ab013b90fd1943372bf5586d70b132708ee0cc9c9d36"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/DocsActivity.java",
+    "before": "11409933fa38af50de3de5bf62029e4c8be4b4cf0155a8cc2d882862ef414cd7",
+    "after": "782401d5ec1c68ba28f72edb4730a6fa802b25429abdb6e53c6679a846733e33"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaListActivity.java",
+    "before": "abced00da9a12e064c16cfeae0f995cbd2973c5ae4e2e7c496310eb6aabccb9a",
+    "after": "7dbae12519e821e6eeb57d0cba29023b349d3a323d30d2033c3f0b295c98dfef"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TimelineActivity.java",
+    "before": "ce523a5ecf2bc2b281a2a95330a034c42eb2e3eb395b410eab58ee2a4ad3ee8e",
+    "after": "c258c8e064f5b90acfa7a2704fdcc0cc8a5371ae812d1c33789d05ed3bb7f7ee"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayActivity.java",
+    "before": "b861dc8170fe67eb5ce614cf7cd3d37aa2f690104c02bd97774d154fb36d8700",
+    "after": "493e9229d43a6b765ce6d6a5475ff6b466ba9217af6ad0d3305c624583630800"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "215efa9e31d44d2ac0f88bba9cde130050ebc6c60ff79ebc21297fde878bea11",
+    "after": "37071b7058903bd389528c9d65325fd72c3fe3512db2570b9ec5aee7195d798b"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "2813136eaa30692f1e47da3fa8eab657e2c73d6fe09bb126835668584d4a0a73",
+    "after": "1f7c49919609ce3fc6ce10520632edf14873f3e40103568de082e0dfe12352c6"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "c3d373dd1bf729af631589abc0a8bd95f83809a03e8d4b5355d0662b1b548e1b",
+    "after": "604d8638acee104546dcb72f061372a1375af98d3ea73f156a957985f4653ab6"
+  },
+  {
+    "path": "tools/test_nexa_daily_routes.py",
+    "before": null,
+    "after": "45c841fd4a02e7fa061f8c535b2845db5bf91a80f50e0354d35533c369a7f563"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "d86c17d12bca9c1bcf5f61d0aa9f7775862c0015212d967c88d12bebe782dcf3",
+    "after": "140dff70195262c840b1e6f266bd61a4e28f67e245d3d1ff1a94bd187164ac61"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "0ddcb6b5beb269daa37d5f000fddd6dcefe9aa91398524835f319a4636136dcc",
+    "after": "f2b3bd97c63194c90eca0dcdd3b63a4746f5ea869027b38312870714178b6e26"
+  }
+]
