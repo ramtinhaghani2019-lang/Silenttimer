@@ -1,0 +1,22 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java",
+    "before": "532ff71d9d5f5d1d8d46f62ccee371e850efe0cf63150e8953fae48fa401cb97",
+    "after": "a6e5322e360e73392068d38b8c393e30086fea0ff3aa294f6e3a5bd024d8d973"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AppPrefs.java",
+    "before": "15dc8805aeb8fdbc27dce433298037ebf0369f284d90cdd42607d115f029b2b5",
+    "after": "870af47dfabb53dab2d69e93d134d49ef1a2979c2a6a846202e457bec26e7cf3"
+  },
+  {
+    "path": "tools/test_r03_everyday_rollout.py",
+    "before": "ea84249075be430ad7d3c2fa2eff1267fad605343260c4970a2b895b708be542",
+    "after": "148c9c57f803f0f1b3b2007880b41354e9fec5c15781a0e04d13e532685af1dc"
+  },
+  {
+    "path": "tools/qa/BatteryThresholdStartupAuditTest.java",
+    "before": null,
+    "after": "45709353a0f51754b1c6df878f33b372188af1a05887677958b5f1ad134008ff"
+  }
+]
