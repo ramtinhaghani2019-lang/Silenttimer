@@ -1,0 +1,47 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/DocsActivity.java",
+    "before": "782401d5ec1c68ba28f72edb4730a6fa802b25429abdb6e53c6679a846733e33",
+    "after": "d5de1d8fa0adea9a8b36d38a698ebee5e01c93f675eba1e05b68bfe7d2420658"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/LedgerActivity.java",
+    "before": "d225b0309380badb0f97c0508f1fb36b0afeb6f800250ded8aab1a7ee93a5f3c",
+    "after": "2bb59daf086363a9fc8d3478ff4c99745cef3b35cd93de47ef21d98b6afabac2"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/RemindersActivity.java",
+    "before": "e671f1935e5052cef53388b4d99bf26eb91a88de69583842b2931d9fecf3cd1a",
+    "after": "e7f22ec92d1e75c0b8f46cf9988dfab49e726e33f2ac1493b256dfbe0325298c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AnnualOccasionsActivity.java",
+    "before": "5df9bd52f7f68e02c185aee2ee405894e82db735de7c9872421ed948296df518",
+    "after": "bb499335941f72d1d07061945ed8b2f8d7a0a914ba4b4b0ff947c72f358c68b2"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/GarageActivity.java",
+    "before": "36ae195424dc0069ff1be36f483ecc535d514519554341b32bb9f87e01ac3da3",
+    "after": "3ba11d4894a89a7e9a1161955c3446d6e2c9017b1db28bd4164c5f7d68bb2b43"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/CaseActivity.java",
+    "before": "010ec95cefec24f077b53e3c020c5a2ec9a214e5be6c56743250fc8171a9583d",
+    "after": "fb042dca9278c271bbe9f90bf439022a022946d4f569bc3320aa0c20d524aae4"
+  },
+  {
+    "path": "tools/test_nexa_touch_targets_304.py",
+    "before": null,
+    "after": "9eeebdcdbe9db22ffbb085dc31b489f46197ce739868863bb442ba81e3944fe0"
+  },
+  {
+    "path": "tools/qa/NexaBroadRouteAuditTest.java",
+    "before": null,
+    "after": "12bb2aece5babd3ae70369014d24601a3e76b9d8dcc03fcf21aca675cf145bb7"
+  },
+  {
+    "path": "tools/qa/validate_broad_304.py",
+    "before": null,
+    "after": "dff0665d4b9ebee97270ba9497db3b8de448099fa60cdcf9a7ea2d4c62778ebd"
+  }
+]
