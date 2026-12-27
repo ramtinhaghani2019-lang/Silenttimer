@@ -272,6 +272,10 @@ jobs:
         run: |
           python3 security/nexa-pro298/preflight.py nexa > evidence/nexa-pro298-preimages.json
           python3 security/nexa-pro298/apply_ocr.py nexa
+      - name: Apply exact guarded R03 lifecycle synchronization and stable party selection
+        run: |
+          python3 security/nexa-pro298-r3/preflight.py nexa > evidence/nexa-pro298-r3-preimages.json
+          python3 security/nexa-pro298-r3/apply_ocr.py nexa
       - name: Save combined tested-source candidate
         run: |
           (cd nexa && zip -qr ../Nexa-FA298-Source.zip .)

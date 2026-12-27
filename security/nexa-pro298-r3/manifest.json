@@ -1,0 +1,22 @@
+[
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaAppearanceCoherenceTest.java",
+    "before": "4017db904d9403164f2a8b7f1397543a9159a7d89dcd4b1015b2121bbf10908e",
+    "after": "5c96389a3f26581e8ccd8994f2179caa513445232a98abeac3a3f4803bd4544c"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaLedgerRegistrationTest.java",
+    "before": "28da94248f68a621273bb0b5f8d8d3ba29d3711cbe3325106ac4be8f7cb8df07",
+    "after": "6f9581be6a76336ed806669d3d930241263aed8abc37321b56ec616b292aed5b"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/LedgerActivity.java",
+    "before": "2fb6d05bffdc412c4f2ea07752d195d3e086e2b0781c1b2f5dc9573fcef857a1",
+    "after": "d225b0309380badb0f97c0508f1fb36b0afeb6f800250ded8aab1a7ee93a5f3c"
+  },
+  {
+    "path": "tools/test_nexa_ledger_registration.py",
+    "before": "884db1f6b8c1c68ca42530e86dbeda3563aaf0d3562b6477178d5e336aec4d65",
+    "after": "5fff956f786355e6f331371f79d2a613bcad024072302dda1ad7d5a143477357"
+  }
+]
