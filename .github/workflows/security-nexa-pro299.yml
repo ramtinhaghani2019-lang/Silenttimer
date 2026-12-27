@@ -298,6 +298,10 @@ jobs:
         run: |
           python3 security/nexa-pro299-r2/preflight.py nexa > evidence/nexa-pro299-r2-preimages.json
           python3 security/nexa-pro299-r2/apply_ocr.py nexa
+      - name: Apply exact R03 normalized full comparison section fingerprint
+        run: |
+          python3 security/nexa-pro299-r3/preflight.py nexa > evidence/nexa-pro299-r3-preimages.json
+          python3 security/nexa-pro299-r3/apply_ocr.py nexa
       - name: Save combined tested-source candidate
         run: |
           (cd nexa && zip -qr ../Nexa-FA299-Source.zip .)
