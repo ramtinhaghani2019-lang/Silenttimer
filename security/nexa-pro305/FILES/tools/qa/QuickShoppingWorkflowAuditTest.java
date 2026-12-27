@@ -137,26 +137,6 @@ public class QuickShoppingWorkflowAuditTest {
         SystemClock.sleep(50);MotionEvent release=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,r.exactCenterX(),r.exactCenterY(),0);release.setSource(InputDevice.SOURCE_TOUCHSCREEN);
         try{inst.sendPointerSync(release);}finally{release.recycle();}inst.waitForIdleSync();
     }
-    // One accessibility action on the actual focused dialog, not a possibly stale coordinate.
-    private void clickFocusedDialog(String title,String control){
-        long end=SystemClock.elapsedRealtime()+8000;
-        while(SystemClock.elapsedRealtime()<end){
-            for(AccessibilityWindowInfo w:automation.getWindows()){
-                if(w.getType()!=AccessibilityWindowInfo.TYPE_APPLICATION||!w.isActive()||!w.isFocused())continue;
-                AccessibilityNodeInfo root=w.getRoot();if(find(root,title,false)==null)continue;
-                List<AccessibilityNodeInfo> matches=new ArrayList<>();collectClickable(root,control,matches);
-                if(matches.size()==1){assertTrue("Actual focused dialog action",matches.get(0).performAction(AccessibilityNodeInfo.ACTION_CLICK));inst.waitForIdleSync();return;}
-                assertTrue("Ambiguous active dialog control",matches.isEmpty());
-            }
-            SystemClock.sleep(80);
-        }
-        fail("No unique clickable control in focused app dialog: "+control);
-    }
-    private static void collectClickable(AccessibilityNodeInfo n,String value,List<AccessibilityNodeInfo> found){
-        if(n==null)return;
-        if(PKG.contentEquals(n.getPackageName()==null?"":n.getPackageName())&&n.isVisibleToUser()&&n.isEnabled()&&n.isClickable()&&value.contentEquals(n.getText()==null?"":n.getText()))found.add(n);
-        for(int i=0;i<n.getChildCount();i++)collectClickable(n.getChild(i),value,found);
-    }
     private void set(String desc,String value){
         AccessibilityNodeInfo n=node(desc,true);assertTrue(n.isEditable());
         Bundle b=new Bundle();b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,value);
@@ -227,6 +207,18 @@ public class QuickShoppingWorkflowAuditTest {
         try{title("لیست خرید جدید");click("انصراف");awaitFocus(a);unchanged(before,prefs);}finally{finish(a);}
         a=legacy("نام لیست صوتی نمونه");try{title("لیست خرید جدید");title("نام لیست صوتی نمونه");click("انصراف");awaitFocus(a);unchanged(before,prefs);}finally{finish(a);}completeCase("legacy-and-voice");
     }
+    private void awaitSecurityClosed(Opened o){
+        long end=SystemClock.elapsedRealtime()+9000;
+        while(SystemClock.elapsedRealtime()<end){
+            final boolean[] closed={false};inst.runOnMainSync(()->closed[0]=securityClosed(o.page)&&securityClosed(o.launch));
+            if(closed[0]){inst.waitForIdleSync();return;}SystemClock.sleep(80);
+        }
+        fail("Global security did not close the actual editor and its launch screen");
+    }
+    private static boolean securityClosed(Activity a){
+        return (a.isFinishing()||a.isDestroyed())&&!a.hasWindowFocus()
+            &&(a.isDestroyed()||a.getWindow().getDecorView().getVisibility()!=View.VISIBLE);
+    }
     private void lockedSessionAtSave()throws Exception{
         fixture(rawRows(list("lock-list","لیست امن نمونه")),null);
         // Only a disposable test identity/session; never alter a real phone preference.
@@ -234,11 +226,21 @@ public class QuickShoppingWorkflowAuditTest {
         NexaStore.setLockEnabled(base,true);SecurityGate.unlock(base);assertTrue(SecurityGate.isUnlocked());
         final long activeToken=SecurityGate.token();assertTrue(activeToken!=0&&SecurityGate.matches(activeToken));
         Map<String,?> before=snapshot(store),prefs=snapshot(AppPrefs.prefs(base));Opened o=null;
-        try{o=openQuick();title("افزودن قلم به «لیست امن نمونه»");set("نام کالا","نباید ذخیره شود");
+        try{
+            o=openQuick();title("افزودن قلم به «لیست امن نمونه»");set("نام کالا","نباید ذخیره شود");
             assertTrue(SecurityGate.matches(activeToken));SecurityGate.lock();assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
-            clickFocusedDialog("افزودن قلم به «لیست امن نمونه»","ذخیره");unchanged(before,prefs);assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
-            title(FAILED_TITLE);title("مهلت یا وضعیت قفل تغییر کرده است. دوباره وارد نکسا شو؛ قلم جدید ثبت نشد.");
-            clickFocusedDialog(FAILED_TITLE,"بستن");awaitFocus(o.page);unchanged(before,prefs);assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
-        }finally{NexaStore.setLockEnabled(base,false);SecurityGate.lock();if(o!=null)close(o);}completeCase("locked-final-save");
+            // The application-wide security tick intentionally closes private screens.
+            // No requirement to regain focus, no bypass and no click after revocation.
+            awaitSecurityClosed(o);unchanged(before,prefs);assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
+            // Independent production plan authorization check with no activity opened.
+            SecurityGate.unlock(base);final long planToken=SecurityGate.token();assertTrue(planToken!=0&&SecurityGate.matches(planToken));
+            QuickShoppingPlan plan=QuickShoppingPlan.prepare(base);assertEquals(1,plan.choices().size());QuickShoppingPlan.Choice choice=plan.choices().get(0);
+            NexaStore.ShoppingItem draft=new NexaStore.ShoppingItem();draft.name="نباید ذخیره شود";draft.category="نمونه";
+            SecurityGate.lock();assertFalse(SecurityGate.matches(planToken));assertFalse(SecurityGate.isUnlocked());
+            assertEquals(QuickShoppingPlan.Result.LOCKED,plan.save(base,choice,null,draft));unchanged(before,prefs);
+            assertFalse(SecurityGate.matches(planToken));assertFalse(SecurityGate.isUnlocked());assertTrue(plan.choices().isEmpty());
+        }finally{NexaStore.setLockEnabled(base,false);SecurityGate.lock();if(o!=null)close(o);}
+        cases++;results.put(new JSONObject().put("mode",mode).put("case","locked-final-save").put("completed",true)
+            .put("actualUiClosedAfterRevocation",true).put("separateProductionPlanLocked",true).put("allDomainUnchanged",true));
     }
 }
