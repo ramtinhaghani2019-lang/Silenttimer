@@ -394,7 +394,7 @@ jobs:
       - name: Apply exact direct shopping-item workflow with atomic first-list save
         run: |
           set -euo pipefail
-          printf '%s  %s\n' '53ab92b7544d0c08ae9e0d6ec6c445b619a3a400b42a4404e36b4814a92ad8d4' 'security/nexa-pro305/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '065b89e84092a793f1818572046a389b4b0f83551d11a89d6a170542a1b81f40' 'security/nexa-pro305/manifest.json' | sha256sum -c -
           python3 security/nexa-pro305/preflight.py nexa > evidence/nexa-pro305-preimages.json
           python3 security/nexa-pro305/apply_ocr.py nexa
       - name: Apply version305 and six predecessor fixtures, then verify every source file
@@ -1085,7 +1085,7 @@ jobs:
           printf '%s  %s\n' '6566206317ab939b6447b924f7a4b445a97124adc3ee4a639006bae5602ce57e' 'nexa/app/src/main/java/com/example/silenttimer/QuickAddActivity.java' | sha256sum -c -
           printf '%s  %s\n' '8fa80efb2c8acfe772e199a840a9b5f1ab52053ff1651462c55f51e31bc49356' 'nexa/app/src/main/java/com/example/silenttimer/NexaListActivity.java' | sha256sum -c -
           printf '%s  %s\n' 'fee4a6f9308d5db7ac1ec760a7e4e340193115e48c0fb13f919d48a7c92e34ff' 'nexa/app/src/main/java/com/example/silenttimer/QuickShoppingPlan.java' | sha256sum -c -
-          printf '%s  %s\n' '05ddcd1e799b5280f526f134f49c2220b6668bb63844968bd012a76452a54074' 'nexa/tools/qa/NexaBroadRouteAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' '188e1a9d893d567646b53f737ef6a15afcd920360d9875c36b1b0203c29f3e7d' 'nexa/tools/qa/NexaBroadRouteAuditTest.java' | sha256sum -c -
           printf '%s  %s\n' 'e83b02ebc2227affd5d8347c3be6ff24707c44f7399632cbc91de0e81c6e16dc' 'nexa/tools/qa/validate_broad_305.py' | sha256sum -c -
           test ! -f nexa/app/src/androidTest/java/com/example/silenttimer/NexaBroadRouteAuditTest.java
           sha256sum Nexa-FA305-Source.zip nexa/tools/qa/NexaBroadRouteAuditTest.java nexa/tools/qa/validate_broad_305.py nexa/ocr-native/* > exact-broad-audit-inputs.txt
@@ -1149,7 +1149,7 @@ jobs:
           printf '%s  %s\n' '6566206317ab939b6447b924f7a4b445a97124adc3ee4a639006bae5602ce57e' 'nexa/app/src/main/java/com/example/silenttimer/QuickAddActivity.java' | sha256sum -c -
           printf '%s  %s\n' '8fa80efb2c8acfe772e199a840a9b5f1ab52053ff1651462c55f51e31bc49356' 'nexa/app/src/main/java/com/example/silenttimer/NexaListActivity.java' | sha256sum -c -
           printf '%s  %s\n' 'fee4a6f9308d5db7ac1ec760a7e4e340193115e48c0fb13f919d48a7c92e34ff' 'nexa/app/src/main/java/com/example/silenttimer/QuickShoppingPlan.java' | sha256sum -c -
-          printf '%s  %s\n' 'c1f043e11982b9ea103592b4c162b88f650e34b1fa0e545b562c400c3a813e47' 'nexa/tools/qa/QuickShoppingWorkflowAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' '1c9d027ff1f3332d9da782a5119e63b1243b385a771241e1cb933e440c546edf' 'nexa/tools/qa/QuickShoppingWorkflowAuditTest.java' | sha256sum -c -
           printf '%s  %s\n' 'bd6f5c9fb3062d8e64332453a01d841a75196d537a2bd45147f7d9c89eef7762' 'nexa/tools/qa/validate_quick_shopping_305.py' | sha256sum -c -
           test ! -f nexa/app/src/androidTest/java/com/example/silenttimer/QuickShoppingWorkflowAuditTest.java
           sha256sum Nexa-FA305-Source.zip nexa/tools/qa/QuickShoppingWorkflowAuditTest.java nexa/tools/qa/validate_quick_shopping_305.py nexa/ocr-native/* > exact-quick-shopping-inputs.txt

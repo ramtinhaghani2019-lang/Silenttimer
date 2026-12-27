@@ -22,7 +22,7 @@
   {
     "path": "tools/qa/NexaBroadRouteAuditTest.java",
     "before": "12bb2aece5babd3ae70369014d24601a3e76b9d8dcc03fcf21aca675cf145bb7",
-    "after": "05ddcd1e799b5280f526f134f49c2220b6668bb63844968bd012a76452a54074"
+    "after": "188e1a9d893d567646b53f737ef6a15afcd920360d9875c36b1b0203c29f3e7d"
   },
   {
     "path": "tools/qa/validate_broad_305.py",
@@ -32,7 +32,7 @@
   {
     "path": "tools/qa/QuickShoppingWorkflowAuditTest.java",
     "before": null,
-    "after": "c1f043e11982b9ea103592b4c162b88f650e34b1fa0e545b562c400c3a813e47"
+    "after": "1c9d027ff1f3332d9da782a5119e63b1243b385a771241e1cb933e440c546edf"
   },
   {
     "path": "tools/qa/validate_quick_shopping_305.py",

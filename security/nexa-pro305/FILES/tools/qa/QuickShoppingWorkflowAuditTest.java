@@ -48,6 +48,8 @@ public class QuickShoppingWorkflowAuditTest {
         assertEquals(PKG,base.getPackageName());assertFalse(NexaStore.pinConfigured(base));assertFalse(NexaStore.accountConfigured(base));assertFalse(NexaStore.lockEnabled(base));
         store=NexaStore.portableStore(base,0);assertFalse(store.contains(L));assertFalse(store.contains(I));assertEquals(0,AttachmentStore.count(base));
         assertTrue(NexaStore.reminders(base).isEmpty());AppPrefs.setMonitoringEnabled(base,false);
+        NexaStore.setMarketRefreshMode(base,0);MarketRefreshScheduler.sync(base);assertEquals(0,NexaStore.marketRefreshMode(base));
+        final long marketAttemptBefore=NexaStore.marketLastAttempt(base);assertEquals(0L,marketAttemptBefore);
         automation=inst.getUiAutomation();AccessibilityServiceInfo info=automation.getServiceInfo();int flags=info.flags;
         info.flags=flags|AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;automation.setServiceInfo(info);
         try{
@@ -66,6 +68,7 @@ public class QuickShoppingWorkflowAuditTest {
             }
             assertEquals(40,cases);
             assertFalse(AppPrefs.isMonitoringEnabled(base));assertTrue(NexaStore.reminders(base).isEmpty());
+            assertEquals(0,NexaStore.marketRefreshMode(base));assertEquals(marketAttemptBefore,NexaStore.marketLastAttempt(base));
         }finally{
             SecurityGate.lock();AccessibilityServiceInfo restore=automation.getServiceInfo();restore.flags=flags;automation.setServiceInfo(restore);
             JSONObject report=new JSONObject().put("version",BuildConfig.VERSION_CODE).put("expectedCases",40).put("completedCases",cases).put("syntheticOnly",true).put("screenshots",0).put("cases",results);

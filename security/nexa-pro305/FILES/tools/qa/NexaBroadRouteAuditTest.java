@@ -265,7 +265,7 @@ public class NexaBroadRouteAuditTest {
             if(q.dialog){
                 Rect title=awaitPopupOption(q.form);assertNotNull("Actual form title missing: "+q.id,title);
                 Rect cancel=awaitPopupOption("انصراف");assertNotNull("Actual cancel missing: "+q.id,cancel);row.put("cancelWidthDp",cancel.width()/base.getResources().getDisplayMetrics().density);row.put("cancelHeightDp",cancel.height()/base.getResources().getDisplayMetrics().density);
-                tap(cancel);awaitFocus(page);
+                if("personal_finance".equals(q.id))cancelFocusedDialog(q.form);else tap(cancel);awaitFocus(page);
             }else{
                 awaitFocus(page);reveal(awaitText(page,q.form,false));
                 if("voice".equals(q.id)){assertTrue(secure(page));assertNotNull(awaitDescription(page,"متن فرمان قابل ویرایش",false));}
@@ -353,6 +353,28 @@ public class NexaBroadRouteAuditTest {
         try{inst.sendPointerSync(press);}finally{press.recycle();}
         SystemClock.sleep(60);MotionEvent release=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,r.exactCenterX(),r.exactCenterY(),0);release.setSource(InputDevice.SOURCE_TOUCHSCREEN);
         try{inst.sendPointerSync(release);}finally{release.recycle();}inst.waitForIdleSync();
+    }
+    // One accessibility click on the real active, focused application dialog.
+    // Wait for that window and its exact unique clickable button, not for a stale rectangle.
+    private void cancelFocusedDialog(String title){
+        UiAutomation auto=inst.getUiAutomation();long end=SystemClock.elapsedRealtime()+8000;
+        while(SystemClock.elapsedRealtime()<end){
+            for(AccessibilityWindowInfo window:auto.getWindows()){
+                if(window.getType()!=AccessibilityWindowInfo.TYPE_APPLICATION||!window.isActive()||!window.isFocused())continue;
+                AccessibilityNodeInfo root=window.getRoot();if(findPopup(root,title)==null)continue;
+                java.util.List<AccessibilityNodeInfo> controls=new java.util.ArrayList<>();
+                collectClickable(root,"انصراف",controls);
+                if(controls.size()==1){assertTrue("Actual focused dialog cancel action",controls.get(0).performAction(AccessibilityNodeInfo.ACTION_CLICK));inst.waitForIdleSync();return;}
+                assertTrue("Ambiguous active dialog cancel action",controls.isEmpty());
+            }
+            SystemClock.sleep(80);
+        }
+        fail("No unique clickable cancel in focused app dialog");
+    }
+    private static void collectClickable(AccessibilityNodeInfo node,String expected,java.util.List<AccessibilityNodeInfo> result){
+        if(node==null)return;
+        if(PKG.contentEquals(node.getPackageName()==null?"":node.getPackageName())&&node.isVisibleToUser()&&node.isEnabled()&&node.isClickable()&&expected.contentEquals(node.getText()==null?"":node.getText()))result.add(node);
+        for(int i=0;i<node.getChildCount();i++)collectClickable(node.getChild(i),expected,result);
     }
     private Rect awaitPopupOption(String expected){UiAutomation auto=inst.getUiAutomation();long end=SystemClock.elapsedRealtime()+8000;
         while(SystemClock.elapsedRealtime()<end){
