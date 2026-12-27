@@ -1,0 +1,42 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/QuickAddActivity.java",
+    "before": "36fb11de6d7487cfa81067d6cb9f6f8eec53bf419ce0d2516ab880e831b96c7e",
+    "after": "6566206317ab939b6447b924f7a4b445a97124adc3ee4a639006bae5602ce57e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaListActivity.java",
+    "before": "7dbae12519e821e6eeb57d0cba29023b349d3a323d30d2033c3f0b295c98dfef",
+    "after": "8fa80efb2c8acfe772e199a840a9b5f1ab52053ff1651462c55f51e31bc49356"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/QuickShoppingPlan.java",
+    "before": null,
+    "after": "fee4a6f9308d5db7ac1ec760a7e4e340193115e48c0fb13f919d48a7c92e34ff"
+  },
+  {
+    "path": "tools/test_nexa_quick_shopping_305.py",
+    "before": null,
+    "after": "bf75078e92a27459e424aaa3885704ec01b13bf6edc27bb7e4540644295a80e0"
+  },
+  {
+    "path": "tools/qa/NexaBroadRouteAuditTest.java",
+    "before": "12bb2aece5babd3ae70369014d24601a3e76b9d8dcc03fcf21aca675cf145bb7",
+    "after": "05ddcd1e799b5280f526f134f49c2220b6668bb63844968bd012a76452a54074"
+  },
+  {
+    "path": "tools/qa/validate_broad_305.py",
+    "before": null,
+    "after": "e83b02ebc2227affd5d8347c3be6ff24707c44f7399632cbc91de0e81c6e16dc"
+  },
+  {
+    "path": "tools/qa/QuickShoppingWorkflowAuditTest.java",
+    "before": null,
+    "after": "c1f043e11982b9ea103592b4c162b88f650e34b1fa0e545b562c400c3a813e47"
+  },
+  {
+    "path": "tools/qa/validate_quick_shopping_305.py",
+    "before": null,
+    "after": "bd6f5c9fb3062d8e64332453a01d841a75196d537a2bd45147f7d9c89eef7762"
+  }
+]
