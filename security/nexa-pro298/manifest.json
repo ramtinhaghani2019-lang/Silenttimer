@@ -1,0 +1,147 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "771c669e93c3acb7b01b4b9c318cab307e5ca27c50bf83d2dc628ea2e1f0e885",
+    "after": "5eac0fc1c9fcbf1bf718f50196b88e91213b9f3d43afb078a752fb27e1aa80ed"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaAppearanceCoherenceTest.java",
+    "before": null,
+    "after": "938829091009dc096e99efd72da982e453db48e8c747a8c2d7895de8081aad92"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03HomeUiTest.java",
+    "before": "c7b8a9ab25fb381f7b4ee64f9b25fa63d4e501d5d0984cf048e38d0688176039",
+    "after": "21c5e17316a0fdad4489bb90810de6e63218ac075c1949f5e71286ab7440cbba"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/R03PageUiTest.java",
+    "before": "84e666e35c5c7a36f12b667a49cc00cee86895ffa70487af52198459c6bc0cfd",
+    "after": "c04a6fffc3e76cde9aba76c627a1ed76cee2abced4c78a014c5702dcb319a881"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "15fce6c935b837f1068154630a68765dfdf2baf030e0873ca21e90141fa5873f",
+    "after": "1b4c253cffb71bac360ef58ef022baa345690a0e4bf78b940edc3499b5a9d1fc"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BillsActivity.java",
+    "before": "a6817e909e318381ca81c6b6479a23129f0b2fa89d5e4ab8fe9e7afcf94c9b4e",
+    "after": "63dc8e6a2fc7bf4a2f737dd291451e584489a0085f9eec6a7ca9d856aeba7ace"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BiometricSetupStatus.java",
+    "before": null,
+    "after": "7658dfbd5b9041368c81812f30e77ca63f16dcc3de4f6507da6736975ebd5080"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ModulesActivity.java",
+    "before": "173d12eda0d8e7090a92a2b5b4e1867b1e17455d6095302a640e69da6fa5b6f8",
+    "after": "4fb05c5a7f4076ed08713b5664653662123016213897cdc8d4d1f6a6a7ac16bf"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java",
+    "before": "2b8201bb21bcf988641638f3c7905bf2c40a19748d5d4c17d5c039d0f22bf7b2",
+    "after": "9056a6780742fcb4a4fcbd1fa857d48d40ad602df767b3c3bdc3fff3b563f7b5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/QuickAddActivity.java",
+    "before": "55fd6a4d119be697088b2e9e3089d1b170b463a499b018220a4f894dc859d48c",
+    "after": "36fb11de6d7487cfa81067d6cb9f6f8eec53bf419ce0d2516ab880e831b96c7e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03Appearance.java",
+    "before": "ac6a902f4234ed53ab6efd6fd5ba5b013af5688f36fc38163551952443ce9ae6",
+    "after": "8f9dab645d08adc31c71c9b33c313407c7eb71ecb71f5350759d01bd52252430"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03HomeUi.java",
+    "before": "4cbd6990bde12d844b837229e43744cfac35c346df87ab9cf290b8c720ac9619",
+    "after": "7c78a4dc2b6086b71be6d6b95980e14f80ca63c92fc99326b3d255d6fbff6cac"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PageUi.java",
+    "before": "9675e6b6b9dae15dcd73de06f1bf44a9c584dc8a7aaeb16e8ebd3ab4d3497c3d",
+    "after": "008c3f82908a9766d5526d245d4aeed4a62a6cd316595b4484b69f74699467f5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PlannerUi.java",
+    "before": "e107af307622fcf330655bffd17cb79dfb8fa95ab8eab732c3aff74ccf3ae69d",
+    "after": "7e8413a49ce45ebeb7946b5dd946dee41061b129f65ac6464d7aabbeedef32ff"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03TimeUi.java",
+    "before": "19ffbb612d75629b726eca62b41a955aacbd233941eda8b2e8cc919bad18d54d",
+    "after": "9c40ca78495d0b306ec6f5ba59a1a8c16034a2252bca97d92f236f741ae63c07"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SecurityActivity.java",
+    "before": "7211be92add641a657d02e7ece0a3636a5a4bd179047b2e57ebe4fb0be08f63d",
+    "after": "43cbb132d4d58a0d0402c39860e5ef3130fc8001577c7c79d0149a1c9956bc77"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "3b386308f7c78df63c145823db59c390126c676a423e2f7045d2fd99d3535861",
+    "after": "e520d80b3828d57ced6c906ffd2f8d7e1a819cea8152e810e582c5f402da4338"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TimelineActivity.java",
+    "before": "0c339566f48970177d03779d3e8d960ffe0b5d06d6dd9c2e4d8052973b233353",
+    "after": "7b0874ecadac7dc1d67ed1a7e384c101e578dbcfcf9777780db4de54dccb8549"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayActivity.java",
+    "before": "f9f423776a6d8a95532fbcd525846402f1bfbe8593442ae3a4289cfa0e582345",
+    "after": "e1e440b8ceaec049be4eab5a59f9b83a859a7a7a7f838479922afb31c10d780b"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "38786e127b58edb7e58b1b7d3ac9db0d496da3aafaf0370c887ad04e9a14b54e",
+    "after": "96f5c6377de6be7cf117c73637e9a2a966a488f85fbadf132dded8b07702b913"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "1fb13af02e1bc9f27b20c8b5f6a0dd92f792a8ff40e5f68d90cc8259d2a6fc1f",
+    "after": "a7da76f3952518efc2e9dbd9a7730264c2c905b0e67982e56f7b2edd14dea836"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "60013073cc67c949002dbc48a10c3e4fe7eb9993430830e6f134b91bb911421b",
+    "after": "cf58fbde1faeb5d1a42a67c7d5e4a3d75fe474b61fed80a571d749d2232982cd"
+  },
+  {
+    "path": "tools/test_nexa_planning_flow.py",
+    "before": "f8916ab2a308ec91fde9f3f36db8b6003b3e2d06aaf9f3ffd8c9ba8a7c8a90a9",
+    "after": "20b7df99c953575e6c4cc1b2fa4743bd87940241fe5e646c06f673231161a3a8"
+  },
+  {
+    "path": "tools/test_nexa_pro_route_preservation.py",
+    "before": "86374a71809fbe6e0dc15f2d9942de698756e1ca3778a777e437469284975048",
+    "after": "6ba3ce17c58b98fe76e227b72ee119ef4e986e051971e89b255725323594f110"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "544376303bce529aae04d3e5f89495e5da5d5f42355adc551fce771fe1cbec7e",
+    "after": "06988f608e8237d3f4275bc841b88e5940465d5fd36c127fd3011ab0ae82204b"
+  },
+  {
+    "path": "tools/test_r03_appearance.py",
+    "before": "0d51e8729b3c30e8ac22144e28259f28e31571ab02d1822148e05bd38774fc50",
+    "after": "d452d8942f619e90b62bba74893ed40fb46892b96059e2703ef2c58bc8dfd5cb"
+  },
+  {
+    "path": "tools/test_r03_finance_rollout.py",
+    "before": "172c963997c99be9d8092dd39ee7766929ba8a33e52d71395c53a4dfc2c961a0",
+    "after": "88234d425533facdf7eef7a48bcf3aa4cac40e766c7e0b4e9b942bb07678a973"
+  },
+  {
+    "path": "tools/test_r03_private_page_rollout.py",
+    "before": "987da56563fd26ba831c4ef23e93ce9b21d03a142d01723ecf67649f0a645ba1",
+    "after": "898aec0aa95476024d5410c504c80df36748fca76ce67af4af4eeb7ce6ed917b"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "1994cc61badf6cb9c4451d7bc7b1a1d23541f3bce917869b7df7e93de254f195",
+    "after": "48d778d73df571cf12a65c93ca1a158a58ddb9d7b7eaa2ef1d0110646cd4c57a"
+  }
+]
