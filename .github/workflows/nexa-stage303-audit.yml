@@ -1,0 +1,102 @@
+name: Nexa Stage303 broad actual route and flow audit (no release)
+on:
+  push:
+    branches: [nexa/pro-303-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  broad-audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: finance-docs
+            method: actualFinanceDocs
+          - part: planning-life
+            method: actualPlanningLife
+          - part: tools
+            method: actualTools
+          - part: user-flows
+            method: actualQuickAndUserFlows
+    name: Audit ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch exact already accepted Build 302 source
+        uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA302-Source
+          run-id: 52058650117
+          github-token: ${{ github.token }}
+      - name: Verify the accepted source byte-for-byte; no production edits
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 'cdcb24f143bd827180d43068d3bd6daaea80df302e1464dd1a3943bfc12e35f5' 'Nexa-FA302-Source.zip' | sha256sum -c -
+          mkdir nexa
+          unzip -tq Nexa-FA302-Source.zip
+          unzip -q Nexa-FA302-Source.zip -d nexa
+      - name: Fetch the exact accepted native artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA302-Native
+          run-id: 52058650117
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Verify native file hashes and inject only the isolated test
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' '3caf17c27493fa61de2269bfb3bc9c219c331ef0aaad552a0ea8c2cdea8ba42c' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' '5171d8e94ec5038f42d794b1974e08c775e8811efbf7b12f9f44d13422ddb226' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' 'a8530da39f8ce59f1842655c898bb5e640827e3d809fe40419e326b9c1f8a0d5' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          printf '%s  %s\n' 'a05c5c22b4c9c2a20628d75cb14955ee7478f71a5796c23d259610a57b4b80af' 'security/nexa-pro303-audit/NexaBroadRouteAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' '63e39fcee600fdf998db1add78ff5a0bc2d386b7ed2a1a12636f7201f81cc8fc' 'security/nexa-pro303-audit/validate.py' | sha256sum -c -
+          test ! -f nexa/app/src/androidTest/java/com/example/silenttimer/NexaBroadRouteAuditTest.java
+          sha256sum Nexa-FA302-Source.zip security/nexa-pro303-audit/NexaBroadRouteAuditTest.java security/nexa-pro303-audit/validate.py nexa/ocr-native/* > exact-audit-inputs.txt
+          cp security/nexa-pro303-audit/NexaBroadRouteAuditTest.java nexa/app/src/androidTest/java/com/example/silenttimer/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Audit real route entrances on separately fresh synthetic regression emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            mkdir -p broad-route-proof
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleDebug assembleDebugAndroidTest
+            adb install app/build/outputs/apk/debug/app-debug.apk
+            adb install app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e class com.example.silenttimer.NexaBroadRouteAuditTest#${{ matrix.method }} com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner > broad-route-proof/result.txt
+            cat broad-route-proof/result.txt
+            adb exec-out run-as com.example.silenttimer.regression cat cache/broad-route-proof/${{ matrix.part }}.json > broad-route-proof/${{ matrix.part }}.json || true
+            grep -F 'OK (1 test)' broad-route-proof/result.txt
+      - name: Validate actual route, no-write and measured evidence without claiming visual compliance
+        run: python3 security/nexa-pro303-audit/validate.py nexa/broad-route-proof ${{ matrix.part }}
+      - name: Upload audit-only evidence (no APK or image)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Stage303-Audit-${{ matrix.part }}
+          path: |
+            exact-audit-inputs.txt
+            nexa/broad-route-proof/**
+          if-no-files-found: warn
