@@ -408,7 +408,7 @@ jobs:
           head -1 apk-badging.txt > apk-identity.txt
           grep -F "package: name='com.example.silenttimer.regression'" apk-identity.txt
           grep -F "versionCode='298'" apk-identity.txt
-          grep -F "versionName='5.4.275'" apk-identity.txt
+          grep -F "versionName='5.4.276'" apk-identity.txt
           ! grep -F "application-debuggable" apk-badging.txt
           sha256sum "$apk" > apk.sha256
           "$aapt" dump permissions "$apk" > apk-permissions.txt
@@ -630,7 +630,7 @@ jobs:
       - name: Add test-only harness to the exact green production source
         run: |
           set -euo pipefail
-          test "$(sha256sum security/nexa-pro298/manifest.json | cut -d' ' -f1)" = 1fd4ecb9e8fb7abbec958de3694782cd0bf7b8f4d99ecb7d3d32268567b5819c
+          test "$(sha256sum security/nexa-pro298/manifest.json | cut -d' ' -f1)" = 6396147e6a4dfd1d234224cc4002f11aba5fc7e98c2eb6dfbf7d69af1deb0a4b
           sha256sum nexa/app/src/main/java/com/example/silenttimer/{MainActivity,AllowedCallsActivity,TodayActivity,PersonalFinanceActivity,ModulesActivity,QuickAddActivity,SettingsActivity,R03HomeUi,BiometricSetupStatus}.java > exact-production.txt
           cp security/nexa-pro298-finalqa/NexaFinalActualScreenTest.java nexa/app/src/androidTest/java/com/example/silenttimer/
       - uses: actions/setup-java@v4

@@ -84,7 +84,8 @@ public class NexaAppearanceCoherenceTest {
         assertTrue(BiometricSetupStatus.message(true,false,false).contains("ابتدا PIN"));
         assertTrue(BiometricSetupStatus.message(true,true,false).contains("اختیاری"));
         assertTrue(BiometricSetupStatus.message(true,true,true).contains("فعال در نکسا"));
-        assertEquals(BiometricSetupStatus.message(BiometricSetupStatus.available(c),configured,enabled),BiometricSetupStatus.label(c));
+        if(!BiometricSetupStatus.legacyHardware(c))assertEquals(BiometricSetupStatus.message(BiometricSetupStatus.available(c),configured,enabled),BiometricSetupStatus.label(c));
+        assertEquals(BiometricSetupStatus.available(c)||BiometricSetupStatus.legacyHardware(c),BiometricSetupStatus.canOffer(c));
         assertEquals(configured,NexaStore.pinConfigured(c));assertEquals(enabled,NexaStore.biometricEnabled(c));
     }
 }

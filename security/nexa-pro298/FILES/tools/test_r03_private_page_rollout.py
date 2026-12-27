@@ -19,7 +19,7 @@ def normalize(name,s):
     # labels so all pre-existing security/settings listeners remain guarded.
     if name=='SettingsActivity':
         i=s.index('    private void showOptionalBiometricSetup(){');k=s.index('    @Override public void onRequestPermissionsResult(',i)
-        assert hashlib.sha256(s[i:k].encode()).hexdigest()=='37a0b19315aff2c1189635b9e823cf4fd317a4474ae78222e2b4f6a9f23ce7ba'
+        assert hashlib.sha256(s[i:k].encode()).hexdigest()=='7d56e33b94c378e2b8e9919d1ea77defd46176fdd27137957cc30c8169cd5de7'
         s=s[:i]+s[k:]
         assert s.count('\n    private TextView biometricSetupStatus;')==1
         s=s.replace('\n    private TextView biometricSetupStatus;','')

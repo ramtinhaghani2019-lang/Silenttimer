@@ -126,7 +126,7 @@ public class NexaFinalActualScreenTest {
                             assertEquals(R03OrbitHomeUi.bg(c),page.getWindow().getStatusBarColor());
                             assertEquals(R03OrbitHomeUi.bg(c),R03HomeUi.bg(c));
                             assertEquals(R03OrbitHomeUi.panelColor(c),R03HomeUi.cardColor(c));
-                            if(cls==ModulesActivity.class){for(NexaTaskCatalog.Entry e:NexaTaskCatalog.all())assertNotNull(e.title,findDescription(view,e.title+"، "+e.detail+"، باز کردن"));}
+                            if(cls==ModulesActivity.class){for(NexaTaskCatalog.Entry e:NexaTaskCatalog.all()){View tile=findDescription(view,e.title+"، "+e.detail+"، باز کردن");assertNotNull(e.title,tile);assertTrue(e.title+" tile must have real height",tile.getHeight()>=UiKit.dp(c,48));}}
                             scroll(view).scrollTo(0,0);
                         });
                         inst.waitForIdleSync();captureOnMain(inst,c,view,"final-"+name+"-"+stem);

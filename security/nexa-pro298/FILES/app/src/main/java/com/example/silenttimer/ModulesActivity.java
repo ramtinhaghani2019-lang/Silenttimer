@@ -131,9 +131,9 @@ public final class ModulesActivity extends Activity {
         if(columns==1){for(NexaTaskCatalog.Entry entry:entries)host.addView(row(entry),UiKit.matchWrap(this,0,7));return;}
         for(int i=0;i<entries.size();i+=2){
             LinearLayout line=new LinearLayout(this);line.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);line.setGravity(Gravity.TOP);
-            line.addView(tile(entries.get(i),true),new LinearLayout.LayoutParams(0,-1,1));
+            line.addView(tile(entries.get(i),true),new LinearLayout.LayoutParams(0,-2,1));
             if(i+1<entries.size()){
-                LinearLayout.LayoutParams second=new LinearLayout.LayoutParams(0,-1,1);second.setMarginStart(UiKit.dp(this,8));line.addView(tile(entries.get(i+1),true),second);
+                LinearLayout.LayoutParams second=new LinearLayout.LayoutParams(0,-2,1);second.setMarginStart(UiKit.dp(this,8));line.addView(tile(entries.get(i+1),true),second);
             }else{LinearLayout.LayoutParams empty=new LinearLayout.LayoutParams(0,0,1);empty.setMarginStart(UiKit.dp(this,8));line.addView(new View(this),empty);}
             host.addView(line,UiKit.matchWrap(this,0,8));
         }

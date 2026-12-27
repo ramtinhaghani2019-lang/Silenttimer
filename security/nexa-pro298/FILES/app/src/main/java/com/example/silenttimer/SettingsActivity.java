@@ -969,7 +969,7 @@ public class SettingsActivity extends Activity {
             .setMessage(BiometricSetupStatus.label(this)+"\nفعال‌سازی فقط از صفحه امنیت خود برنامه انجام می‌شود. هیچ مجوز یا تنظیمی به صورت خودکار عوض نمی‌شود.")
             .setNegativeButton("بعداً",(dialog,which)->{if(autoFirstRunSetup)finish();})
             .setOnCancelListener(dialog->{if(autoFirstRunSetup)finish();});
-        if(BiometricSetupStatus.available(this))d.setPositiveButton("ورود به امنیت نکسا",(dialog,which)->{
+        if(BiometricSetupStatus.canOffer(this))d.setPositiveButton("ورود به امنیت نکسا",(dialog,which)->{
             if(isFinishing()||(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()))return;
             startActivity(new Intent(this,SecurityActivity.class));if(autoFirstRunSetup)finish();
         });
