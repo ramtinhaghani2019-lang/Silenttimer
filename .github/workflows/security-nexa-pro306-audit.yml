@@ -1,0 +1,117 @@
+name: Nexa Stage306 exact 305 adaptive and legacy cohort audit (no release)
+on:
+  push:
+    branches: [nexa/pro-306-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: narrow
+            display_size: 720x1440
+            font_scale: "1.0"
+          - profile: large
+            display_size: 810x1620
+            font_scale: "1.5"
+          - profile: cohort
+            display_size: default
+            font_scale: default
+    name: Audit ${{ matrix.profile }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      AUDIT_PROFILE: ${{ matrix.profile }}
+      AUDIT_DISPLAY_SIZE: ${{ matrix.display_size }}
+      AUDIT_FONT_SCALE: ${{ matrix.font_scale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Confirm exact accepted parent and audit-only repository files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 40a6c847663a0c5b87804305bf1ddabbf217f44d
+          diff -u <(printf '%s\n' '.github/workflows/security-nexa-pro306-audit.yml' 'security/nexa-pro306-audit/NexaAdaptiveReleaseAuditTest.java' 'security/nexa-pro306-audit/NexaLegacyCohortAuditTest.java' 'security/nexa-pro306-audit/validate_adaptive.py' 'security/nexa-pro306-audit/validate_cohort.py' 'security/nexa-pro306-audit/run-audit.sh' | sort) <(git diff --name-only HEAD^ HEAD | sort)
+      - name: Fetch exact accepted Build305 source, no product rebuild artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA305-Source
+          run-id: 52076474344
+          github-token: ${{ github.token }}
+      - name: Verify entire accepted source inventory before any test injection
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 'b05871b9db91613c822668515e127de809174d7e5e8258f1ac36b3806506a1ef' 'Nexa-FA305-Source.zip' | sha256sum -c -
+          printf '%s  %s\n' 'bf53269cc2e3067de78607e68929c1f3c4f5f4418e93be1637d973e6b6537f62' 'security/nexa-pro305/base-304-manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '25b384cb7b31c9540ca89488a30aac40dc279b300bd1e4e6ab198a062fa27802' 'security/nexa-pro305/verify_tree.py' | sha256sum -c -
+          printf '%s  %s\n' '038bb46ced7069e8f9cf31a38067142b732c9ac447a8ea1b4082ccafa77fb8cb' 'security/nexa-pro305/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '3d0e6343f238f55809be82ebf5afead9a6918454300eb1acc891dd91b704419c' 'security/nexa-pro305-ci/manifest.json' | sha256sum -c -
+          mkdir nexa
+          unzip -tq Nexa-FA305-Source.zip
+          unzip -q Nexa-FA305-Source.zip -d nexa
+          python3 security/nexa-pro305/verify_tree.py nexa candidate | tee exact-source-inventory.json
+          python3 -c 'import json; d=json.load(open("exact-source-inventory.json")); assert d=={"mode":"candidate","files":768,"exact":True}'
+      - name: Fetch exact accepted native artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA305-Native
+          run-id: 52076474344
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Verify native and independent audit-only source hashes
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' '6a5d93827ad20c2fe4659b95beca22ffdd1e724567afe145e7f96620b0cf41f6' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' 'ecf40694fbea82f516f4555ad570b739386a6668c6414a408c05320da9ec50b3' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' '8c1351cfed60414081daf826b11d1b0a59e129f2d2cded212eeb6dbc3e730210' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          printf '%s  %s\n' '0254ab294bf0e221c20eebed9a87459357f0e0d7e7297c09547e776dbd069467' 'security/nexa-pro306-audit/NexaAdaptiveReleaseAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' '6d580ad5c3ae6ac025a21459106227cbcb87272d5c1c1eb9a76241ad80a5e65c' 'security/nexa-pro306-audit/NexaLegacyCohortAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' 'e9896795ab22b91d8debaea7e935bf2464daf4d8558f8486593c8e628ba280ee' 'security/nexa-pro306-audit/validate_adaptive.py' | sha256sum -c -
+          printf '%s  %s\n' 'b31030de2e0e00a199f6a0bde0ab8c21cc003a12dfd3f397e419d6b12cc5794b' 'security/nexa-pro306-audit/validate_cohort.py' | sha256sum -c -
+          printf '%s  %s\n' 'd025c6a992bb6b17e4fb53916ffb5d0ae0edba1024ec1325551228b8653e2621' 'security/nexa-pro306-audit/run-audit.sh' | sha256sum -c -
+          sha256sum Nexa-FA305-Source.zip nexa/ocr-native/* security/nexa-pro306-audit/* > exact-audit-inputs.txt
+          for name in NexaAdaptiveReleaseAuditTest.java NexaLegacyCohortAuditTest.java; do
+            test ! -e "nexa/app/src/androidTest/java/com/example/silenttimer/$name"
+            cp "security/nexa-pro306-audit/$name" nexa/app/src/androidTest/java/com/example/silenttimer/
+          done
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM only in GitHub hosted QA runner
+        run: |
+          test "$GITHUB_ACTIONS" = true
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual disposable emulator audit, no capture or release package
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          force-avd-creation: true
+          working-directory: nexa
+          script: bash ../security/nexa-pro306-audit/run-audit.sh
+      - name: Upload only audit metadata and actual evidence, never APK or screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-306-Audit-${{ matrix.profile }}
+          path: |
+            exact-source-inventory.json
+            exact-audit-inputs.txt
+            nexa/release-readiness-proof/**
+          if-no-files-found: warn
