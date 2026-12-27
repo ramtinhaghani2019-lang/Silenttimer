@@ -324,6 +324,10 @@ jobs:
         run: |
           python3 security/nexa-pro300-r2/preflight.py nexa > evidence/nexa-pro300-r2-preimages.json
           python3 security/nexa-pro300-r2/apply_ocr.py nexa
+      - name: Apply exact R03 isolated test harness corrections
+        run: |
+          python3 security/nexa-pro300-r3/preflight.py nexa > evidence/nexa-pro300-r3-preimages.json
+          python3 security/nexa-pro300-r3/apply_ocr.py nexa
       - name: Save combined tested-source candidate
         run: |
           (cd nexa && zip -qr ../Nexa-FA300-Source.zip .)
@@ -462,7 +466,7 @@ jobs:
           head -1 apk-badging.txt > apk-identity.txt
           grep -F "package: name='com.example.silenttimer.regression'" apk-identity.txt
           grep -F "versionCode='300'" apk-identity.txt
-          grep -F "versionName='5.4.277'" apk-identity.txt
+          grep -F "versionName='5.4.278'" apk-identity.txt
           ! grep -F "application-debuggable" apk-badging.txt
           sha256sum "$apk" > apk.sha256
           "$aapt" dump permissions "$apk" > apk-permissions.txt
@@ -494,6 +498,7 @@ jobs:
           aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
           "$aapt" dump badging "$apk" > pilot-badging.txt
           grep -F "package: name='com.example.silenttimer.pilot' versionCode='300'" pilot-badging.txt
+          grep -F "versionName='5.4.278'" pilot-badging.txt
           grep -F "application-label:'Nexa Pilot'" pilot-badging.txt
           ! grep -F application-debuggable pilot-badging.txt
           python3 tools/ocr_native/verify_apk.py "$apk" ocr-native/native-build-evidence.json > pilot-native.json
@@ -790,7 +795,7 @@ jobs:
         working-directory: nexa
         run: |
           set -euo pipefail
-          test "$(sha256sum tools/qa/BatteryThresholdStartupAuditTest.java | cut -d' ' -f1)" = 45709353a0f51754b1c6df878f33b372188af1a05887677958b5f1ad134008ff
+          test "$(sha256sum tools/qa/BatteryThresholdStartupAuditTest.java | cut -d' ' -f1)" = 27a97bddf1894b204abfb657acecbcbeb2f783127ab8c38289e66ec0978320b9
           test "$(sha256sum app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java | cut -d' ' -f1)" = e4fc1ad7f6946d0f9948665118d74b811831a4a3da2e606818c3244550244aea
           test "$(sha256sum app/src/main/java/com/example/silenttimer/AppPrefs.java | cut -d' ' -f1)" = 870af47dfabb53dab2d69e93d134d49ef1a2979c2a6a846202e457bec26e7cf3
           cp tools/qa/BatteryThresholdStartupAuditTest.java app/src/androidTest/java/com/example/silenttimer/

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "tools/qa/BatteryThresholdStartupAuditTest.java",
+    "before": "45709353a0f51754b1c6df878f33b372188af1a05887677958b5f1ad134008ff",
+    "after": "27a97bddf1894b204abfb657acecbcbeb2f783127ab8c38289e66ec0978320b9"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "79e6bc7b3f29eb59d31b4dc176e045175420bf7d72496fe623eb472e8acfce96",
+    "after": "04fbcfd62d00ba6c60b50a7c4e3c15d047450f1ff7baaba59672db69ae6915eb"
+  }
+]
