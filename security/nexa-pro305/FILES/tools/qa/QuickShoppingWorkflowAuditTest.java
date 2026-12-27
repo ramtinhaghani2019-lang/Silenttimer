@@ -137,6 +137,26 @@ public class QuickShoppingWorkflowAuditTest {
         SystemClock.sleep(50);MotionEvent release=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,r.exactCenterX(),r.exactCenterY(),0);release.setSource(InputDevice.SOURCE_TOUCHSCREEN);
         try{inst.sendPointerSync(release);}finally{release.recycle();}inst.waitForIdleSync();
     }
+    // One accessibility action on the actual focused dialog, not a possibly stale coordinate.
+    private void clickFocusedDialog(String title,String control){
+        long end=SystemClock.elapsedRealtime()+8000;
+        while(SystemClock.elapsedRealtime()<end){
+            for(AccessibilityWindowInfo w:automation.getWindows()){
+                if(w.getType()!=AccessibilityWindowInfo.TYPE_APPLICATION||!w.isActive()||!w.isFocused())continue;
+                AccessibilityNodeInfo root=w.getRoot();if(find(root,title,false)==null)continue;
+                List<AccessibilityNodeInfo> matches=new ArrayList<>();collectClickable(root,control,matches);
+                if(matches.size()==1){assertTrue("Actual focused dialog action",matches.get(0).performAction(AccessibilityNodeInfo.ACTION_CLICK));inst.waitForIdleSync();return;}
+                assertTrue("Ambiguous active dialog control",matches.isEmpty());
+            }
+            SystemClock.sleep(80);
+        }
+        fail("No unique clickable control in focused app dialog: "+control);
+    }
+    private static void collectClickable(AccessibilityNodeInfo n,String value,List<AccessibilityNodeInfo> found){
+        if(n==null)return;
+        if(PKG.contentEquals(n.getPackageName()==null?"":n.getPackageName())&&n.isVisibleToUser()&&n.isEnabled()&&n.isClickable()&&value.contentEquals(n.getText()==null?"":n.getText()))found.add(n);
+        for(int i=0;i<n.getChildCount();i++)collectClickable(n.getChild(i),value,found);
+    }
     private void set(String desc,String value){
         AccessibilityNodeInfo n=node(desc,true);assertTrue(n.isEditable());
         Bundle b=new Bundle();b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,value);
@@ -212,9 +232,13 @@ public class QuickShoppingWorkflowAuditTest {
         // Only a disposable test identity/session; never alter a real phone preference.
         if(!NexaStore.pinConfigured(base))assertTrue(NexaStore.setPin(base,"2468"));
         NexaStore.setLockEnabled(base,true);SecurityGate.unlock(base);assertTrue(SecurityGate.isUnlocked());
+        final long activeToken=SecurityGate.token();assertTrue(activeToken!=0&&SecurityGate.matches(activeToken));
         Map<String,?> before=snapshot(store),prefs=snapshot(AppPrefs.prefs(base));Opened o=null;
         try{o=openQuick();title("افزودن قلم به «لیست امن نمونه»");set("نام کالا","نباید ذخیره شود");
-            SecurityGate.lock();click("ذخیره");title(FAILED_TITLE);click("بستن");unchanged(before,prefs);
+            assertTrue(SecurityGate.matches(activeToken));SecurityGate.lock();assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
+            clickFocusedDialog("افزودن قلم به «لیست امن نمونه»","ذخیره");unchanged(before,prefs);assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
+            title(FAILED_TITLE);title("مهلت یا وضعیت قفل تغییر کرده است. دوباره وارد نکسا شو؛ قلم جدید ثبت نشد.");
+            clickFocusedDialog(FAILED_TITLE,"بستن");awaitFocus(o.page);unchanged(before,prefs);assertFalse(SecurityGate.matches(activeToken));assertFalse(SecurityGate.isUnlocked());
         }finally{NexaStore.setLockEnabled(base,false);SecurityGate.lock();if(o!=null)close(o);}completeCase("locked-final-save");
     }
 }

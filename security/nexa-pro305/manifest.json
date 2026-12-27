@@ -32,7 +32,7 @@
   {
     "path": "tools/qa/QuickShoppingWorkflowAuditTest.java",
     "before": null,
-    "after": "1c9d027ff1f3332d9da782a5119e63b1243b385a771241e1cb933e440c546edf"
+    "after": "5c8fcff997872cac4458d63a2886c1e3185bc31f76ecb8d7e95fc442c164a79a"
   },
   {
     "path": "tools/qa/validate_quick_shopping_305.py",
