@@ -1,0 +1,12 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java",
+    "before": "a6e5322e360e73392068d38b8c393e30086fea0ff3aa294f6e3a5bd024d8d973",
+    "after": "e4fc1ad7f6946d0f9948665118d74b811831a4a3da2e606818c3244550244aea"
+  },
+  {
+    "path": "tools/test_r03_everyday_rollout.py",
+    "before": "148c9c57f803f0f1b3b2007880b41354e9fec5c15781a0e04d13e532685af1dc",
+    "after": "837441cbbe2561f0e4b6d1ad3c80c7533b99642180d4a20390408bae32f7e06a"
+  }
+]

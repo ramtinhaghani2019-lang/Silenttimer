@@ -320,6 +320,10 @@ jobs:
         run: |
           python3 security/nexa-pro300-ci/preflight.py nexa > evidence/nexa-pro300-ci-preimages.json
           python3 security/nexa-pro300-ci/apply_ocr.py nexa
+      - name: Apply exact R02 low-selection local variable disambiguation
+        run: |
+          python3 security/nexa-pro300-r2/preflight.py nexa > evidence/nexa-pro300-r2-preimages.json
+          python3 security/nexa-pro300-r2/apply_ocr.py nexa
       - name: Save combined tested-source candidate
         run: |
           (cd nexa && zip -qr ../Nexa-FA300-Source.zip .)
@@ -787,7 +791,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(sha256sum tools/qa/BatteryThresholdStartupAuditTest.java | cut -d' ' -f1)" = 45709353a0f51754b1c6df878f33b372188af1a05887677958b5f1ad134008ff
-          test "$(sha256sum app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java | cut -d' ' -f1)" = a6e5322e360e73392068d38b8c393e30086fea0ff3aa294f6e3a5bd024d8d973
+          test "$(sha256sum app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java | cut -d' ' -f1)" = e4fc1ad7f6946d0f9948665118d74b811831a4a3da2e606818c3244550244aea
           test "$(sha256sum app/src/main/java/com/example/silenttimer/AppPrefs.java | cut -d' ' -f1)" = 870af47dfabb53dab2d69e93d134d49ef1a2979c2a6a846202e457bec26e7cf3
           cp tools/qa/BatteryThresholdStartupAuditTest.java app/src/androidTest/java/com/example/silenttimer/
       - uses: actions/setup-java@v4
