@@ -1,0 +1,67 @@
+[
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/MedicineHistoryArchiveTest.java",
+    "before": null,
+    "after": "35b51d02418636a6c628b54dc35b76c9df6c3c67737838649e189544bb7e4098"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/TodayMedicineStatusTest.java",
+    "before": null,
+    "after": "603f5f9c4b0069d03e15ea4e1a449947f1911005106f100c01408c081625b432"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupComparison.java",
+    "before": "374de096332614aedcf49976d1f8682ecb2cc4baf9364509483c1d7b9bef2d08",
+    "after": "46ea9398759289a73e350b580c99d5551749e77bb2145771e18c86fd672d3d36"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MedicineActivity.java",
+    "before": "3040c237687c1d7e996edafb02e63509c351359a0a8dd68020844614a3e3f105",
+    "after": "1e2e434e4444e657d97c7ff8759c0687bafbb68948461a1a16458cfe2017041e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MedicineHistoryArchive.java",
+    "before": null,
+    "after": "70499187f3c70873f0dbbba1fa96ac5daee7e3a0ff0da7197466ca9c5ed79fd5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "0bea0208157e853021c8693b0ec1b1aabdb26225dbb09b2716da608d438a98cb",
+    "after": "dd203a559690eb2e8942105675cd3e544c7aea42cc79c9c8e296a2f7654cbd98"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PilotTransfer.java",
+    "before": "de9e15da867583d3aa3ba02a0ad0447afe691ddb22209324560e545336a699fe",
+    "after": "594bf2a2368a4cd3521c91afd52bb21c11f2c8142784b3507c44aedf64c1daa4"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupSchema.java",
+    "before": "4e961c235e00e3e23e1d0723ebbca2054dd5fb9f4403c924fad5c74749879c8f",
+    "after": "b0851667c6193a5cf802048f2b9303059f584bb10e146148eace31fbea0e4c28"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "ba81b38a59701147d4f27b9c0a0f953fa09ef90a72c9724ddccadde4560220d2",
+    "after": "0dc491a1b5d31d8194e5611585bc3674ed1ea36343bff25d718d9f5706ea639e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/TodayNotificationManager.java",
+    "before": "480c26790da0068736c991cfb37a55d876232db007546d265a48fc6b289481c7",
+    "after": "d0ad4fb7ac685e0797981b0c5187a0d709a3c8f426c6f040e6d72741822cb965"
+  },
+  {
+    "path": "tools/test_nexa_medicine_history_archive.py",
+    "before": null,
+    "after": "28e4f861ee93995a9279e23a24a5f5743f5d9e3bbdc6e31d9679cf02a7144c3a"
+  },
+  {
+    "path": "tools/test_nexa_today_medicine_status.py",
+    "before": null,
+    "after": "65320b32e6434888fac18f6293e32c35ed6e872ebfcf87fac8278bf08647d3cc"
+  },
+  {
+    "path": "tools/test_r03_private_page_rollout.py",
+    "before": "375527b91a002afed202cba2dfbb504347fea15ab1e557775be82a6b5cf9c3b6",
+    "after": "a9fbc792d50d1693fc4e0300568d06024f463cd87382f0df18fcf5d8c16ac6b9"
+  }
+]

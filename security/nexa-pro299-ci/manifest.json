@@ -1,0 +1,37 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "5eac0fc1c9fcbf1bf718f50196b88e91213b9f3d43afb078a752fb27e1aa80ed",
+    "after": "128e7fc9118d1d2fe7ad4699dd962288c208700d8051453edd2c82e1df5c8a45"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "96f5c6377de6be7cf117c73637e9a2a966a488f85fbadf132dded8b07702b913",
+    "after": "1025bc9b44dc8647256325d854f83b81fff801f450ebbe168d2391483be91114"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "e2c0a9193a6edf08ff66e873f655c95e993aa1eb8492eb619b3edc048a2fb2c6",
+    "after": "66bef2ef30d4d804036697e8b73fd13b0fe2a1dd72687811a332913d434182cc"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "a7da76f3952518efc2e9dbd9a7730264c2c905b0e67982e56f7b2edd14dea836",
+    "after": "fd63d572b799d630a5f9560738bc8b2b60f4537bd3423586a43f407a214452db"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "cf58fbde1faeb5d1a42a67c7d5e4a3d75fe474b61fed80a571d749d2232982cd",
+    "after": "23ca6039d885f7bda9057d74f39154dc9fff41e294af1a37b268d49dc8d9a381"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "06988f608e8237d3f4275bc841b88e5940465d5fd36c127fd3011ab0ae82204b",
+    "after": "1ba50166c680e9c4683de846cd89e28d8f7f255c38a830903aa32e4b50c5d9d2"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "48d778d73df571cf12a65c93ca1a158a58ddb9d7b7eaa2ef1d0110646cd4c57a",
+    "after": "b6b87caeb07ac7f2dd54cddb8bd0e35235f64e8c90c5fe50e77fac29053a2c77"
+  }
+]
