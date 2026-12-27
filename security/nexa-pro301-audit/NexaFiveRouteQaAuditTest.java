@@ -102,7 +102,7 @@ public class NexaFiveRouteQaAuditTest {
             SecurityGate.lock();
             JSONObject report=new JSONObject().put("schema",1).put("scope","Fresh disposable synthetic regression app; audit only")
                 .put("version",BuildConfig.VERSION_CODE).put("expectedEntrances",20).put("completedEntrances",entries)
-                .put("secureScreenshots",0).put("routes",routes).put("limitations","Actual emulator width/font scale only. Unknown/gradient backgrounds are not claimed accessible. Measured view bounds are not equivalent to touch delegates.");
+                .put("secureScreenshots",0).put("routes",routes).put("limitations","Actual emulator width/font scale only. Unknown/gradient backgrounds are not claimed accessible. Measured view bounds are not equivalent to touch delegates. Label findings mean no direct or visible View labelFor association; custom service-only relations are not evaluated.");
             try(FileOutputStream out=new FileOutputStream(new File(base.getCacheDir(),"five-route-audit.json"))){out.write(report.toString(2).getBytes(StandardCharsets.UTF_8));}
         }
         // The entire app and emulator are disposable; never restore fixture state onto a person's device.
@@ -404,8 +404,21 @@ public class NexaFiveRouteQaAuditTest {
     private static boolean hasOwnLabel(View v){
         if(v.getContentDescription()!=null&&v.getContentDescription().length()>0)return true;
         if(v instanceof TextView){TextView t=(TextView)v;if(t.getText()!=null&&t.getText().length()>0)return true;if(t.getHint()!=null&&t.getHint().length()>0)return true;}
+        // Local View-created nodes are unsealed; service-only getLabeledBy() would crash.
+        // Check real View labelFor association and local node text/description, without guessing.
+        if(v.getId()!=View.NO_ID&&hasViewLabelFor(v.getRootView(),v.getId(),v))return true;
         AccessibilityNodeInfo n=v.createAccessibilityNodeInfo();if(n==null)return false;
-        try{return (n.getText()!=null&&n.getText().length()>0)||(n.getContentDescription()!=null&&n.getContentDescription().length()>0)||n.getLabeledBy()!=null;}finally{n.recycle();}
+        try{return (n.getText()!=null&&n.getText().length()>0)||(n.getContentDescription()!=null&&n.getContentDescription().length()>0)||(n.getHintText()!=null&&n.getHintText().length()>0);}finally{n.recycle();}
+    }
+    private static boolean hasViewLabelFor(View candidate,int id,View target){
+        if(candidate==null||candidate.getVisibility()!=View.VISIBLE)return false;
+        if(candidate!=target&&candidate.getLabelFor()==id){
+            CharSequence d=candidate.getContentDescription();
+            if(d!=null&&d.length()>0)return true;
+            if(candidate instanceof TextView){CharSequence t=((TextView)candidate).getText();if(t!=null&&t.length()>0)return true;}
+        }
+        if(candidate instanceof ViewGroup){ViewGroup group=(ViewGroup)candidate;for(int i=0;i<group.getChildCount();i++)if(hasViewLabelFor(group.getChildAt(i),id,target))return true;}
+        return false;
     }
     private static boolean hasDescendantText(ViewGroup g){for(int i=0;i<g.getChildCount();i++){View v=g.getChildAt(i);if(v.getVisibility()!=View.VISIBLE)continue;if(v instanceof TextView&&((TextView)v).getText()!=null&&((TextView)v).getText().length()>0)return true;if(v instanceof ViewGroup&&hasDescendantText((ViewGroup)v))return true;}return false;}
     private static Integer opaqueBackground(View v){

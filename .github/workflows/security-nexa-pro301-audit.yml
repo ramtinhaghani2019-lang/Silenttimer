@@ -42,7 +42,7 @@ jobs:
           printf '%s  %s\n' '47350db8218bf92f2178f4f4ca1cbaa271a1a9e868b31bde1d615d79ca16b4c3' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
           printf '%s  %s\n' 'a095cced003536d99565da01e02fc9802c41f6e57aa20033a4d3ebaacb516b52' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
           printf '%s  %s\n' 'eb6a7c1b1f077c42b9c3395107db8249707f375cece3608a4f7527a47f255065' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
-          printf '%s  %s\n' '0c7b7009311048cb5fd9386c239e6dd832106bc49a0948ea646c0dfbbb881999' 'security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' '842b34530f43523bb0eb647948e1fc22352813aa2a44b85beb97366fb05f7834' 'security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java' | sha256sum -c -
           test ! -f nexa/app/src/androidTest/java/com/example/silenttimer/NexaFiveRouteQaAuditTest.java
           sha256sum Nexa-FA300-Source.zip security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java nexa/ocr-native/* > exact-audit-inputs.txt
           cp security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java nexa/app/src/androidTest/java/com/example/silenttimer/
