@@ -520,21 +520,6 @@ jobs:
           working-directory: nexa
           script: |
             gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true connectedDebugAndroidTest
-            python3 - <<'PY'
-            from pathlib import Path
-            import xml.etree.ElementTree as ET
-            reports=list(Path("app/build/outputs/androidTest-results/connected/debug").rglob("TEST-*.xml"))
-            assert len(reports)==1,reports
-            suite=ET.parse(reports[0]).getroot()
-            assert suite.tag=="testsuite"
-            assert int(suite.get("tests"))==526,suite.attrib
-            assert all(int(suite.get(k,"0"))==0 for k in ("failures","errors","skipped")),suite.attrib
-            cases=suite.findall("testcase")
-            assert len(cases)==526
-            assert sum(x.get("classname","").endswith(".MedicineHistoryArchiveTest") for x in cases)==7
-            assert sum(x.get("classname","").endswith(".TodayMedicineStatusTest") for x in cases)==1
-            print("PASS exact 526/526 actual Android tests, 7 archive and 1 status; zero failures/errors/skips")
-            PY
             adb logcat -d -s NexaFrameBench:I > frame-benchmark.txt
             # Gradle uninstalls the instrumentation packages after connected tests. Install only
             # this disposable emulator's debug candidate to render synthetic native widget proofs.
@@ -556,6 +541,24 @@ jobs:
             grep -F 'OK (1 test)' orbit-widget-proof/planning-render.txt
             adb exec-out run-as com.example.silenttimer.regression cat cache/nexa287-timeline.png > orbit-widget-proof/planning-timeline.png
             python3 -c 'from pathlib import Path; import struct; files=list(Path("orbit-widget-proof").glob("*.png")); assert len(files)==13; [(print(p,struct.unpack(">II",p.read_bytes()[16:24])), (p.read_bytes()[:8]==b"\x89PNG\r\n\x1a\n") or (_ for _ in ()).throw(AssertionError(p))) for p in files]'
+      - name: Verify the exact Android regression XML on the runner
+        working-directory: nexa
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          reports=list(Path("app/build/outputs/androidTest-results/connected/debug").rglob("TEST-*.xml"))
+          assert len(reports)==1,reports
+          suite=ET.parse(reports[0]).getroot()
+          assert suite.tag=="testsuite"
+          assert int(suite.get("tests"))==526,suite.attrib
+          assert all(int(suite.get(k,"0"))==0 for k in ("failures","errors","skipped")),suite.attrib
+          cases=suite.findall("testcase")
+          assert len(cases)==526
+          assert sum(x.get("classname","").endswith(".MedicineHistoryArchiveTest") for x in cases)==7
+          assert sum(x.get("classname","").endswith(".TodayMedicineStatusTest") for x in cases)==1
+          print("PASS exact 526/526 actual Android tests, 7 archive and 1 status; zero failures/errors/skips")
+          PY
       - name: Upload regression reports
         if: always()
         uses: actions/upload-artifact@v4
