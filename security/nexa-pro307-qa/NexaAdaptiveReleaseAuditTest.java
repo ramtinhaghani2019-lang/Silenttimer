@@ -52,7 +52,7 @@ public class NexaAdaptiveReleaseAuditTest {
     private Context base;private Instrumentation inst;private String stem,profile;
     private int expectedWidth,entries,quickDialogs,agendaRoutes;private float expectedFont;
     private final JSONArray routes=new JSONArray(),dialogs=new JSONArray(),flows=new JSONArray();
-    private static final String LONG_TITLE="نمونه کار ساختگی بلند برای بررسی نمایش فارسی بدون اطلاعات واقعی",TODO_ID="adaptive-synthetic-todo";
+    private static final String LONG_TITLE="نمونه کار ساختگی بلند برای بررسی نمایش فارسی بدون اطلاعات واقعی",TODO_ID="adaptive-synthetic-todo",DISTRACTOR_ID="adaptive-synthetic-distractor";
     private java.util.List<java.util.Map<String,?>> snapshotAll(){
         java.util.List<java.util.Map<String,?>> out=new java.util.ArrayList<>();
         for(int i=0;i<5;i++)out.add(new java.util.HashMap<>(NexaStore.portableStore(base,i).getAll()));
@@ -121,11 +121,23 @@ public class NexaAdaptiveReleaseAuditTest {
     }
     private void exactTodoRoute(Activity origin,String desc,boolean partial)throws Exception{
         Activity dest=null;try{
-            dest=follow(origin,NexaListActivity.class,desc,partial);awaitFocus(dest);assertEquals(TODO_ID,dest.getIntent().getStringExtra(NexaListActivity.EXTRA_FOCUS_TODO_ID));
+            dest=follow(origin,NexaListActivity.class,desc,partial);awaitFocus(dest);
+            // The unchanged production onCreate consumes the focus extra before this Activity resumes.
+            assertFalse("Expected consumed exact-focus extra",dest.getIntent().hasExtra(NexaListActivity.EXTRA_FOCUS_TODO_ID));
             final Activity d=dest;long end=SystemClock.elapsedRealtime()+6000;boolean selected=false;
-            while(SystemClock.elapsedRealtime()<end){boolean[] ok={false};inst.runOnMainSync(()->{View v=d.findViewById(android.R.id.content).findViewWithTag("nexa_todo_row_"+TODO_ID);ok[0]=v!=null&&v.isAttachedToWindow()&&v.isSelected();});if(ok[0]){selected=true;break;}SystemClock.sleep(80);}
-            assertTrue("Actual exact synthetic todo selected",selected);back(dest);awaitFocus(origin);agendaRoutes++;
+            while(SystemClock.elapsedRealtime()<end){boolean[] ok={false};inst.runOnMainSync(()->{View root=d.findViewById(android.R.id.content);View target=root.findViewWithTag("nexa_todo_row_"+TODO_ID),other=root.findViewWithTag("nexa_todo_row_"+DISTRACTOR_ID);
+                java.util.Set<String> ids=new java.util.HashSet<>(),chosen=new java.util.HashSet<>();collectTodoSelections(root,ids,chosen);
+                ok[0]=target!=null&&other!=null&&target.isAttachedToWindow()&&other.isAttachedToWindow()&&target.isShown()&&other.isShown()&&target.isSelected()&&!other.isSelected()
+                    &&ids.equals(new java.util.HashSet<>(Arrays.asList(TODO_ID,DISTRACTOR_ID)))&&chosen.equals(Collections.singleton(TODO_ID))
+                    &&target.getContentDescription()!=null&&target.getContentDescription().toString().contains("مورد انتخاب‌شده")
+                    &&other.getContentDescription()!=null&&other.getContentDescription().toString().contains("نمایش عملیات");});if(ok[0]){selected=true;break;}SystemClock.sleep(80);}
+            assertTrue("Actual exact unique synthetic todo selected, not the distractor",selected);back(dest);awaitFocus(origin);agendaRoutes++;
         }finally{finish(dest);}
+    }
+    private static void collectTodoSelections(View v,java.util.Set<String> ids,java.util.Set<String> chosen){
+        if(v==null||v.getVisibility()!=View.VISIBLE)return;Object tag=v.getTag();
+        if(tag instanceof String&&((String)tag).startsWith("nexa_todo_row_")){String id=((String)tag).substring("nexa_todo_row_".length());assertTrue("Unique actual todo row tag",ids.add(id));if(v.isSelected())chosen.add(id);}
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)collectTodoSelections(g.getChildAt(i),ids,chosen);}
     }
     private Activity openTimeline(Activity today){
         Instrumentation.ActivityMonitor m=inst.addMonitor(TimelineActivity.class.getName(),null,false);
@@ -142,10 +154,10 @@ public class NexaAdaptiveReleaseAuditTest {
             today=follow(dir,TodayActivity.class,"امروز، باز کردن",false);awaitFocus(today);selected(today,"امروز");
             JSONObject t=measure(today,"today","برنامه امروز",false);String todayDesc="، "+LONG_TITLE+"، ";
             t.put("syntheticLongRecordReachable",true).put("agendaTitleFit",assertAgendaTitle(today,todayDesc,true));
-            exactTodoRoute(today,todayDesc,true);t.put("exactOriginalTodoRoute",true);unchanged(before);
+            exactTodoRoute(today,todayDesc,true);t.put("exactOriginalTodoRoute",true).put("consumedExtraAbsent",true).put("exactUniqueSelectedRow",true);unchanged(before);
             timeline=openTimeline(today);JSONObject ti=measure(timeline,"timeline","خط زمانی",false);String timelineDesc="باز کردن "+LONG_TITLE;
             ti.put("syntheticLongRecordReachable",true).put("agendaTitleFit",assertAgendaTitle(timeline,timelineDesc,false));
-            exactTodoRoute(timeline,timelineDesc,false);ti.put("exactOriginalTodoRoute",true);unchanged(before);
+            exactTodoRoute(timeline,timelineDesc,false);ti.put("exactOriginalTodoRoute",true).put("consumedExtraAbsent",true).put("exactUniqueSelectedRow",true);unchanged(before);
             back(timeline);awaitFocus(today);timeline=null;
             quick=follow(today,QuickAddActivity.class,"ثبت سریع، باز کردن",false);awaitFocus(quick);selected(quick,"ثبت سریع");
             JSONObject q=measure(quick,"quick","ثبت سریع",false);assertEquals(14,QuickAddActivity.routes().length);
@@ -202,7 +214,9 @@ public class NexaAdaptiveReleaseAuditTest {
         assertTrue(NexaStore.reminders(base).isEmpty());assertTrue(NexaStore.medicines(base).isEmpty());assertTrue(NexaStore.todos(base).isEmpty());assertEquals(0,AttachmentStore.count(base));
         NexaStore.setMarketRefreshMode(base,0);MarketRefreshScheduler.sync(base);assertEquals(0L,NexaStore.marketLastAttempt(base));AppPrefs.setMonitoringEnabled(base,false);
         assertTrue(AppPrefs.prefs(base).edit().putLong("alarm_ring_duration_ms",120_000L).putBoolean("low_battery_alarm_enabled",false).putBoolean("charge_alarm_enabled",false).putBoolean("theft_guard_enabled",false).commit());
-        NexaStore.TodoItem task=new NexaStore.TodoItem();task.id=TODO_ID;task.title=LONG_TITLE;task.dueMillis=System.currentTimeMillis()-120_000L;task.done=false;NexaStore.saveTodos(base,Collections.singletonList(task));
+        NexaStore.TodoItem task=new NexaStore.TodoItem();task.id=TODO_ID;task.title=LONG_TITLE;task.dueMillis=System.currentTimeMillis()-120_000L;task.done=false;
+        NexaStore.TodoItem distractor=new NexaStore.TodoItem();distractor.id=DISTRACTOR_ID;distractor.title="نمونه مستقل دیگر";distractor.dueMillis=task.dueMillis-120_000L;distractor.done=false;
+        NexaStore.saveTodos(base,Arrays.asList(distractor,task));
         SecurityGate.lock();UiAutomation auto=inst.getUiAutomation();AccessibilityServiceInfo ai=auto.getServiceInfo();int flags=ai.flags;ai.flags=flags|AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS;auto.setServiceInfo(ai);
         try{
             for(boolean orbit:new boolean[]{true,false})for(boolean dark:new boolean[]{true,false}){

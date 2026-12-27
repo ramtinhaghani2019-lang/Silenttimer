@@ -25,7 +25,7 @@ for x in r["routes"]:
  if x["role"] in {"finance","unlock","settings"}: assert x["secure"]
  if x["role"]=="directory": assert x["reachableCatalogTiles"]==23
  if x["role"] in {"today","timeline"}:
-  assert x["syntheticLongRecordReachable"] and x["exactOriginalTodoRoute"]
+  assert x["syntheticLongRecordReachable"] and x["exactOriginalTodoRoute"] and x["consumedExtraAbsent"] and x["exactUniqueSelectedRow"]
   fit=x["agendaTitleFit"]; assert fit["completeExactText"] and fit["maxLines"]>2 and fit["lineCount"]>0 and fit["layoutHeightPx"]<=fit["availableHeightPx"]+1 and fit["fullyVisibleAfterReveal"] and fit["noEllipsis"]
   assert fit["eventRowHeightDp"]>=76
   if profile=="large": assert fit["lineCount"]>2 and fit["eventRowHeightDp"]>76
@@ -39,7 +39,7 @@ for x in r["routes"]:
   for k in totals: totals[k]+=m[k]
   summary["routes"].append({"mode":x["mode"],"role":x["role"],"stage":m["stage"],"counts":{k:m[k] for k in fields},"findings":m["findings"]})
 summary["totals"]=totals
-summary["agendaTitleFits"]=[{"mode":x["mode"],"role":x["role"],**x["agendaTitleFit"],"exactOriginalTodoRoute":x["exactOriginalTodoRoute"]} for x in r["routes"] if x["role"] in {"today","timeline"}]
+summary["agendaTitleFits"]=[{"mode":x["mode"],"role":x["role"],**x["agendaTitleFit"],"exactOriginalTodoRoute":x["exactOriginalTodoRoute"],"consumedExtraAbsent":x["consumedExtraAbsent"],"exactUniqueSelectedRow":x["exactUniqueSelectedRow"]} for x in r["routes"] if x["role"] in {"today","timeline"}]
 assert len(summary["agendaTitleFits"])==8
 summary["smallDialogControls"]=[{"mode":x["mode"],"kind":x["kind"],"widthDp":x["cancelWidthDp"],"heightDp":x["cancelHeightDp"]} for x in r["dialogs"] if min(x["cancelWidthDp"],x["cancelHeightDp"])<47.5]
 summary["zeroMeasuredFindings"]=all(totals[k]==0 for k in fields) and not summary["smallDialogControls"]
