@@ -1,0 +1,57 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaAgendaUi.java",
+    "before": "0336dd20996b6c4179bc331c31e227b6d131daad1caef624d60b4bf5d9bbda26",
+    "after": "3b52b32d87d8d2bacb03e3435a1cabfd1cc2d2505e8d3be451a8c3651437a3fb"
+  },
+  {
+    "path": "tools/test_nexa_agenda_wrap_307.py",
+    "before": null,
+    "after": "3fc98521437d5c74594f2ffdc952d71e1726c2103797be3e163470de8026a46a"
+  },
+  {
+    "path": "app/build.gradle",
+    "before": "06e65dea23c156d9df650408e3848fbd828de2ac0a7fab838c3d408a69955405",
+    "after": "41b3191007d696a7693053aa18f4beb16a6603683d510c76d9075e41a8e44bce"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "0b62439e191b66b5f6b9f9ea2650a176b54fe113483ae7f26d855a9023deb1f6",
+    "after": "16d0fe5ce29dc1a1c055804d2414d4b12d3a1566f53a61e35c9f86fa5e77dd03"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "c5f7fde63e0884ce4803175a6595d0f931009d50fc1f202c23ec28f07d3f94d1",
+    "after": "e79341475c8b4e0d82e1040290ca2b54b8f0a1ab5e173dbef25abac4ab6dcab8"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "be61d703767185387fb05904b51df9d1433eb7688c6b296d08aa212a678021b2",
+    "after": "4b5b16c07caaf93af4ed6bf620c88cc6ca5fe8beefb8189be0ca738c74e633a2"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "848d0cd23577771afe787c79731fa8e3614bfdd6d84c27d1da6a7cacdd703d96",
+    "after": "4ed3c50234a17eb9fdee4a15e44e0c9bfe9965089fb3797f811a2669d557ae40"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "f6830434ac6d6aeec8ad849700bfd67bfb2838fed401d47a384a323e87b21684",
+    "after": "64e2acf66cd7685d9f220d432c633d069351e747069a562477465f2ef19f7750"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "7eb0b3ecefd75b1c442c0614ebe6ed5dfe65e9bd5e90b618db6770589ab4b6ac",
+    "after": "9903fa3d3a7a55fe58000d51ef441f3472b524e8f2f45bc243547734afa38c59"
+  },
+  {
+    "path": "tools/qa/validate_broad_305.py",
+    "before": "e83b02ebc2227affd5d8347c3be6ff24707c44f7399632cbc91de0e81c6e16dc",
+    "after": "1744043c776a08028b443d7e81982ded7299b530e188a51bef03cfd6b7e6b102"
+  },
+  {
+    "path": "tools/qa/validate_quick_shopping_305.py",
+    "before": "90379e24873fce5e729f3f287346719ab6653f6b62228bc1d262f396ddda8afa",
+    "after": "d301db0153e4d29f500e895fdbf6736035a26bd4cdba24022d512eea7688dddb"
+  }
+]
