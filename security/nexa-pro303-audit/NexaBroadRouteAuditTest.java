@@ -183,8 +183,8 @@ public class NexaBroadRouteAuditTest {
             current.put("returnedToSameDirectoryQueryAndCategory",true);
             sameDomain(before,store,"nexa_store");
             if("missing-default".equals(scenario)){
-                java.util.Map<String,Object> expected=new java.util.HashMap<>();expected.putAll(prefsBefore);expected.put(RING_PREF,Long.valueOf(0L));
-                sameDomain(expected,AppPrefs.prefs(base),"exact absent-to-default representation only");
+                java.util.Map<String,Object> expectedPrefs=new java.util.HashMap<>();expectedPrefs.putAll(prefsBefore);expectedPrefs.put(RING_PREF,Long.valueOf(0L));
+                sameDomain(expectedPrefs,AppPrefs.prefs(base),"exact absent-to-default representation only");
                 assertEquals(Collections.singletonList(RING_PREF),new java.util.ArrayList<>(prefChanges));
                 current.put("domainReadOnly",false).put("defaultMaterialization",true).put("onlyEffectivePreferenceChange",RING_PREF);
             }else{

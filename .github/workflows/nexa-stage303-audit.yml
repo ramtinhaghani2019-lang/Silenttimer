@@ -55,7 +55,7 @@ jobs:
           printf '%s  %s\n' '3caf17c27493fa61de2269bfb3bc9c219c331ef0aaad552a0ea8c2cdea8ba42c' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
           printf '%s  %s\n' '5171d8e94ec5038f42d794b1974e08c775e8811efbf7b12f9f44d13422ddb226' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
           printf '%s  %s\n' 'a8530da39f8ce59f1842655c898bb5e640827e3d809fe40419e326b9c1f8a0d5' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
-          printf '%s  %s\n' '3f29ffdcf61b129a445464ace85c2977adf1727e6c8d2f09498e29d721a36c13' 'security/nexa-pro303-audit/NexaBroadRouteAuditTest.java' | sha256sum -c -
+          printf '%s  %s\n' '12bb2aece5babd3ae70369014d24601a3e76b9d8dcc03fcf21aca675cf145bb7' 'security/nexa-pro303-audit/NexaBroadRouteAuditTest.java' | sha256sum -c -
           printf '%s  %s\n' 'b396ab8a0c500792f5cfb8687af1af922fd0ea5b35a9008d2cd81857d8044793' 'security/nexa-pro303-audit/validate.py' | sha256sum -c -
           test ! -f nexa/app/src/androidTest/java/com/example/silenttimer/NexaBroadRouteAuditTest.java
           sha256sum Nexa-FA302-Source.zip security/nexa-pro303-audit/NexaBroadRouteAuditTest.java security/nexa-pro303-audit/validate.py nexa/ocr-native/* > exact-audit-inputs.txt
