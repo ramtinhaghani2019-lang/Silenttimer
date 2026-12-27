@@ -14,23 +14,28 @@ groups={
 keys=["controls","under48dp","smallWithTouchDelegate","missingAccessibleLabel","textViews","ellipsized","clipped","contrastChecked","contrastBelowThreshold","contrastUnknown"]
 if part in groups:
     assert report["syntheticBuiltInProfilesPrepared"]==(part=="tools")
-    expected={(s,m) for s in groups[part] for m in modes}
+    expected={(s,m,t) for s in groups[part] for m in modes for t in (("missing-default","existing-nondefault") if s=="SettingsActivity" else ("ordinary",))}
     rows=report["routes"]
     assert report["expectedEntrances"]==report["completedEntrances"]==len(expected)==len(rows)
-    assert {(r["route"],r["mode"]) for r in rows}==expected
+    assert {(r["route"],r["mode"],r["scenario"]) for r in rows}==expected
     for r in rows:
-        assert r["completed"] and r["actualTitleAndRole"] and r["returnedToSameDirectoryQueryAndCategory"] and r["domainReadOnly"]
-        assert r["widthDp"]>0 and r["fontScale"]>0 and len(r["stages"])==1
+        assert r["completed"] and r["actualTitleAndRole"] and r["returnedToSameDirectoryQueryAndCategory"]
+        assert r["widthDp"]>0 and r["fontScale"]>0
         if r["route"] in {"PersonalFinanceActivity","SettingsActivity"}: assert r["secure"]
-        if r["route"]=="SettingsActivity": assert r["actualSettingsUnlock"]
-        assert all(k in r["stages"][0] for k in keys)
+        if r["route"]=="SettingsActivity": assert r["actualSettingsUnlock"] and r["selectedDurationMatchesScenario"]
+        if r["scenario"]=="missing-default":
+            assert r["route"]=="SettingsActivity" and not r["domainReadOnly"] and r["defaultMaterialization"] and r["onlyEffectivePreferenceChange"]=="alarm_ring_duration_ms" and not r["stages"]
+        else:
+            assert r["domainReadOnly"] and len(r["stages"])==1 and all(k in r["stages"][0] for k in keys)
+            if r["scenario"]=="existing-nondefault": assert r["existingNondefaultPreserved"]
     summary={}
     for s in sorted(groups[part]):
-        stages=[r["stages"][0] for r in rows if r["route"]==s]
+        stages=[t for r in rows if r["route"]==s for t in r["stages"]]
         summary[s]={k:sum(t[k] for t in stages) for k in keys}
         summary[s]["horizontalBounds"]=sum(f["issue"]=="child_horizontal_bounds_exceeded" for t in stages for f in t["findings"])
         summary[s]["distinctFindingPaths"]=len({(f["path"],f["class"],f["issue"]) for t in stages for f in t["findings"]})
-    print("PASS complete actual route evidence; visual measurements are observations, not compliance.",len(rows))
+    if part=="tools": summary["settingsDurationAudit"]={"absentDefaultMaterializations":sum(r.get("defaultMaterialization",False) for r in rows),"existingNondefaultPreserved":sum(r.get("existingNondefaultPreserved",False) for r in rows),"exactOneMeasuredHierarchyPerMode":True}
+    print("PASS complete actual route evidence, including explicit Settings default materialization (not no-write). Visual measurements are observations, not compliance.",len(rows))
     print(json.dumps(summary))
 else:
     assert part=="user-flows"

@@ -53,6 +53,7 @@ public class NexaBroadRouteAuditTest {
     private static final String PKG="com.example.silenttimer.regression",PIN="2468";
     private Context base;private Instrumentation inst;private SharedPreferences store;private String stem;private int entries;
     private final JSONArray routes=new JSONArray();
+    private static final String RING_PREF="alarm_ring_duration_ms";
     private static final class R {
         final Class<? extends Activity> target;final int group;final String directory,title;
         R(Class<? extends Activity> t,int g,String d,String h){target=t;group=g;directory=d;title=h;}
@@ -112,18 +113,23 @@ public class NexaBroadRouteAuditTest {
             assertEquals(23,NexaTaskCatalog.all().size());
             for(boolean orbit:new boolean[]{true,false})for(boolean dark:new boolean[]{true,false}){
                 stem=(orbit?"orbit":"classic")+"-"+(dark?"dark":"light");R03Appearance.choose(base,orbit);R03HomeUi.setDark(base,dark);
-                for(R r:partition)actualRoute(r);
+                for(R r:partition){
+                    if(r.target==SettingsActivity.class){
+                        assertTrue(AppPrefs.prefs(base).edit().remove(RING_PREF).commit());actualRoute(r,"missing-default");
+                        assertTrue(AppPrefs.prefs(base).edit().putLong(RING_PREF,120_000L).commit());actualRoute(r,"existing-nondefault");
+                    }else actualRoute(r,"ordinary");
+                }
             }
-            assertEquals(partition.length*4,entries);
+            assertEquals(partition.length*4+(partition==C?4:0),entries);
         }finally{
             AccessibilityServiceInfo restore=auto.getServiceInfo();restore.flags=oldFlags;auto.setServiceInfo(restore);SecurityGate.lock();
-            writeReport(name,partition.length*4);
+            writeReport(name,partition.length*4+(partition==C?4:0));
         }
     }
     private void writeReport(String partition,int expected)throws Exception{
         JSONObject report=new JSONObject().put("schema",1).put("scope","Fresh synthetic native view audit only").put("version",BuildConfig.VERSION_CODE)
           .put("partition",partition).put("syntheticBuiltInProfilesPrepared",partition.equals("tools")).put("expectedEntrances",expected).put("completedEntrances",entries).put("screenshots",0).put("secureDraws",0).put("routes",routes)
-          .put("limitations","One measured laid-out hierarchy per distinct route/mode, no screenshots, no private text sampled, empty-record sections except isolated synthetic fixtures. Unknown gradient/span contrast not claimed. No device permissions, settings, network, mic, calls or SMS exercised. Local navigation recents in separate prefs are excluded from business-domain comparison.");
+          .put("limitations","One measured laid-out hierarchy per distinct route/mode, no screenshots, no private text sampled, empty-record sections except isolated synthetic fixtures. Unknown gradient/span contrast not claimed. No device permissions, settings switches, network, mic, calls or SMS exercised. Settings uses two controlled synthetic duration states; absence materialization is explicitly NOT zero-write, and existing nondefault must stay exact. Legacy Integer and String representations were not tested. Local navigation recents in separate prefs are excluded from business-domain comparison.");
         File dir=new File(base.getCacheDir(),"broad-route-proof");assertTrue(dir.isDirectory()||dir.mkdirs());
         try(FileOutputStream out=new FileOutputStream(new File(dir,partition+".json"))){out.write(report.toString(2).getBytes(StandardCharsets.UTF_8));}
     }
@@ -133,16 +139,23 @@ public class NexaBroadRouteAuditTest {
         java.util.List<String> diff=new java.util.ArrayList<>();for(String k:keys)if(!java.util.Objects.equals(before.get(k),after.get(k))||before.containsKey(k)!=after.containsKey(k))diff.add(k);
         assertTrue("Unexpected keys changed in "+role+": "+diff,diff.isEmpty());
     }
-    private void actualRoute(R r)throws Exception{
+    private void actualRoute(R r,String scenario)throws Exception{
         NexaTaskCatalog.Entry route=NexaTaskCatalog.byClassName(r.target.getName());assertNotNull(route);assertEquals(r.directory,route.title);assertEquals(r.group,route.group);
         Activity directory=null,page=null,unlock=null;
         Instrumentation.ActivityMonitor m=inst.addMonitor(r.target.getName(),null,false);
         Instrumentation.ActivityMonitor auth=r.target==SettingsActivity.class?inst.addMonitor(UnlockActivity.class.getName(),null,false):null;
-        JSONObject current=new JSONObject().put("route",r.target.getSimpleName()).put("mode",stem).put("directoryTitle",r.directory).put("expectedPageTitle",r.title);
+        JSONObject current=new JSONObject().put("route",r.target.getSimpleName()).put("mode",stem).put("scenario",scenario).put("directoryTitle",r.directory).put("expectedPageTitle",r.title);
+        java.util.List<String> prefChanges=java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+        SharedPreferences.OnSharedPreferenceChangeListener observer=(p,k)->prefChanges.add(k);boolean observing=false;
         JSONArray stages=new JSONArray();current.put("stages",stages);boolean recorded=false;
         try{
             if(auth!=null)SecurityGate.lock();
             java.util.Map<String,?> before=snapshot(store),prefsBefore=snapshot(AppPrefs.prefs(base));
+            if(auth!=null){
+                if("missing-default".equals(scenario))assertFalse(prefsBefore.containsKey(RING_PREF));
+                else assertEquals(Long.valueOf(120_000L),prefsBefore.get(RING_PREF));
+                AppPrefs.prefs(base).registerOnSharedPreferenceChangeListener(observer);observing=true;
+            }
             directory=inst.startActivitySync(new Intent(base,ModulesActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));awaitFocus(directory);
             final Activity d=directory;
             revealAndClick(awaitDescription(d,GROUPS[r.group]+"، نمایش دسته",false));
@@ -160,16 +173,33 @@ public class NexaBroadRouteAuditTest {
             current.put("widthDp",page.getResources().getDisplayMetrics().widthPixels/page.getResources().getDisplayMetrics().density);current.put("fontScale",page.getResources().getConfiguration().fontScale);
             assertEquals(View.LAYOUT_DIRECTION_RTL,page.getWindow().getDecorView().getLayoutDirection());
             reveal(awaitText(page,r.title,false));current.put("actualTitleAndRole",true);
-            // Exactly one hierarchy measurement; scrolling is verified separately, no repeated counts.
-            stages.put(audit(page,"initial"));
+            if(auth!=null){assertRingSelection(page,"missing-default".equals(scenario)?"تا تأیید من زنگ بزند":"۲ دقیقه");current.put("selectedDurationMatchesScenario",true);}
+            // The two Settings cases test distinct preference states; measure the hierarchy only once per mode.
+            if(!"missing-default".equals(scenario))stages.put(audit(page,"initial"));
             final Activity p=page;final int[] extent={0,0};inst.runOnMainSync(()->{ScrollView sc=find(p.findViewById(android.R.id.content),ScrollView.class);if(sc!=null&&sc.getChildCount()>0){extent[0]=Math.max(0,sc.getChildAt(0).getHeight()-sc.getHeight());sc.scrollTo(0,sc.getChildAt(0).getHeight());extent[1]=sc.getScrollY();}});inst.waitForIdleSync();
             current.put("bottomScrollY",extent[1]).put("scrollExtentApprox",extent[0]);if(extent[0]>UiKit.dp(base,48))assertTrue("scrollable destination reaches further content",extent[1]>0);
             View back=optionalDescription(page,"بازگشت",false);if(back==null)back=awaitText(page,"بازگشت",false);revealAndClick(back);awaitFocus(directory);
             final Activity dd=directory;inst.runOnMainSync(()->{EditText search=dd.findViewById(android.R.id.content).findViewWithTag("nexa_directory_search_field");assertNotNull(search);assertEquals(r.directory,search.getText().toString());assertNotNull(lookup(dd.findViewById(android.R.id.content),GROUPS[r.group]+"، انتخاب‌شده",true,false));});
             current.put("returnedToSameDirectoryQueryAndCategory",true);
-            sameDomain(before,store,"nexa_store");sameDomain(prefsBefore,AppPrefs.prefs(base),"AppPrefs");current.put("domainReadOnly",true);
+            sameDomain(before,store,"nexa_store");
+            if("missing-default".equals(scenario)){
+                java.util.Map<String,Object> expected=new java.util.HashMap<>();expected.putAll(prefsBefore);expected.put(RING_PREF,Long.valueOf(0L));
+                sameDomain(expected,AppPrefs.prefs(base),"exact absent-to-default representation only");
+                assertEquals(Collections.singletonList(RING_PREF),new java.util.ArrayList<>(prefChanges));
+                current.put("domainReadOnly",false).put("defaultMaterialization",true).put("onlyEffectivePreferenceChange",RING_PREF);
+            }else{
+                sameDomain(prefsBefore,AppPrefs.prefs(base),"AppPrefs");current.put("domainReadOnly",true);
+                if(auth!=null){assertTrue("nondefault must not generate effective preference changes",prefChanges.isEmpty());current.put("existingNondefaultPreserved",true);}
+            }
             current.put("completed",true);entries++;routes.put(current);recorded=true;
-        }finally{if(!recorded){current.put("completed",false);routes.put(current);}inst.removeMonitor(m);if(auth!=null)inst.removeMonitor(auth);finish(page);finish(unlock);finish(directory);if(auth!=null)SecurityGate.lock();}
+        }finally{if(observing)AppPrefs.prefs(base).unregisterOnSharedPreferenceChangeListener(observer);if(!recorded){current.put("completed",false);routes.put(current);}inst.removeMonitor(m);if(auth!=null)inst.removeMonitor(auth);finish(page);finish(unlock);finish(directory);if(auth!=null)SecurityGate.lock();}
+    }
+    private void assertRingSelection(Activity page,String expected){
+        inst.runOnMainSync(()->{java.util.List<Spinner> matches=new java.util.ArrayList<>();collectRingSpinners(page.findViewById(android.R.id.content),matches);assertEquals("unique real duration spinner",1,matches.size());Spinner s=matches.get(0);assertNotNull(s.getSelectedItem());assertEquals(expected,String.valueOf(s.getSelectedItem()));});
+    }
+    private static void collectRingSpinners(View v,java.util.List<Spinner> out){
+        if(v==null)return;if(v instanceof Spinner){Spinner s=(Spinner)v;android.widget.SpinnerAdapter a=s.getAdapter();if(a!=null&&a.getCount()==5&&"تا تأیید من زنگ بزند".equals(String.valueOf(a.getItem(0))))out.add(s);}
+        if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)collectRingSpinners(g.getChildAt(i),out);}
     }
     private static int countDescription(View v,String expected){if(v==null||v.getVisibility()!=View.VISIBLE)return 0;int n=expected.contentEquals(v.getContentDescription()==null?"":v.getContentDescription())?1:0;if(v instanceof ViewGroup){ViewGroup g=(ViewGroup)v;for(int i=0;i<g.getChildCount();i++)n+=countDescription(g.getChildAt(i),expected);}return n;}
     private static final class Q {
