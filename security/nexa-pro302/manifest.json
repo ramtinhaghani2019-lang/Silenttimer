@@ -1,0 +1,37 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "1b4c253cffb71bac360ef58ef022baa345690a0e4bf78b940edc3499b5a9d1fc",
+    "after": "84ffc981a08da342fd712daf991106f8d5d207ffa889d4b06b53016d31cd0b48"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/FileCenterActivity.java",
+    "before": "1fdeb92bdcab24ac4884c5a30bd3a4c17ac2c6542ab34d63422f9d40f59e0d52",
+    "after": "0791f207f72715fa16a665b3549a1ee16102d685a47606234901cb81dafb7ae9"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherActivity.java",
+    "before": "5cf888ed13e3eceb2b377304b7a4e90315310df12a486bbaf0fb5a51eb713a8d",
+    "after": "3e8ef65d45bbaf0685b89fe399090168a20827cd9164ce0d6fe16e2fd4fc4d66"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java",
+    "before": "e4fc1ad7f6946d0f9948665118d74b811831a4a3da2e606818c3244550244aea",
+    "after": "1a64cb770d996c7c94aa6787b6b6ea66f683b4b0b2ddbcbc0521305b5d382d93"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/R03PrivatePageUi.java",
+    "before": "1f241db72c5b603523b1b9592bb9f3eb80305c42a9d33979c05be0134ad83a14",
+    "after": "0b47e6cac9ef69e742b412e1ad2c63eceb6403b884a67ee0a5f0ff9b94ecbcce"
+  },
+  {
+    "path": "tools/test_nexa_touch_targets_302.py",
+    "before": null,
+    "after": "1725af6a9db613745b4a510272f5d14c3fb30404f8bebdd143d41d0da95e9341"
+  },
+  {
+    "path": "tools/qa/NexaFiveRouteQaAuditTest.java",
+    "before": null,
+    "after": "842b34530f43523bb0eb647948e1fc22352813aa2a44b85beb97366fb05f7834"
+  }
+]
