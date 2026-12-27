@@ -1,0 +1,122 @@
+name: Nexa Stage301 actual five-route audit (no release)
+on:
+  push:
+    branches: [nexa/pro-301-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  route-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch exact already accepted Build 300 R03 source
+        uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA300-Source
+          run-id: 52055232018
+          github-token: ${{ github.token }}
+      - name: Verify the accepted source byte-for-byte; no production edits
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' '05e9a269632926279111c70c575055f933463d0994c885fca11a19ddd1fc9020' 'Nexa-FA300-Source.zip' | sha256sum -c -
+          mkdir nexa
+          unzip -tq Nexa-FA300-Source.zip
+          unzip -q Nexa-FA300-Source.zip -d nexa
+      - name: Fetch the exact accepted native artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA300-Native
+          run-id: 52055232018
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Verify native file hashes and inject only the isolated test
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' '47350db8218bf92f2178f4f4ca1cbaa271a1a9e868b31bde1d615d79ca16b4c3' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' 'a095cced003536d99565da01e02fc9802c41f6e57aa20033a4d3ebaacb516b52' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' 'eb6a7c1b1f077c42b9c3395107db8249707f375cece3608a4f7527a47f255065' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          printf '%s  %s\n' '0c7b7009311048cb5fd9386c239e6dd832106bc49a0948ea646c0dfbbb881999' 'security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java' | sha256sum -c -
+          test ! -f nexa/app/src/androidTest/java/com/example/silenttimer/NexaFiveRouteQaAuditTest.java
+          sha256sum Nexa-FA300-Source.zip security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java nexa/ocr-native/* > exact-audit-inputs.txt
+          cp security/nexa-pro301-audit/NexaFiveRouteQaAuditTest.java nexa/app/src/androidTest/java/com/example/silenttimer/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Audit 20 actual entrances on a fresh synthetic regression emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            mkdir -p five-route-proof
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleDebug assembleDebugAndroidTest
+            adb install app/build/outputs/apk/debug/app-debug.apk
+            adb install app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e class com.example.silenttimer.NexaFiveRouteQaAuditTest com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner > five-route-proof/result.txt
+            cat five-route-proof/result.txt
+            adb exec-out run-as com.example.silenttimer.regression cat cache/five-route-audit.json > five-route-proof/five-route-audit.json || true
+            for style in orbit classic; do for mode in light dark; do for screen in weather-top weather-bottom battery-top battery-bottom; do fn=audit-$screen-$style-$mode.png; if adb shell run-as com.example.silenttimer.regression test -f cache/$fn; then adb exec-out run-as com.example.silenttimer.regression cat cache/$fn > five-route-proof/$fn; fi; done; done; done
+            grep -F 'OK (1 test)' five-route-proof/result.txt
+      - name: Enforce complete route evidence without claiming visual compliance
+        working-directory: nexa
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,struct
+          p=Path("five-route-proof")
+          report=json.loads((p/"five-route-audit.json").read_text())
+          assert report["version"]==300
+          assert report["expectedEntrances"]==report["completedEntrances"]==20
+          assert report["secureScreenshots"]==0
+          modes={"orbit-dark","orbit-light","classic-dark","classic-light"}
+          private={"AssetsActivity","FileCenterActivity","VaultActivity"}
+          screens=private|{"WeatherActivity","BatteryGuardActivity"}
+          rows=report["routes"]
+          assert len(rows)==20
+          assert {(r["route"],r["mode"]) for r in rows}=={(s,m) for s in screens for m in modes}
+          for r in rows:
+              assert r["completed"] and r["actualTitleAndRole"] and r["returnedToSameDirectoryQuery"]
+              assert r["secure"]==(r["route"] in private)
+              assert r["widthDp"]>0 and r["fontScale"]>0
+              assert r["stages"]
+              if r["route"]=="VaultActivity": assert r["actualVaultUnlock"]
+          expected={f"audit-{screen}-{mode}.png" for screen in ("weather-top","weather-bottom","battery-top","battery-bottom") for mode in modes}
+          actual={x.name for x in p.glob("*.png")}
+          assert actual==expected,(actual,expected)
+          for name in sorted(actual):
+              b=(p/name).read_bytes()
+              assert b[:8]==b"\x89PNG\r\n\x1a\n" and min(struct.unpack(">II",b[16:24]))>0
+          keys=["under48dp","smallWithTouchDelegate","missingAccessibleLabel","ellipsized","clipped","contrastChecked","contrastBelowThreshold","contrastUnknown"]
+          summary={s:{k:sum(stage[k] for r in rows if r["route"]==s for stage in r["stages"]) for k in keys} for s in sorted(screens)}
+          (p/"audit-summary.json").write_text(json.dumps(summary,indent=2))
+          print("PASS 20 actual route entries; 16 nonsecure synthetic screenshots; secure screenshot/draw prohibited.")
+          print("Visual measurements (not acceptance):",json.dumps(summary))
+          PY
+      - name: Upload audit-only evidence (no APK)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-Stage301-Five-Route-Actual-Audit
+          path: |
+            exact-audit-inputs.txt
+            nexa/five-route-proof/**
+          if-no-files-found: warn
