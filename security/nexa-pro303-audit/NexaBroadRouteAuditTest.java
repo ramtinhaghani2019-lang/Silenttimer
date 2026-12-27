@@ -89,7 +89,20 @@ public class NexaBroadRouteAuditTest {
         NexaStore.setMarketRefreshMode(base,0);assertEquals(0,NexaStore.marketRefreshMode(base));
         AppPrefs.setMonitoringEnabled(base,false);
         assertTrue(AppPrefs.prefs(base).edit().putBoolean("low_battery_alarm_enabled",false).putBoolean("charge_alarm_enabled",false).putBoolean("theft_guard_enabled",false).commit());
-        if(auth)assertTrue(NexaStore.setPin(base,PIN));SecurityGate.lock();
+        if(auth){
+            assertTrue(NexaStore.setPin(base,PIN));
+            // Exact R01 first-open finding: fresh SilentHub initialized these documented four built-ins.
+            // Prepare that synthetic default state before no-write snapshots; no scheduling or active profile changes.
+            java.util.Map<String,?> p0=snapshot(store);
+            assertFalse(p0.containsKey("profiles"));assertFalse(p0.containsKey("profiles_initialized"));
+            java.util.List<NexaStore.Profile> builtins=NexaStore.profiles(base);
+            assertEquals(4,builtins.size());String[] names={"جلسه","خواب","مطالعه","کار"};int[] minutes={60,480,90,120};
+            for(int i=0;i<4;i++){NexaStore.Profile p=builtins.get(i);assertEquals(names[i],p.name);assertEquals(minutes[i],p.minutes);assertEquals(0,p.mode);assertEquals(i<2,p.allowedCalls);}
+            java.util.Map<String,?> p1=snapshot(store);java.util.Set<String> changed=new java.util.TreeSet<>(p1.keySet());changed.removeAll(p0.keySet());
+            assertEquals(new java.util.TreeSet<>(Arrays.asList("profiles","profiles_initialized")),changed);
+            for(String key:p0.keySet())assertEquals("existing synthetic key unchanged",p0.get(key),p1.get(key));
+            assertTrue(NexaStore.schedules(base).isEmpty());assertFalse(AppPrefs.isMonitoringEnabled(base));
+        }SecurityGate.lock();
     }
     private void runPartition(String name,R[] partition)throws Exception{
         init(partition==C);
@@ -109,7 +122,7 @@ public class NexaBroadRouteAuditTest {
     }
     private void writeReport(String partition,int expected)throws Exception{
         JSONObject report=new JSONObject().put("schema",1).put("scope","Fresh synthetic native view audit only").put("version",BuildConfig.VERSION_CODE)
-          .put("partition",partition).put("expectedEntrances",expected).put("completedEntrances",entries).put("screenshots",0).put("secureDraws",0).put("routes",routes)
+          .put("partition",partition).put("syntheticBuiltInProfilesPrepared",partition.equals("tools")).put("expectedEntrances",expected).put("completedEntrances",entries).put("screenshots",0).put("secureDraws",0).put("routes",routes)
           .put("limitations","One measured laid-out hierarchy per distinct route/mode, no screenshots, no private text sampled, empty-record sections except isolated synthetic fixtures. Unknown gradient/span contrast not claimed. No device permissions, settings, network, mic, calls or SMS exercised. Local navigation recents in separate prefs are excluded from business-domain comparison.");
         File dir=new File(base.getCacheDir(),"broad-route-proof");assertTrue(dir.isDirectory()||dir.mkdirs());
         try(FileOutputStream out=new FileOutputStream(new File(dir,partition+".json"))){out.write(report.toString(2).getBytes(StandardCharsets.UTF_8));}

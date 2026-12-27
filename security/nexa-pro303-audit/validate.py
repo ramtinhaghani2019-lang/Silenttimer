@@ -13,6 +13,7 @@ groups={
 }
 keys=["controls","under48dp","smallWithTouchDelegate","missingAccessibleLabel","textViews","ellipsized","clipped","contrastChecked","contrastBelowThreshold","contrastUnknown"]
 if part in groups:
+    assert report["syntheticBuiltInProfilesPrepared"]==(part=="tools")
     expected={(s,m) for s in groups[part] for m in modes}
     rows=report["routes"]
     assert report["expectedEntrances"]==report["completedEntrances"]==len(expected)==len(rows)
