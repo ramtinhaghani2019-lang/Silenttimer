@@ -1,0 +1,17 @@
+[
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "0dc491a1b5d31d8194e5611585bc3674ed1ea36343bff25d718d9f5706ea639e",
+    "after": "75f3f569ae04f889c935d1e4e4fc85ceab12f18869b5835c84ae353edb1226ff"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/MedicineHistoryArchiveTest.java",
+    "before": "35b51d02418636a6c628b54dc35b76c9df6c3c67737838649e189544bb7e4098",
+    "after": "2285553e03e457b96174d5acba509dd0ae103bb36c71aa7a39e92f902e2d55d8"
+  },
+  {
+    "path": "tools/test_nexa_medicine_history_archive.py",
+    "before": "28e4f861ee93995a9279e23a24a5f5743f5d9e3bbdc6e31d9679cf02a7144c3a",
+    "after": "e7ccb92ac2bf77d9158138e745c3f1a7c07e99c400e0bd66a4d887c4f7430264"
+  }
+]
