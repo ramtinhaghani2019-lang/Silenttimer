@@ -74,6 +74,10 @@ public class WeatherActivity extends Activity{
                 try{if(locationManager.isProviderEnabled(candidate)){provider=candidate;break;}}catch(RuntimeException ignored){}
             }
             if(provider==null){failLocation(sequence,"موقعیت در دسترس نیست؛ می‌توانید شهر را دستی وارد کنید.");return;}
+            // The grant may disappear between the user's tap and either protected API call.
+            if(checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){
+                failLocation(sequence,"دسترسی موقعیت در دسترس نیست؛ شهر را دستی وارد کنید.");return;
+            }
             Location cached=locationManager.getLastKnownLocation(provider);
             if(usableLocation(cached)){acceptLocation(sequence,cached);return;}
             locationListener=new LocationListener(){
@@ -83,10 +87,17 @@ public class WeatherActivity extends Activity{
                 @Override public void onStatusChanged(String provider,int status,Bundle extras){}
             };
             // Only while the page is in the foreground; remove immediately on fix/timeout/leave.
+            if(checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)!=PackageManager.PERMISSION_GRANTED){
+                failLocation(sequence,"دسترسی موقعیت در دسترس نیست؛ شهر را دستی وارد کنید.");return;
+            }
             locationManager.requestLocationUpdates(provider,0L,0f,locationListener,Looper.getMainLooper());
             locationTimeout=()->failLocation(sequence,"موقعیت در زمان مقرر یافت نشد؛ دوباره تلاش کنید یا شهر را دستی وارد کنید.");
             ui.postDelayed(locationTimeout,15000L);
-        }catch(RuntimeException deniedOrUnavailable){failLocation(sequence,"دسترسی یا سرویس موقعیت در دسترس نیست؛ شهر را دستی وارد کنید.");}
+        }catch(SecurityException revoked){
+            failLocation(sequence,"دسترسی موقعیت در دسترس نیست؛ شهر را دستی وارد کنید.");
+        }catch(RuntimeException unavailable){
+            failLocation(sequence,"سرویس موقعیت در دسترس نیست؛ شهر را دستی وارد کنید.");
+        }
     }
     private boolean usableLocation(Location fix){
         return fix!=null&&WeatherLocationPolicy.usable(fix.getLatitude(),fix.getLongitude(),fix.getElapsedRealtimeNanos()/1000000L,SystemClock.elapsedRealtime());

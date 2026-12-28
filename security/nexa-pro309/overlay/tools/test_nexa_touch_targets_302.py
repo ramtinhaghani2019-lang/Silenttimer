@@ -9,7 +9,7 @@ for path,item in reviewed.items():
     if path.endswith("/WeatherActivity.java"):
         # Build309 deliberately adds timestamp-correct forecast + explicit coarse location.
         # The prior alert switch touch target remains verbatim; new source is pinned and exercised by real route QA.
-        assert sha256(text.encode()).hexdigest()=="efdcfb0180d3f52b24645bb752e5af693aab6349f28bdfbd5bde4f0c2e32c566"
+        assert sha256(text.encode()).hexdigest()=="505ebfcf89939d3f0dffc58c25bedf1f58ed684d2afaa552a817350829686215"
         assert text.count("alerts.setMinWidth(UiKit.dp(this,48));alerts.setMinimumWidth(UiKit.dp(this,48));")==1
         assert text.count('alerts.setContentDescription("هشدار آب‌وهوا");')==1
         assert text.count("position.setMinHeight(UiKit.dp(this,48));")==1

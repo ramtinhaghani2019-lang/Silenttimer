@@ -32,7 +32,7 @@
   {
     "path": "app/src/main/java/com/example/silenttimer/WeatherActivity.java",
     "before": "3e8ef65d45bbaf0685b89fe399090168a20827cd9164ce0d6fe16e2fd4fc4d66",
-    "after": "efdcfb0180d3f52b24645bb752e5af693aab6349f28bdfbd5bde4f0c2e32c566"
+    "after": "505ebfcf89939d3f0dffc58c25bedf1f58ed684d2afaa552a817350829686215"
   },
   {
     "path": "app/src/main/java/com/example/silenttimer/WeatherHourlyPolicy.java",
@@ -70,6 +70,11 @@
     "after": "30a8b0db71ac68cdfd03bb7a5140d66c71f287eb12d49b26320711201091940c"
   },
   {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "9ea1aeee08851224b8792c63864120ded57154893dcc3531515d4ffffbb25266",
+    "after": "47a9c6cd746a87214228b8ef2f00f328c7b7efa9b73cebe6cae83d4d1aec6ab6"
+  },
+  {
     "path": "tools/run_release_remediation_upgrade.sh",
     "before": "a8563fd067d8737e931c25e443d06e48c347c9ce1aedff145cb7e05a91fc9f32",
     "after": "1afc8a8c141b04a47ff710205dab53862fc52a6cdb3dec2db5cd0472c3d7e23e"
@@ -92,7 +97,12 @@
   {
     "path": "tools/test_nexa_touch_targets_302.py",
     "before": "6ae94a463005a63f5aa4db2b303d73e2d78a420116943d2f60d4124c3b049814",
-    "after": "61590f5dee3218f291a27e886bd2afc2dde35060488f3ee3379ac3951bf943e8"
+    "after": "ea65274444d047ef08d0002bb437e8132ff7686e2a524bc1bfd79154b315298c"
+  },
+  {
+    "path": "tools/test_phase_c_contract.py",
+    "before": "446d4e814b819c483c15e277f6e0e56a9e3fc5ff6d9fcf3430355c52ec87ca94",
+    "after": "fb19238a3bcf14ca303bea266029cdb17431794fb5d89f86b4c112e76490a617"
   },
   {
     "path": "tools/test_pilot_upgrade.sh",
