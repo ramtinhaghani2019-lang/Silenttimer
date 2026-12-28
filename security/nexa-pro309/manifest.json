@@ -1,0 +1,112 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "20a8c6931a79916fde518099fea2b21660244a38e6a2ccf0d7dccffff729c4f6",
+    "after": "50a42dafdbc6a3746645805b836d5eb967c84e8f91ebf0ba367e3d322a92aded"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaReorganizationTest.java",
+    "before": "519316e4be892fb6572939a8f0dedd4bc23c7952b0a8f45f91d99f8f6ca15f49",
+    "after": "1936b60c6214bb980931eb53d0a9cd555969d830f84aa6bea22fc7fffe52b453"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaWeatherTimeLocationTest.java",
+    "before": null,
+    "after": "f384230333fc0b83e1d1619d1218f5ce21ec2246d7c1d1e112177f9550e471a2"
+  },
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "before": "9cbf5b46767db85a03c452b6ce614502a4811a3dd0d4ca585fab6fdb28e33de1",
+    "after": "93bed98ea7b03d2b461a0d712be1c88d74e2933718d7f2469cc23de95348ac7d"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/ModulesActivity.java",
+    "before": "cd40640aa8533327fafcbf427e3512c5691b28e99e7d21d5928344e60a9e5953",
+    "after": "aaecdcf695f0b8126ba6ec809af41fcbacec464568cc7617516bede2840dd726"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaDirectoryPalette.java",
+    "before": null,
+    "after": "3ea81576720bc683feb06bd8df6e67db57ef7029c6a15cdeccd14e856a129745"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherActivity.java",
+    "before": "3e8ef65d45bbaf0685b89fe399090168a20827cd9164ce0d6fe16e2fd4fc4d66",
+    "after": "efdcfb0180d3f52b24645bb752e5af693aab6349f28bdfbd5bde4f0c2e32c566"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherHourlyPolicy.java",
+    "before": null,
+    "after": "36140ec865ea9704d2b00df58bfaac32e34a1d9f5a6ddd087a2c00357dd28107"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherLocationPolicy.java",
+    "before": null,
+    "after": "b60d5dad44461b5875c6c4dde75fe56244a5aa6d3068744dd26c82276aa853a7"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherRepository.java",
+    "before": "9883b557e2e9d9de3ed1ea7a92275fc6b5b67ab33e77fd819f4d749a4b05b4c1",
+    "after": "dba2c85439b5a8c434755816f3174aea35a88ebabd8a0c5a5a4c354837c0ebb1"
+  },
+  {
+    "path": "tools/qa/NexaFiveRouteQaAuditTest.java",
+    "before": "842b34530f43523bb0eb647948e1fc22352813aa2a44b85beb97366fb05f7834",
+    "after": "25e4dcd39853b5876ab3c1bd4a0acce87f49aef80e54622f841e5b2d66e997ae"
+  },
+  {
+    "path": "tools/qa/validate_broad_305.py",
+    "before": "bd07f06cf031d25ea577b5199f500ee148709b17540dfa130e465c4219b1dda4",
+    "after": "d7ebf00280c7d27ff4a881a7c2e2573dce9e34460fc8aa604d115c3fd117b015"
+  },
+  {
+    "path": "tools/qa/validate_quick_shopping_305.py",
+    "before": "e626c0a3e9a6bf9de3c63e0e85148800e9b21de3afbd29c111149a096152276a",
+    "after": "899a548216005c78a6573444d1f003f9f3c8187e2189c32aaa82e12664414092"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "00c99e853a6fe12a949aeb4fdf5078e733003444697718d71634019f0dc07398",
+    "after": "30a8b0db71ac68cdfd03bb7a5140d66c71f287eb12d49b26320711201091940c"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "a8563fd067d8737e931c25e443d06e48c347c9ce1aedff145cb7e05a91fc9f32",
+    "after": "1afc8a8c141b04a47ff710205dab53862fc52a6cdb3dec2db5cd0472c3d7e23e"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "6677154ef972a807c8b7a3f2df67a413b655e258b5fc1cd21d3d96be6982bba2",
+    "after": "167a9514129b59b39570cebbe166f207021494ecf31e19cf0e8a0046e7583dda"
+  },
+  {
+    "path": "tools/test_nexa_medicine_history_archive.py",
+    "before": "d6d7deaf71174384e5d41b103d6edee7693e0a48cb7bb66842a84f5ec6649706",
+    "after": "057d192403ff66f1ca3e1064b87b8fa4c23b4734a740510818b59dd3e5d2918b"
+  },
+  {
+    "path": "tools/test_nexa_pro_route_preservation.py",
+    "before": "f7dbb6012e276665d27d3771cfeb659ecd6b87b87f80456fc1c294c63e88360d",
+    "after": "3e99423850c0837560b11fc4113d15105371ff0e9581ad1543f79c0a0c13b417"
+  },
+  {
+    "path": "tools/test_nexa_touch_targets_302.py",
+    "before": "6ae94a463005a63f5aa4db2b303d73e2d78a420116943d2f60d4124c3b049814",
+    "after": "61590f5dee3218f291a27e886bd2afc2dde35060488f3ee3379ac3951bf943e8"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "4c3ae7bfba5548852f40962c3509bae5c4444ebba3582655e6e08d2745f29509",
+    "after": "967eb90205c513fd88a9396a11f404b05b73bba0607ee2e1cd74b151df16b845"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "1454f1589c5a90f2468b9af772f82cb5a3f83dd57117ffd2dc2de8582b87e103",
+    "after": "efb97a816c8060793f869a52e9b98c7d8aa8d30197ae4ae4b691d0be360cde01"
+  },
+  {
+    "path": "tools/tests/WeatherHourlyPolicySmokeTest.java",
+    "before": null,
+    "after": "c74d53e950401c2c2e67b6aed0983b39698b9555f3e02867fd6adba6aa95083b"
+  }
+]
