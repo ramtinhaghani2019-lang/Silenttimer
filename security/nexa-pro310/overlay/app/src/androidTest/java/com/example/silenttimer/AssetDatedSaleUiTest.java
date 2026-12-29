@@ -7,6 +7,11 @@ import android.os.SystemClock;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.MotionEvent;
+import android.view.InputDevice;
+import android.view.ViewParent;
+import android.widget.ScrollView;
+import android.util.Log;
 import android.widget.TextView;
 import android.graphics.Rect;
 import androidx.test.core.app.ApplicationProvider;
@@ -54,7 +59,7 @@ public class AssetDatedSaleUiTest {
             AccessibilityNodeInfo n=find(root(),s,desc,prefix);if(n!=null)return n;
             if(++attempt%5==0){AccessibilityNodeInfo scroll=scrollable(root());if(scroll!=null)scroll.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD);}
             SystemClock.sleep(100);
-        }throw new AssertionError("missing "+s);
+        }throw new AssertionError("missing "+s+"; active="+describe(root(),0));
     }
     private void click(String s){click(s,false,false);}
     private void click(String s,boolean desc,boolean prefix){
@@ -112,7 +117,69 @@ public class AssetDatedSaleUiTest {
         assertRaw(label,raw);
     }
     private AssetSaleHistory.History details()throws Exception{return AssetSaleHistory.history(new JSONArray(NexaStore.assetSalesRaw(c)).getJSONObject(0));}
-    private void lot(){click("جزئیات خرید سایر",true,false);click("ثبت فروش این خرید");}
+    private static void describedViews(View v,String label,List<View> out){
+        if(label.contentEquals(v.getContentDescription()==null?"":v.getContentDescription()))out.add(v);
+        if(v instanceof ViewGroup){ViewGroup group=(ViewGroup)v;for(int i=0;i<group.getChildCount();i++)describedViews(group.getChildAt(i),label,out);}
+    }
+    /** Real touch on the visible native purchase card; no stale accessibility-node click or hidden-view performClick. */
+    private void openVisiblePurchaseCard(){
+        final String label="جزئیات خرید سایر";
+        final long end=SystemClock.elapsedRealtime()+8000;
+        final float[] touch={0,0};
+        final boolean[] ready={false};
+        final String[] observed={""};
+        while(SystemClock.elapsedRealtime()<end){
+            inst.runOnMainSync(()->{
+                ready[0]=false;
+                View decor=activity.getWindow().getDecorView(),heading=title(decor,"سوابق دارایی‌ها");
+                List<View> cards=new ArrayList<>();describedViews(decor,label,cards);
+                boolean focus=activity.hasWindowFocus(),history=heading!=null&&heading.isShown();
+                observed[0]="history="+history+", focus="+focus+", exact cards="+cards.size();
+                if(!focus||!history||cards.size()!=1)return;
+                View card=cards.get(0);
+                boolean shown=card.isAttachedToWindow()&&card.isShown()&&card.isClickable()&&card.isEnabled();
+                Rect visible=new Rect();
+                boolean region=card.getLocalVisibleRect(visible);
+                int min=Math.max(1,(int)Math.ceil(48*activity.getResources().getDisplayMetrics().density));
+                int[] location=new int[2];card.getLocationOnScreen(location);
+                observed[0]+=", attached/shown/clickable/enabled="+shown+", local visible="+visible+", screen origin="+Arrays.toString(location)+", size="+card.getWidth()+"x"+card.getHeight();
+                for(ViewParent parent=card.getParent();parent!=null;parent=parent.getParent()){
+                    if(parent instanceof ScrollView){ScrollView scroll=(ScrollView)parent;int[] viewport=new int[2];scroll.getLocationOnScreen(viewport);
+                        observed[0]+=", viewport origin="+Arrays.toString(viewport)+", viewport="+scroll.getWidth()+"x"+scroll.getHeight()+", scrollY="+scroll.getScrollY();break;}
+                }
+                if(!shown||card.getWidth()<=0||card.getHeight()<=0)return;
+                if(!region||visible.width()<min||visible.height()<min){
+                    // Newly inserted historical events move the rebuilt card below the previous scroll.
+                    // Ask its actual ancestor scroll container to reveal a tappable region, without jumping pages.
+                    card.requestRectangleOnScreen(new Rect(0,0,card.getWidth(),Math.min(card.getHeight(),min*2)),true);
+                    return;
+                }
+                touch[0]=location[0]+visible.exactCenterX();touch[1]=location[1]+visible.exactCenterY();
+                ready[0]=true;
+            });
+            if(ready[0])break;
+            SystemClock.sleep(100);
+        }
+        assertTrue("native purchase card not visible; "+observed[0]+"; active="+describe(root(),0),ready[0]);
+        Log.i("NexaAssetSaleUiProof","purchase before "+observed[0]+", tap="+Arrays.toString(touch));
+        Log.i("NexaAssetSaleUiProof","purchase before active="+describe(root(),0));
+        // A single real touchscreen gesture, not a direct callback invocation or repeated sale.
+        long down=SystemClock.uptimeMillis();
+        MotionEvent press=MotionEvent.obtain(down,down,MotionEvent.ACTION_DOWN,touch[0],touch[1],0);
+        press.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+        try{assertTrue("purchase touch down",inst.getUiAutomation().injectInputEvent(press,true));}
+        finally{press.recycle();}
+        SystemClock.sleep(40);
+        MotionEvent release=MotionEvent.obtain(down,SystemClock.uptimeMillis(),MotionEvent.ACTION_UP,touch[0],touch[1],0);
+        release.setSource(InputDevice.SOURCE_TOUCHSCREEN);
+        try{assertTrue("purchase touch up",inst.getUiAutomation().injectInputEvent(release,true));}
+        finally{release.recycle();}
+        inst.waitForIdleSync();
+        waitNode("جزئیات خرید",false,false);
+        AccessibilityNodeInfo button=waitNode("ثبت فروش این خرید",false,false);
+        Log.i("NexaAssetSaleUiProof","purchase detail title and sale control found; visible="+button.isVisibleToUser()+", active="+describe(root(),0));
+    }
+    private void lot(){openVisiblePurchaseCard();click("ثبت فروش این خرید");}
     private int eventCount()throws Exception{AssetSaleHistory.History h=details();return h==null?0:h.records.size();}
     private static View title(View v,String text){
         if(v instanceof TextView&&text.contentEquals(((TextView)v).getText()))return v;

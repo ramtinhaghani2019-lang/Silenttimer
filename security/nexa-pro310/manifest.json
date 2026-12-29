@@ -12,7 +12,7 @@
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/AssetDatedSaleUiTest.java",
     "before": null,
-    "after": "a315757081d11ab47566b5db294f62b84245678ffd83485fa2a5fdb48794a169"
+    "after": "2a0785d262a190e35d28142fe1d48b887f474564d12a8543ce5a102eb9aa434d"
   },
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/CashValueFundBackupRegressionTest.java",
