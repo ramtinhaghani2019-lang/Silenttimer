@@ -2070,6 +2070,8 @@ public class AssetsActivity extends Activity {
         LinearLayout box=UiKit.dialogPanel(this);box.setOrientation(LinearLayout.VERTICAL);box.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         box.addView(UiKit.muted(this,"موجودی قابل فروش: "+AssetSaleInput.text(x.amount)+" • قیمت خرید هر واحد: "+money(x.buyUnitPrice)),UiKit.matchWrap(this,0,6));
         EditText qty=field("مقدار فروش"),price=field("قیمت فروش هر واحد (ریال)");
+        qty.setContentDescription("مقدار فروش");
+        price.setContentDescription("قیمت فروش هر واحد (ریال)");
         for(EditText input:new EditText[]{qty,price}){
             input.setInputType(InputType.TYPE_CLASS_TEXT);
             input.setRawInputType(InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_FLAG_DECIMAL);

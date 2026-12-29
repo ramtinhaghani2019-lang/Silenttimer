@@ -76,8 +76,12 @@ final class CashValueFundUi {
         }catch(Exception e){Toast.makeText(a,"تاریخچه قابل خواندن نیست",Toast.LENGTH_LONG).show();}
     }
     private EditText field(LinearLayout box,String title,boolean numeric){
-        box.addView(UiKit.fieldLabel(a,title));
+        TextView label=UiKit.fieldLabel(a,title);
+        box.addView(label);
         EditText input=new EditText(a);
+        input.setId(View.generateViewId());
+        label.setLabelFor(input.getId());
+        input.setContentDescription(title);
         input.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         // Suggest numeric keyboard without a filtering KeyListener that could turn -100 into 100.
         if(numeric)input.setRawInputType(InputType.TYPE_CLASS_NUMBER);

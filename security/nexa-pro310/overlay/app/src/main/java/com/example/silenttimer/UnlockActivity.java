@@ -113,6 +113,7 @@ public class UnlockActivity extends Activity {
         if(signal!=null)try{signal.cancel();}catch(RuntimeException ignored){}
     }
     private void biometric(){
+        if(Build.VERSION.SDK_INT<28)return;
         if(!canStartBiometric())return;
         automaticAttempted=true;
         final long attempt=biometricAttempts.begin();

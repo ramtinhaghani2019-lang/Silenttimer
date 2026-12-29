@@ -479,7 +479,7 @@ jobs:
       - name: Apply exact reviewed 310 biometric weather and portfolio overlay
         run: |
           set -euo pipefail
-          printf '%s  %s\n' 'd55987fb88e86294236c511faff4b923ceab3c63ba2bac247f20c0cfc7aaa66b' 'security/nexa-pro310/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '850a15fca71cec4377b27804f4e46dca161755279ba7c46b7e783dc3edefedca' 'security/nexa-pro310/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '9047f2da34eea68d65005cb8566ee34818b85ef30b249a44aafd6eef9eb83354' 'security/nexa-pro310/apply.py' | sha256sum -c -
           python3 security/nexa-pro310/apply.py nexa apply | tee evidence/exact-310.json
       - name: Save combined tested-source candidate
@@ -1110,7 +1110,7 @@ jobs:
       - name: Verify the exact five measured UI source files and inject only the isolated test
         run: |
           set -euo pipefail
-          printf '%s  %s\n' 'a68354116673daf1d83e4899e4b3457b4b8dd8e42a7f583915d565f33920df1e' 'nexa/app/src/main/java/com/example/silenttimer/AssetsActivity.java' | sha256sum -c -
+          printf '%s  %s\n' '7a3d012dbd8962498edd15635fa9cb9a455e4b46ad227b245892587ac1fd4ba9' 'nexa/app/src/main/java/com/example/silenttimer/AssetsActivity.java' | sha256sum -c -
           printf '%s  %s\n' '0791f207f72715fa16a665b3549a1ee16102d685a47606234901cb81dafb7ae9' 'nexa/app/src/main/java/com/example/silenttimer/FileCenterActivity.java' | sha256sum -c -
           printf '%s  %s\n' 'a04dc905fc85331beac07b6d6ebe14019960ae70237816b230eb8bd194cf2012' 'nexa/app/src/main/java/com/example/silenttimer/WeatherActivity.java' | sha256sum -c -
           printf '%s  %s\n' '1a64cb770d996c7c94aa6787b6b6ea66f683b4b0b2ddbcbc0521305b5d382d93' 'nexa/app/src/main/java/com/example/silenttimer/BatteryGuardActivity.java' | sha256sum -c -
@@ -1382,7 +1382,7 @@ jobs:
           printf '%s  %s\n' 'd01b15fb69d06d3d78f057ed01e0e8c27da0ac17db618046086b9d547171f183' 'security/nexa-pro308/verify_tree.py' | sha256sum -c -
           printf '%s  %s\n' '49c4dd25346f6c7690436ab9f1071a06fdeeac5f39630aa3a35861ae08d8de3c' 'security/nexa-pro309/manifest.json' | sha256sum -c -
           printf '%s  %s\n' 'f89c2d5ad5e2fb8898fdd56333adc94dbb6c9ef6f2ba6c09147695a1710320f8' 'security/nexa-pro309/apply.py' | sha256sum -c -
-          printf '%s  %s\n' 'd55987fb88e86294236c511faff4b923ceab3c63ba2bac247f20c0cfc7aaa66b' 'security/nexa-pro310/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '850a15fca71cec4377b27804f4e46dca161755279ba7c46b7e783dc3edefedca' 'security/nexa-pro310/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '9047f2da34eea68d65005cb8566ee34818b85ef30b249a44aafd6eef9eb83354' 'security/nexa-pro310/apply.py' | sha256sum -c -
           python3 security/nexa-pro310/apply.py nexa candidate | tee exact-source-inventory.json
           python3 -c 'import json; d=json.load(open("exact-source-inventory.json")); m=json.load(open("security/nexa-pro310/manifest.json")); assert d=={"mode":"candidate","files":775+sum(x["before"] is None for x in m),"exact":True,"overlay":len(m)}'
@@ -1468,7 +1468,7 @@ jobs:
           printf '%s  %s\n' 'd01b15fb69d06d3d78f057ed01e0e8c27da0ac17db618046086b9d547171f183' 'security/nexa-pro308/verify_tree.py' | sha256sum -c -
           printf '%s  %s\n' '49c4dd25346f6c7690436ab9f1071a06fdeeac5f39630aa3a35861ae08d8de3c' 'security/nexa-pro309/manifest.json' | sha256sum -c -
           printf '%s  %s\n' 'f89c2d5ad5e2fb8898fdd56333adc94dbb6c9ef6f2ba6c09147695a1710320f8' 'security/nexa-pro309/apply.py' | sha256sum -c -
-          printf '%s  %s\n' 'd55987fb88e86294236c511faff4b923ceab3c63ba2bac247f20c0cfc7aaa66b' 'security/nexa-pro310/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '850a15fca71cec4377b27804f4e46dca161755279ba7c46b7e783dc3edefedca' 'security/nexa-pro310/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '9047f2da34eea68d65005cb8566ee34818b85ef30b249a44aafd6eef9eb83354' 'security/nexa-pro310/apply.py' | sha256sum -c -
           python3 security/nexa-pro310/apply.py nexa candidate | tee exact-source-inventory.json
       - uses: actions/download-artifact@v4

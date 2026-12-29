@@ -96,26 +96,49 @@ public class CashValueFundUiFlowTest {
         if(!n.isVisibleToUser())n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
         assertTrue(text,n.performAction(AccessibilityNodeInfo.ACTION_CLICK));inst.waitForIdleSync();
     }
-    private static void editNodes(AccessibilityNodeInfo root,List<AccessibilityNodeInfo> out){
-        if(root==null)return;
-        if("android.widget.EditText".contentEquals(root.getClassName()))out.add(root);
-        for(int i=0;i<root.getChildCount();i++)editNodes(root.getChild(i),out);
+    private static final String NAME="نام صندوق", CONTRIBUTION="مبلغ واریزشده (ریال)",
+        WITHDRAWAL="مبلغ خالص دریافت‌شده (ریال)", DISTRIBUTION="سود نقدی واقعاً دریافت‌شده (ریال)",
+        VALUE="ارزش کل صندوق پس از رویداد (ریال)";
+    private static AccessibilityNodeInfo editNode(AccessibilityNodeInfo root,String label){
+        if(root==null)return null;
+        if("android.widget.EditText".contentEquals(root.getClassName())&&label.contentEquals(root.getContentDescription()==null?"":root.getContentDescription()))return root;
+        for(int i=0;i<root.getChildCount();i++){AccessibilityNodeInfo n=editNode(root.getChild(i),label);if(n!=null)return n;}
+        return null;
     }
-    private AccessibilityNodeInfo edit(int index){
+    private static String describe(AccessibilityNodeInfo node,int depth){
+        if(node==null||depth>5)return "";
+        StringBuilder out=new StringBuilder().append(node.getClassName()).append("[").append(node.getContentDescription()).append("|").append(node.getText()).append("] ");
+        for(int i=0;i<node.getChildCount()&&i<30;i++)out.append(describe(node.getChild(i),depth+1));
+        return out.toString();
+    }
+    private AccessibilityNodeInfo edit(String label){
         long end=SystemClock.elapsedRealtime()+6000;
         while(SystemClock.elapsedRealtime()<end){
-            List<AccessibilityNodeInfo> list=new ArrayList<>();editNodes(root(),list);
-            if(list.size()>index)return list.get(index);
+            AccessibilityNodeInfo n=editNode(root(),label);
+            if(n!=null&&n.isVisibleToUser())return n;
+            if(n!=null)n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
             SystemClock.sleep(100);
         }
-        throw new AssertionError("Missing field "+index);
+        throw new AssertionError("Missing actual visible field "+label+"; active="+describe(root(),0));
     }
-    private void type(int index,String value){
-        AccessibilityNodeInfo n=edit(index);
-        if(!n.isVisibleToUser())n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.getId());
+    private void assertRaw(String label,String value){
+        long end=SystemClock.elapsedRealtime()+4000;String observed="";
+        while(SystemClock.elapsedRealtime()<end){
+            AccessibilityNodeInfo n=editNode(root(),label);
+            if(n!=null){
+                observed=String.valueOf(n.getText());
+                if(value.equals(observed)&&!n.isShowingHintText())return;
+            }
+            SystemClock.sleep(100);
+        }
+        assertEquals("raw field "+label+"; active="+describe(root(),0),value,observed);
+        fail("still showing hint for "+label);
+    }
+    private void type(String label,String value){
+        AccessibilityNodeInfo n=edit(label);
         Bundle b=new Bundle();b.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,value);
-        assertTrue("set raw field",n.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,b));
-        inst.waitForIdleSync();assertEquals(value,String.valueOf(edit(index).getText()));
+        assertTrue("set raw field "+label,n.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT,b));
+        inst.waitForIdleSync();assertRaw(label,value); // one input action; only observe the actual value afterward
     }
     private List<CashValueFund> funds()throws Exception{return CashValueFundCodec.decode(NexaStore.cashFundsRaw(c));}
     private void assertLegacy(){
@@ -139,12 +162,18 @@ public class CashValueFundUiFlowTest {
         });
         return value[0];
     }
-    private void reviewCommit(boolean repeat){
+    private int eventCount()throws Exception{int count=0;for(CashValueFund f:funds())count+=f.events.size();return count;}
+    private void reviewCommit(boolean repeat)throws Exception{
+        int initial=eventCount();
         click("بررسی ثبت");waitText("تأیید ثبت",false);
         AccessibilityNodeInfo save=waitText("ثبت قطعی",false);
         assertTrue(save.performAction(AccessibilityNodeInfo.ACTION_CLICK));
         if(repeat)save.performAction(AccessibilityNodeInfo.ACTION_CLICK); // repeat same stale node without idle wait
-        inst.waitForIdleSync();waitText("مجموع صندوق‌های مبلغی",false);
+        inst.waitForIdleSync();
+        long end=SystemClock.elapsedRealtime()+6000;
+        while(eventCount()==initial&&SystemClock.elapsedRealtime()<end)SystemClock.sleep(100);
+        assertEquals("confirmed exactly one event; active="+describe(root(),0),initial+1,eventCount());
+        waitText("مجموع صندوق‌های مبلغی",false);
     }
     private void ensureDate(){
         click("تاریخ و ساعت: ",true);waitText("تاریخ و ساعت رویداد",false);
@@ -153,15 +182,19 @@ public class CashValueFundUiFlowTest {
     private void route(){click("صندوق درآمد ثابت مبلغی");waitText("مجموع صندوق‌های مبلغی",false);}
     private void event(String button,String amount,String value,boolean duplicate)throws Exception{
         click(button);
-        if(amount!=null){type(0,amount);type(1,value);}else type(0,value);
+        if(amount!=null){
+            String label=button.equals("واریز سرمایه")?CONTRIBUTION:button.equals("برداشت خالص")?WITHDRAWAL:DISTRIBUTION;
+            type(label,amount);
+        }
+        type(VALUE,value);
         reviewCommit(duplicate);
     }
     @Test public void actualFundFlowExactDateCashflowsValidationAndReopen()throws Exception{
         start();String hero=actualUnitHero();assertTrue(hero.contains(PersianFinancialDisplay.amount2(4000d)));route();
-        click("＋ ثبت صندوق جدید");type(0,"صندوق تست ۳۱۰");type(1,"-100");type(2,"1001");click("بررسی ثبت");
-        assertEquals("-100",String.valueOf(edit(1).getText()));assertTrue(funds().isEmpty());
-        type(1,"۱٫۵");click("بررسی ثبت");assertEquals("۱٫۵",String.valueOf(edit(1).getText()));assertTrue(funds().isEmpty());
-        type(1,"۱۰۰۱");type(2,"1001");
+        click("＋ ثبت صندوق جدید");type(NAME,"صندوق تست ۳۱۰");type(CONTRIBUTION,"-100");type(VALUE,"1001");click("بررسی ثبت");
+        assertRaw(CONTRIBUTION,"-100");assertTrue(funds().isEmpty());
+        type(CONTRIBUTION,"۱٫۵");click("بررسی ثبت");assertRaw(CONTRIBUTION,"۱٫۵");assertTrue(funds().isEmpty());
+        type(CONTRIBUTION,"۱۰۰۱");type(VALUE,"1001");
         long before=System.currentTimeMillis();ensureDate();reviewCommit(true);
         CashValueFund f=funds().get(0);assertEquals(1,f.events.size());assertEquals(1001,f.last().amountRial);assertEquals(1001,f.last().valueRial);
         assertEquals(0L,f.last().time%60000);assertTrue(f.last().time>=before-60000L&&f.last().time<=System.currentTimeMillis());
