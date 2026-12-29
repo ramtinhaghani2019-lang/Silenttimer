@@ -1268,7 +1268,7 @@ jobs:
           printf '%s  %s\n' 'd5de1d8fa0adea9a8b36d38a698ebee5e01c93f675eba1e05b68bfe7d2420658' 'nexa/app/src/main/java/com/example/silenttimer/DocsActivity.java' | sha256sum -c -
           printf '%s  %s\n' '2bb59daf086363a9fc8d3478ff4c99745cef3b35cd93de47ef21d98b6afabac2' 'nexa/app/src/main/java/com/example/silenttimer/LedgerActivity.java' | sha256sum -c -
           printf '%s  %s\n' 'e7f22ec92d1e75c0b8f46cf9988dfab49e726e33f2ac1493b256dfbe0325298c' 'nexa/app/src/main/java/com/example/silenttimer/RemindersActivity.java' | sha256sum -c -
-          printf '%s  %s\n' 'bb499335941f72d1d07061945ed8b2f8d7a0a914ba4b4b0ff947c72f358c68b2' 'nexa/app/src/main/java/com/example/silenttimer/AnnualOccasionsActivity.java' | sha256sum -c -
+          printf '%s  %s\n' 'f13fc334b36985e8a63bfa26558096238feee16180ade564d1e90a86b8d14a7e' 'nexa/app/src/main/java/com/example/silenttimer/AnnualOccasionsActivity.java' | sha256sum -c -
           printf '%s  %s\n' '3ba11d4894a89a7e9a1161955c3446d6e2c9017b1db28bd4164c5f7d68bb2b43' 'nexa/app/src/main/java/com/example/silenttimer/GarageActivity.java' | sha256sum -c -
           printf '%s  %s\n' 'fb042dca9278c271bbe9f90bf439022a022946d4f569bc3320aa0c20d524aae4' 'nexa/app/src/main/java/com/example/silenttimer/CaseActivity.java' | sha256sum -c -
           printf '%s  %s\n' '6566206317ab939b6447b924f7a4b445a97124adc3ee4a639006bae5602ce57e' 'nexa/app/src/main/java/com/example/silenttimer/QuickAddActivity.java' | sha256sum -c -
