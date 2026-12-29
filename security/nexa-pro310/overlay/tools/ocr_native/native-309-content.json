@@ -1,0 +1,142 @@
+{
+  "classes_jar_sha256": "5466930812c64924a3bbe02dcc7dbfa4c4ba19eed86dd2ae5ec2a666301ad1a1",
+  "entries": {
+    "AndroidManifest.xml": "7d1de15203506c7890ba3bdaf8201c5cf3194c54556917392857ec3f5cf32716",
+    "META-INF/com/android/build/gradle/aar-metadata.properties": "9cc8517bbdf06d879f57a2cfd6f8c6914e48800d443421cd850971945f98e7b2",
+    "R.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "annotations.zip": "87a007215aa5917615fe926a574adce4029d9623827eaebfe5b51ff66a27d34c",
+    "assets/nexa_licenses/libpng-1.6.59-LICENSE.txt": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+    "classes.jar": "5466930812c64924a3bbe02dcc7dbfa4c4ba19eed86dd2ae5ec2a666301ad1a1",
+    "jni/arm64-v8a/libjpeg.so": "0e751fcd26f2a60e8b87c2da274473c6c2a26352e5a9071033f1f88a93b39308",
+    "jni/arm64-v8a/libleptonica.so": "00436d8562bc833a22111a1451cf46147f05aecf8a257751e127689a1ee6e3c4",
+    "jni/arm64-v8a/libpngx.so": "2a756577c525a9c4171f9a3c0f84d42598d409e552ebbab22578bf0397b3b794",
+    "jni/arm64-v8a/libtesseract.so": "bce8dcca1544d9f8708ac126c1e920bfa92481509672d8472470e8c2eebcd43c",
+    "jni/armeabi-v7a/libjpeg.so": "2b2c8a048f8a10bbaab41e90cbd2db3eececde70899e3f3a2a3d36208ccd5f76",
+    "jni/armeabi-v7a/libleptonica.so": "309d92453c04479def3f54e4a319271766ad11cc5a0995b34e80764bd505680e",
+    "jni/armeabi-v7a/libpngx.so": "755d8f8abe3174784c3ff8778911f34a22ac9107b349c6b1214238c37b3f44d1",
+    "jni/armeabi-v7a/libtesseract.so": "b1c543bcbc128cb89bdbe2eaca4d89d34c448195aad464c92fc6103ff1e4e0ab",
+    "jni/x86/libjpeg.so": "2c8c5e1bc43f3a153e7ccafa368ee36ad6183ef381ff13584afe4bf002c7d637",
+    "jni/x86/libleptonica.so": "1f2042cb18f630a2d79870cf0f15bc9a986d64ec1e71c20d7912691a2baa5ad6",
+    "jni/x86/libpngx.so": "d54c5b14de423ae470a6ccf38c35443f46411d3c6f326c5645ec357702cbf2fd",
+    "jni/x86/libtesseract.so": "6a11dc8331d3eb0f91c6efd7fc36a6ea4c3d6c2d3eb1d3c6f934a3f3f5aca048",
+    "jni/x86_64/libjpeg.so": "2621f8760a4dda288c7efe14db8be19f8c86ec7bf1e1a3a768fd99ab82e0a296",
+    "jni/x86_64/libleptonica.so": "f53676b54a1206de049fdb9f2944b49e548468acafe015501867c5768b78aa92",
+    "jni/x86_64/libpngx.so": "f109867c50a4f172542ed40fe13bd2ad4526be1f910e3da83a582bb892dc1e3f",
+    "jni/x86_64/libtesseract.so": "29a5f2fb99af2ed00c93537191b4ff7af50993b7c578ab32e9f49435ee857b2e"
+  },
+  "libpng_commit": "cd952f49f95bb27154ae77dbb103032d95f6e580",
+  "native": {
+    "arm64-v8a": {
+      "libjpeg.so": {
+        "old_apk_sha256": "0e751fcd26f2a60e8b87c2da274473c6c2a26352e5a9071033f1f88a93b39308",
+        "original_aar_sha256": "0e751fcd26f2a60e8b87c2da274473c6c2a26352e5a9071033f1f88a93b39308"
+      },
+      "libleptonica.so": {
+        "old_apk_sha256": "00436d8562bc833a22111a1451cf46147f05aecf8a257751e127689a1ee6e3c4",
+        "original_aar_sha256": "00436d8562bc833a22111a1451cf46147f05aecf8a257751e127689a1ee6e3c4"
+      },
+      "libpngx.so": {
+        "minimum_load_alignment": 16384,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so",
+          "libz.so"
+        ],
+        "new_sha256": "2a756577c525a9c4171f9a3c0f84d42598d409e552ebbab22578bf0397b3b794",
+        "old_apk_sha256": "e70d48e405b56f1df06921c4ebbee0612140a8f2c7b0a2641fbbf6fea53eda4c",
+        "original_aar_sha256": "e70d48e405b56f1df06921c4ebbee0612140a8f2c7b0a2641fbbf6fea53eda4c",
+        "required_png_exports": 40
+      },
+      "libtesseract.so": {
+        "old_apk_sha256": "bce8dcca1544d9f8708ac126c1e920bfa92481509672d8472470e8c2eebcd43c",
+        "original_aar_sha256": "bce8dcca1544d9f8708ac126c1e920bfa92481509672d8472470e8c2eebcd43c"
+      }
+    },
+    "armeabi-v7a": {
+      "libjpeg.so": {
+        "old_apk_sha256": "2b2c8a048f8a10bbaab41e90cbd2db3eececde70899e3f3a2a3d36208ccd5f76",
+        "original_aar_sha256": "2b2c8a048f8a10bbaab41e90cbd2db3eececde70899e3f3a2a3d36208ccd5f76"
+      },
+      "libleptonica.so": {
+        "old_apk_sha256": "309d92453c04479def3f54e4a319271766ad11cc5a0995b34e80764bd505680e",
+        "original_aar_sha256": "309d92453c04479def3f54e4a319271766ad11cc5a0995b34e80764bd505680e"
+      },
+      "libpngx.so": {
+        "minimum_load_alignment": 16384,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so",
+          "libz.so"
+        ],
+        "new_sha256": "755d8f8abe3174784c3ff8778911f34a22ac9107b349c6b1214238c37b3f44d1",
+        "old_apk_sha256": "f92d0ba22b90600b3efce1568e1ce7d7e960927cec4afe500fb5514e1bf323c3",
+        "original_aar_sha256": "f92d0ba22b90600b3efce1568e1ce7d7e960927cec4afe500fb5514e1bf323c3",
+        "required_png_exports": 40
+      },
+      "libtesseract.so": {
+        "old_apk_sha256": "b1c543bcbc128cb89bdbe2eaca4d89d34c448195aad464c92fc6103ff1e4e0ab",
+        "original_aar_sha256": "b1c543bcbc128cb89bdbe2eaca4d89d34c448195aad464c92fc6103ff1e4e0ab"
+      }
+    },
+    "x86": {
+      "libjpeg.so": {
+        "old_apk_sha256": "2c8c5e1bc43f3a153e7ccafa368ee36ad6183ef381ff13584afe4bf002c7d637",
+        "original_aar_sha256": "2c8c5e1bc43f3a153e7ccafa368ee36ad6183ef381ff13584afe4bf002c7d637"
+      },
+      "libleptonica.so": {
+        "old_apk_sha256": "1f2042cb18f630a2d79870cf0f15bc9a986d64ec1e71c20d7912691a2baa5ad6",
+        "original_aar_sha256": "1f2042cb18f630a2d79870cf0f15bc9a986d64ec1e71c20d7912691a2baa5ad6"
+      },
+      "libpngx.so": {
+        "minimum_load_alignment": 16384,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so",
+          "libz.so"
+        ],
+        "new_sha256": "d54c5b14de423ae470a6ccf38c35443f46411d3c6f326c5645ec357702cbf2fd",
+        "old_apk_sha256": "045251f5da11a984df7e0fec8e68eb1c507417ab9b1bf7d31b628d36adcc550c",
+        "original_aar_sha256": "045251f5da11a984df7e0fec8e68eb1c507417ab9b1bf7d31b628d36adcc550c",
+        "required_png_exports": 40
+      },
+      "libtesseract.so": {
+        "old_apk_sha256": "6a11dc8331d3eb0f91c6efd7fc36a6ea4c3d6c2d3eb1d3c6f934a3f3f5aca048",
+        "original_aar_sha256": "6a11dc8331d3eb0f91c6efd7fc36a6ea4c3d6c2d3eb1d3c6f934a3f3f5aca048"
+      }
+    },
+    "x86_64": {
+      "libjpeg.so": {
+        "old_apk_sha256": "2621f8760a4dda288c7efe14db8be19f8c86ec7bf1e1a3a768fd99ab82e0a296",
+        "original_aar_sha256": "2621f8760a4dda288c7efe14db8be19f8c86ec7bf1e1a3a768fd99ab82e0a296"
+      },
+      "libleptonica.so": {
+        "old_apk_sha256": "f53676b54a1206de049fdb9f2944b49e548468acafe015501867c5768b78aa92",
+        "original_aar_sha256": "f53676b54a1206de049fdb9f2944b49e548468acafe015501867c5768b78aa92"
+      },
+      "libpngx.so": {
+        "minimum_load_alignment": 16384,
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libm.so",
+          "libz.so"
+        ],
+        "new_sha256": "f109867c50a4f172542ed40fe13bd2ad4526be1f910e3da83a582bb892dc1e3f",
+        "old_apk_sha256": "efbba9d3d9b6fbf688d6027b976406822dacca8d81f67972a3378a5fd30769f0",
+        "original_aar_sha256": "efbba9d3d9b6fbf688d6027b976406822dacca8d81f67972a3378a5fd30769f0",
+        "required_png_exports": 40
+      },
+      "libtesseract.so": {
+        "old_apk_sha256": "29a5f2fb99af2ed00c93537191b4ff7af50993b7c578ab32e9f49435ee857b2e",
+        "original_aar_sha256": "29a5f2fb99af2ed00c93537191b4ff7af50993b7c578ab32e9f49435ee857b2e"
+      }
+    }
+  },
+  "original_aar_sha256": "bce5d6413a1a5ae3d7240033fbbc851ba3217d0a08d9769400e17a077f42cb2a",
+  "source_archive_sha256": "a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107",
+  "source_artifact": 18009834074,
+  "source_artifact_sha256": "78b66f829f924f6fbc453f7331d33da65eaeb04ed00f75a70cb992f0850175e5"
+}

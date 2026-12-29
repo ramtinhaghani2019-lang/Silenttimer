@@ -1,0 +1,267 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "50a42dafdbc6a3746645805b836d5eb967c84e8f91ebf0ba367e3d322a92aded",
+    "after": "a7dbac6c9e4fc29d356048e7b74313b62140e595a41eb43e7acb0b5ef1113a26"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/AssetDatedSaleRegressionTest.java",
+    "before": null,
+    "after": "9013edd829af991f56dc62eb7cb75944e4e50d6b8615cc6511cb55f925ee898f"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/AssetDatedSaleUiTest.java",
+    "before": null,
+    "after": "27ef5c69aa72d3f755e179627aa91cff0e9b0ebcc8c73683e583ffba2ea802d4"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/CashValueFundBackupRegressionTest.java",
+    "before": null,
+    "after": "5fb1496225243e2ece0dbefd605e714f9a0217889653e33004258fed38adc38b"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/CashValueFundRestoreFaultTest.java",
+    "before": null,
+    "after": "8d415b9acd0e1704bde76953c47bc6b69c68bfb62a60e67c6220aca5430c8ce3"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/CashValueFundUiFlowTest.java",
+    "before": null,
+    "after": "9905bea000e83aef4ace72eb066d0acafcbb69eb45af61771aa8015ed9f2fcbd"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaBiometricLifecycleTest.java",
+    "before": null,
+    "after": "8bfe7af82dbb97cbcf27eb1f9130d2eab3286c9edddb31eca03547243bc532d5"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AppUnlockRequestPolicy.java",
+    "before": null,
+    "after": "3fc70ca19c3c2612366d7978102e88221b668a3bbb27693ee69b855652fa27ec"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetMarketEngine.java",
+    "before": "8ba8cb5afcb880dcbe571b6a83b6cc626d8c4f110d6a0eee82c91a9fe75ca471",
+    "after": "b5833b9c0931b05804fa1255c420261d77c104abf18c3e3b1f737fb88747c773"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetSaleHistory.java",
+    "before": null,
+    "after": "68a44aa3155e0de84310ab111822171104115dee2055a3abc3e48ef7eb463f77"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetSaleInput.java",
+    "before": null,
+    "after": "42978a2fa554c3abf566f53e5e94f1e8dc4427c5638a5772398b712ae8199a30"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AssetsActivity.java",
+    "before": "84ffc981a08da342fd712daf991106f8d5d207ffa889d4b06b53016d31cd0b48",
+    "after": "a68354116673daf1d83e4899e4b3457b4b8dd8e42a7f583915d565f33920df1e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupComparison.java",
+    "before": "46ea9398759289a73e350b580c99d5551749e77bb2145771e18c86fd672d3d36",
+    "after": "bf44416cb5f548376dc12952746ca4ca5098c7d3a1ae6d16a7929eba1b41e89c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BiometricAttemptPolicy.java",
+    "before": null,
+    "after": "8ed5520c942a01751d4c24a85e169911bdfaf9529153ba1d70fa9d655b84e402"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/CashValueFund.java",
+    "before": null,
+    "after": "f9300ecb184b9df34b20b2dfd25703af4649ec4ce62238e32e6480cdcb890f59"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/CashValueFundCodec.java",
+    "before": null,
+    "after": "239407f55129ba6b433da08a863aabb734716cf1a837a6260b65bd890aa4869e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/CashValueFundUi.java",
+    "before": null,
+    "after": "e7bb434eb25a545fd3bf213157deeffff788381aff1400f53d384920b2ad5e26"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/MainActivity.java",
+    "before": "bb402aba09a4b8c080f8e58cea46cfa5384094b0a5ac38072622d7ca4ad32354",
+    "after": "7ff10bca6be836bc44ed6e5cfbb63871481efd634405639154be42a9a4420903"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaApplication.java",
+    "before": "94233c4942c65232e786831bedaf31028d65f9e0dbcf9eb8d2850ebea4f2fcff",
+    "after": "0580ee7a41e908bd8e00fb219dd1db1de5d0deeadd0ede6dcd24749ac7c44548"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/NexaStore.java",
+    "before": "dd203a559690eb2e8942105675cd3e544c7aea42cc79c9c8e296a2f7654cbd98",
+    "after": "a0f806e90b7a92f7255e1d8b1e571ee9451813bb4bd57116aace032f0de16cde"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PilotTransfer.java",
+    "before": "594bf2a2368a4cd3521c91afd52bb21c11f2c8142784b3507c44aedf64c1daa4",
+    "after": "87221ecb317205b0699f92f15b8ec8f0ead61339fad7ad72589870cd122b1261"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupSchema.java",
+    "before": "b0851667c6193a5cf802048f2b9303059f584bb10e146148eace31fbea0e4c28",
+    "after": "1bf273082da900307f14d4b7275175ff7a71bf82aa8cce06a312e998b633376f"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "2e35d9aedf9357aaad83f17dd3846e11d384c9289ff2e9ddf6e8fe0e825e95de",
+    "after": "1dfb95faea0eb5a26bc459b391fd0b173aee0390c8c2c50660859aed960a992c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/UnlockActivity.java",
+    "before": "b2de5d842d64353302e1b07bf221cd36bfc7ad640d7842f10ee289e2c1f04d71",
+    "after": "f2e72947d695d0983b3e6c1dd0d79609ade8dc19d54550a4b7cd5a7b7fee6800"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherActivity.java",
+    "before": "505ebfcf89939d3f0dffc58c25bedf1f58ed684d2afaa552a817350829686215",
+    "after": "a04dc905fc85331beac07b6d6ebe14019960ae70237816b230eb8bd194cf2012"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherAlertReceiver.java",
+    "before": "e38a2c2bed2b6c60588847dd84ac46907f83d2dfd3b8bd8f29b46f3073e88f8d",
+    "after": "98e1286942da7ec65eb47550230d4c52e24eaca230964c097c3b370ba09aa05a"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherHourlyPolicy.java",
+    "before": "36140ec865ea9704d2b00df58bfaac32e34a1d9f5a6ddd087a2c00357dd28107",
+    "after": "75a68081e80e4424f1edf5802e08d9cf975d4ea6f67714061f79e2078b00299c"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/WeatherNotificationText.java",
+    "before": null,
+    "after": "226486448ecdf225f9d9428c9ea2053d6dab7a10d695d8e77d8e6e80634a3dcb"
+  },
+  {
+    "path": "tools/310_reviewed_normalizations.json",
+    "before": null,
+    "after": "cacae808748d0ae9a7258357faa59c98d190d0d5b1879d2940535bb45070edc0"
+  },
+  {
+    "path": "tools/asset_sale_jvm/com/example/silenttimer/AssetSaleInputRegression.java",
+    "before": null,
+    "after": "60f4c139c099eea891434d4ba4afdd551bcfc0661da372d809686a0e4b12c8ba"
+  },
+  {
+    "path": "tools/asset_sale_jvm/com/example/silenttimer/NexaStore.java",
+    "before": null,
+    "after": "46d2b6703e404e901bb7fd822518c689caefe2eb2be856c18daeab7711c49804"
+  },
+  {
+    "path": "tools/ocr_native/native-309-content.json",
+    "before": null,
+    "after": "d7ca2782cbf41d4793cc0d87a3103c392d234a62ccee1cf433e5dde745edbd0f"
+  },
+  {
+    "path": "tools/ocr_native/verify_310_native.py",
+    "before": null,
+    "after": "714e526c30a39a86d58d18bdf572c0e595decbfc8b83669e77aef1c620f43d45"
+  },
+  {
+    "path": "tools/qa/validate_broad_305.py",
+    "before": "d7ebf00280c7d27ff4a881a7c2e2573dce9e34460fc8aa604d115c3fd117b015",
+    "after": "7520e25096a9b8c94dbe6d43b0ba3a9e45ae9287912ea15c7bfe8c69cb2c443c"
+  },
+  {
+    "path": "tools/qa/validate_quick_shopping_305.py",
+    "before": "899a548216005c78a6573444d1f003f9f3c8187e2189c32aaa82e12664414092",
+    "after": "e78ed6434ada23795acf7983242134a8a6ecd50d1ec324fa38ceafd8feedf509"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "30a8b0db71ac68cdfd03bb7a5140d66c71f287eb12d49b26320711201091940c",
+    "after": "e815385888412784ecfa462eddec18ffba8db05a8ebc63e139ba946006b07a5f"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "47a9c6cd746a87214228b8ef2f00f328c7b7efa9b73cebe6cae83d4d1aec6ab6",
+    "after": "e62be1a3582251d28ace7575dda9ddc06de1d7575e9e2e492438566dab083489"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "1afc8a8c141b04a47ff710205dab53862fc52a6cdb3dec2db5cd0472c3d7e23e",
+    "after": "db67c2b07d402a2322f8f9f31c08354221389086c9d22ab3490c273ec9971e35"
+  },
+  {
+    "path": "tools/test_310_asset_side_effects.py",
+    "before": null,
+    "after": "1a9a863156746cc16b97ceb7079339bcff5d1fb74ea289c1004695a0188d0f7e"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "167a9514129b59b39570cebbe166f207021494ecf31e19cf0e8a0046e7583dda",
+    "after": "569cab802561a3bbf11d0fb8f8241c8799dbb0fd56b297bee702afd18b09c0f5"
+  },
+  {
+    "path": "tools/test_nexa_medicine_history_archive.py",
+    "before": "057d192403ff66f1ca3e1064b87b8fa4c23b4734a740510818b59dd3e5d2918b",
+    "after": "3590a9c83b57c4e4dd3a7c3c8c2485ff9ab914af85ed3cbb10d26aad6f9a279a"
+  },
+  {
+    "path": "tools/test_nexa_quick_shopping_305.py",
+    "before": "ae327c1596732432a18e2e80c3e2f0d4d8e7aa2f50b70646014ac937f122650f",
+    "after": "d8c9b5b7ee3ef432e52760c742e6f38d815d2711e8fd5be69a3d69cad0ccaf3a"
+  },
+  {
+    "path": "tools/test_nexa_touch_targets_302.py",
+    "before": "ea65274444d047ef08d0002bb437e8132ff7686e2a524bc1bfd79154b315298c",
+    "after": "14db7ff52e93ae09b014e4833370224f82ecfa346e1a079719e802d81dc8aa14"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "967eb90205c513fd88a9396a11f404b05b73bba0607ee2e1cd74b151df16b845",
+    "after": "2eba2a66c4c2b444beeda04ef6cc54b25b4ebabe64efd3a1b9055989775f37c7"
+  },
+  {
+    "path": "tools/test_r03_login_scope.py",
+    "before": "b97773e894ea96470301dea92c0cc3b29c3d52ae29f81421f4dbded81b92d74b",
+    "after": "bf4d51f09e0c1116a5c3fdb9c601ad9205ddc759eee1cfedc9d921cc2cbb638c"
+  },
+  {
+    "path": "tools/test_r03_orbit_home.py",
+    "before": "1736a8b066314ed509dd6007fcd8b87fdc9143a2417bf9e7547a74bbe5773bbd",
+    "after": "1a66e950a9c0fbb7bf4e60c4b7c7801e2eb6b7c86e15f88323996c2300f9e219"
+  },
+  {
+    "path": "tools/test_r03_private_page_rollout.py",
+    "before": "e583f2a34eacd6c3606c9d9833194af65a0b578df59674e9c27df381aaeed9a3",
+    "after": "f24e9a3239db8a6d634b99cc664414420a485643a52c5bc6e34dc410e48d9f15"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "efb97a816c8060793f869a52e9b98c7d8aa8d30197ae4ae4b691d0be360cde01",
+    "after": "3faca842c9f38d108cf7e019c55ee1c95382a20520367ac351ed71dcb19728af"
+  },
+  {
+    "path": "tools/tests/BiometricAttemptPolicySmokeTest.java",
+    "before": null,
+    "after": "3fc9eb9b64b2bb36f472905d68107535f15abfc0be46b3650830acb06621fa67"
+  },
+  {
+    "path": "tools/tests/CashValueFundModelRegression.java",
+    "before": null,
+    "after": "4a0acf2ab5661f527663853d06207214dad1aac7be797ea120856a904560ef73"
+  },
+  {
+    "path": "tools/tests/WeatherIntervalLabelRegression.java",
+    "before": null,
+    "after": "7ed88b4bf0aba5e1f22d8fbef00d233f2be4b8535a4a3610a71bb96c674a8baa"
+  },
+  {
+    "path": "tools/tests/WeatherNotificationTextSmokeTest.java",
+    "before": null,
+    "after": "fd56c22114deebad21c9b750f7ae1cc62b75d16da4f8c4727e6634d094aaa294"
+  },
+  {
+    "path": "tools/verify_310_reviewed_source.py",
+    "before": null,
+    "after": "94a55afc61f53def2a460c2ca274c42139faea9e6e9e32b4dd85b00ec2e90fd6"
+  }
+]
