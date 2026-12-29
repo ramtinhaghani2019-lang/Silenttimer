@@ -1,0 +1,516 @@
+{
+  "OccasionStore": {
+    "before": "ef32c5e15959030c1b8c71fa543c38f6894befbecbbea8910ed20b665941c5ca",
+    "after": "e26543a7812a990efb45216d6e892dbeeef1a45037f898c93e1452a3ae2bc914",
+    "reverse": [
+      [
+        4,
+        4,
+        [],
+        [
+          "import org.json.JSONArray;\n"
+        ]
+      ],
+      [
+        5,
+        6,
+        [
+          "import java.security.MessageDigest;\n"
+        ],
+        []
+      ],
+      [
+        7,
+        8,
+        [
+          "import java.util.HashMap;\n"
+        ],
+        []
+      ],
+      [
+        9,
+        10,
+        [
+          "import java.util.Map;\n"
+        ],
+        []
+      ],
+      [
+        12,
+        13,
+        [
+          "/** Annual occasions; invalid historical rows are retained, never silently rewritten. */\n"
+        ],
+        [
+          "/** Separate, backward-compatible storage: no changes to Nexa's existing reminders. */\n"
+        ]
+      ],
+      [
+        14,
+        15,
+        [
+          "    private static final String PREF=\"nexa_annual_occasions\",KEY=\"items\";\n"
+        ],
+        [
+          "    private static final String PREF=\"nexa_annual_occasions\";\n"
+        ]
+      ],
+      [
+        17,
+        18,
+        [
+          "        public String id,title=\"\",type=\"birthday\",calendar=\"jalali\",note=\"\";\n"
+        ],
+        [
+          "        public String id=UUID.randomUUID().toString(), title=\"\", type=\"birthday\", calendar=\"jalali\", note=\"\";\n"
+        ]
+      ],
+      [
+        19,
+        24,
+        [
+          "        public boolean active=true,oneDay=true,threeDays=false,sevenDays=false;\n",
+          "        private String reviewedHash;\n",
+          "        /** Generate an identity only for a newly authored record, never while decoding. */\n",
+          "        public Occasion(){this(UUID.randomUUID().toString());}\n",
+          "        private Occasion(String identity){id=identity;}\n"
+        ],
+        [
+          "        public boolean active=true, oneDay=true,threeDays=false,sevenDays=false;\n"
+        ]
+      ],
+      [
+        31,
+        77,
+        [
+          "        private static Occasion from(OccasionRawCodec.Row row)throws Exception{\n",
+          "            OccasionRawCodec.Data d=row.data();Occasion e=new Occasion(d.id);\n",
+          "            e.title=d.title;e.type=d.type;e.calendar=d.calendar;e.note=d.note;\n",
+          "            e.year=d.year;e.month=d.month;e.day=d.day;e.hour=d.hour;e.minute=d.minute;\n",
+          "            e.active=d.active;e.oneDay=d.oneDay;e.threeDays=d.threeDays;e.sevenDays=d.sevenDays;\n",
+          "            e.reviewedHash=hash(row.raw);return e;\n",
+          "        }\n",
+          "        Occasion copy(){\n",
+          "            Occasion e=new Occasion(id);e.title=title;e.type=type;e.calendar=calendar;e.note=note;\n",
+          "            e.year=year;e.month=month;e.day=day;e.hour=hour;e.minute=minute;\n",
+          "            e.active=active;e.oneDay=oneDay;e.threeDays=threeDays;e.sevenDays=sevenDays;e.reviewedHash=reviewedHash;\n",
+          "            return e;\n",
+          "        }\n",
+          "        String reviewHash(){return reviewedHash;}\n",
+          "    }\n",
+          "    static final class Scan {\n",
+          "        final List<Occasion> valid;\n",
+          "        final int hidden;\n",
+          "        final boolean unreadable;\n",
+          "        Scan(List<Occasion> valid,int hidden,boolean unreadable){this.valid=valid;this.hidden=hidden;this.unreadable=unreadable;}\n",
+          "    }\n",
+          "    private static String hash(String raw)throws Exception{\n",
+          "        MessageDigest digest=MessageDigest.getInstance(\"SHA-256\");\n",
+          "        for(int i=0;i<raw.length();i++){char ch=raw.charAt(i);digest.update((byte)(ch>>>8));digest.update((byte)ch);}\n",
+          "        byte[] bytes=digest.digest();\n",
+          "        StringBuilder text=new StringBuilder();for(byte b:bytes)text.append(String.format(java.util.Locale.US,\"%02x\",b&255));return text.toString();\n",
+          "    }\n",
+          "    private static SharedPreferences prefs(Context c){return c.getSharedPreferences(PREF,Context.MODE_PRIVATE);}\n",
+          "    private static List<OccasionRawCodec.Row> rawRows(SharedPreferences p){\n",
+          "        return OccasionRawCodec.rows(p.getString(KEY,\"[]\"));\n",
+          "    }\n",
+          "    private static Map<String,Integer> ids(List<OccasionRawCodec.Row> rows){\n",
+          "        Map<String,Integer> ids=new HashMap<>();\n",
+          "        for(OccasionRawCodec.Row row:rows)for(String id:row.ids())ids.put(id,ids.getOrDefault(id,0)+1);\n",
+          "        return ids;\n",
+          "    }\n",
+          "    static Scan scan(Context c){\n",
+          "        synchronized(NexaStore.class){\n",
+          "            List<Occasion> valid=new ArrayList<>();\n",
+          "            try{\n",
+          "                List<OccasionRawCodec.Row> rows=rawRows(prefs(c));Map<String,Integer> ids=ids(rows);\n",
+          "                for(OccasionRawCodec.Row row:rows)try{\n",
+          "                    Occasion e=Occasion.from(row);if(ids.getOrDefault(e.id,0)==1)valid.add(e);\n",
+          "                }catch(Exception invalid){/* original row is retained in the raw store */}\n",
+          "                return new Scan(valid,rows.size()-valid.size(),false);\n",
+          "            }catch(Exception invalid){return new Scan(valid,0,true);}\n"
+        ],
+        [
+          "        static Occasion from(JSONObject o){\n",
+          "            Occasion e=new Occasion();e.id=o.optString(\"id\",e.id);e.title=o.optString(\"title\",\"\");\n",
+          "            e.type=o.optString(\"type\",\"personal\");e.calendar=o.optString(\"calendar\",\"jalali\");e.note=o.optString(\"note\",\"\");\n",
+          "            e.year=o.optInt(\"year\",1400);e.month=o.optInt(\"month\",1);e.day=o.optInt(\"day\",1);\n",
+          "            e.hour=o.optInt(\"hour\",9);e.minute=o.optInt(\"minute\",0);\n",
+          "            e.active=o.optBoolean(\"active\",true);e.oneDay=o.optBoolean(\"oneDay\",true);\n",
+          "            e.threeDays=o.optBoolean(\"threeDays\",false);e.sevenDays=o.optBoolean(\"sevenDays\",false);return e;\n"
+        ]
+      ],
+      [
+        79,
+        80,
+        [
+          "    public static List<Occasion> all(Context c){return scan(c).valid;}\n"
+        ],
+        [
+          "    public static List<Occasion> all(Context c){\n",
+          "        ArrayList<Occasion> out=new ArrayList<>();\n",
+          "        try{JSONArray a=new JSONArray(c.getSharedPreferences(PREF,Context.MODE_PRIVATE).getString(\"items\",\"[]\"));\n",
+          "            for(int i=0;i<a.length();i++){Occasion e=Occasion.from(a.getJSONObject(i));if(AnnualOccasionDates.valid(e.calendar,e.year,e.month,e.day))out.add(e);}\n",
+          "        }catch(Exception ignored){}return out;\n",
+          "    }\n",
+          "    private static void write(Context c,List<Occasion> data){\n",
+          "        JSONArray a=new JSONArray();for(Occasion e:data)try{a.put(e.json());}catch(Exception ignored){}\n",
+          "        c.getSharedPreferences(PREF,Context.MODE_PRIVATE).edit().putString(\"items\",a.toString()).apply();\n",
+          "    }\n"
+        ]
+      ],
+      [
+        83,
+        92,
+        [
+          "    private enum Change{ADD,UPDATE,DELETE}\n",
+          "    /** New record creation cannot overwrite any existing/ambiguous identity. */\n",
+          "    public static boolean save(Context c,Occasion e){return e!=null&&mutate(c,e.id,e,e.reviewHash(),e.reviewHash()==null?Change.ADD:Change.UPDATE);}\n",
+          "    static boolean add(Context c,Occasion e){return e!=null&&mutate(c,e.id,e,null,Change.ADD);}\n",
+          "    static boolean update(Context c,Occasion e){return e!=null&&e.reviewHash()!=null&&mutate(c,e.id,e,e.reviewHash(),Change.UPDATE);}\n",
+          "    static boolean delete(Context c,Occasion e){return e!=null&&e.reviewHash()!=null&&mutate(c,e.id,null,e.reviewHash(),Change.DELETE);}\n",
+          "    /** Compatibility entry for a unique valid current identity (not used by the reviewed UI). */\n",
+          "    public static boolean delete(Context c,String id){\n",
+          "        synchronized(NexaStore.class){Occasion e=find(c,id);return e!=null&&delete(c,e);}\n"
+        ],
+        [
+          "    public static void save(Context c,Occasion e){\n",
+          "        List<Occasion> all=all(c);for(int i=0;i<all.size();i++)if(all.get(i).id.equals(e.id)){all.set(i,e);write(c,all);return;}\n",
+          "        all.add(e);write(c,all);\n"
+        ]
+      ],
+      [
+        93,
+        128,
+        [
+          "    private static boolean mutate(Context c,String id,Occasion replacement,String expected,Change change){\n",
+          "        if(id==null||id.trim().isEmpty())return false;\n",
+          "        synchronized(NexaStore.class){\n",
+          "            try{\n",
+          "                SharedPreferences p=prefs(c);List<OccasionRawCodec.Row> rows=rawRows(p);\n",
+          "                Map<String,Integer> identities=ids(rows);\n",
+          "                int count=identities.getOrDefault(id,0),target=-1;\n",
+          "                if(change==Change.ADD){if(count!=0)return false;}\n",
+          "                else{\n",
+          "                    if(count!=1||expected==null)return false;\n",
+          "                    for(int i=0;i<rows.size();i++)if(rows.get(i).ids().contains(id)){\n",
+          "                        OccasionRawCodec.Row row=rows.get(i);if(!id.equals(row.data().id)||!expected.equals(hash(row.raw)))return false;target=i;break;\n",
+          "                    }\n",
+          "                    if(target<0)return false;\n",
+          "                }\n",
+          "                List<String> next=new ArrayList<>();\n",
+          "                String revised=null;\n",
+          "                if(change!=Change.DELETE){\n",
+          "                    OccasionRawCodec.Row fresh=new OccasionRawCodec.Row(replacement.json().toString());\n",
+          "                    if(!id.equals(fresh.data().id))return false;\n",
+          "                    revised=change==Change.ADD?fresh.raw:rows.get(target).mergeKnown(fresh);\n",
+          "                }\n",
+          "                for(int i=0;i<rows.size();i++){\n",
+          "                    if(i==target){if(change!=Change.DELETE)next.add(revised);}\n",
+          "                    else next.add(rows.get(i).raw);\n",
+          "                }\n",
+          "                if(change==Change.ADD)next.add(revised);\n",
+          "                String encoded=OccasionRawCodec.array(next);\n",
+          "                String nextHash=revised==null?null:hash(revised);\n",
+          "                // Commit receipt and rollback semantics are shared with other portable writes.\n",
+          "                if(!NexaStore.commitChanges(p,java.util.Collections.singletonMap(KEY,encoded)))return false;\n",
+          "                if(replacement!=null)replacement.reviewedHash=nextHash;\n",
+          "                return true;\n",
+          "            }catch(Exception invalid){return false;}\n",
+          "        }\n"
+        ],
+        [
+          "    public static void delete(Context c,String id){\n",
+          "        List<Occasion> all=all(c);all.removeIf(e->e.id.equals(id));write(c,all);\n"
+        ]
+      ]
+    ]
+  },
+  "PortableBackupSchema": {
+    "before": "1bf273082da900307f14d4b7275175ff7a71bf82aa8cce06a312e998b633376f",
+    "after": "e037f9e38babe40ad2860c1026426f282ce9751f347d39a4dd93a9c1caa141b1",
+    "reverse": [
+      [
+        64,
+        65,
+        [
+          "        }else if(section==2&&\"items\".equals(key))return OccasionRawCodec.validatePortable(value);\n"
+        ],
+        [
+          "        }else if(section==2&&\"items\".equals(key))return array(value,JSONObject.class);\n"
+        ]
+      ]
+    ]
+  },
+  "OccasionEditActivity": {
+    "before": "31ac56c329499d48461e7859376ecca599d43d94e19af11fbb23d2d547d2e95b",
+    "after": "7fd4f8b7abd1a3fc5dbeea69250c6e387de5f4e62786dedb1677406678d45f50",
+    "reverse": [
+      [
+        35,
+        41,
+        [
+          "        String requested=getIntent().getStringExtra(\"id\");\n",
+          "        editing=OccasionStore.find(this,requested);\n",
+          "        if(requested!=null&&(editing==null||(state!=null&&!editing.reviewHash().equals(state.getString(\"occasion_review_hash\"))))){\n",
+          "            Toast.makeText(this,\"مناسبت قابل ویرایش نیست یا تغییر کرده است. اطلاعات دست‌نخورده باقی ماند.\",Toast.LENGTH_LONG).show();\n",
+          "            finish();return;\n",
+          "        }\n"
+        ],
+        [
+          "        editing=OccasionStore.find(this,getIntent().getStringExtra(\"id\"));\n"
+        ]
+      ],
+      [
+        52,
+        54,
+        [
+          "        if(title==null){super.onSaveInstanceState(out);return;}\n",
+          "        if(editing!=null)out.putString(\"occasion_review_hash\",editing.reviewHash());\n"
+        ],
+        []
+      ],
+      [
+        152,
+        153,
+        [
+          "        OccasionStore.Occasion e=editing==null?new OccasionStore.Occasion():editing.copy();\n"
+        ],
+        [
+          "        OccasionStore.Occasion e=editing==null?new OccasionStore.Occasion():editing;\n",
+          "        OccasionScheduler.cancel(this,e);\n"
+        ]
+      ],
+      [
+        156,
+        160,
+        [
+          "        if(!(editing==null?OccasionStore.add(this,e):OccasionStore.update(this,e))){\n",
+          "            Toast.makeText(this,\"ذخیره انجام نشد؛ اطلاعات فعلی حفظ شد. مناسبت را دوباره بررسی کنید.\",Toast.LENGTH_LONG).show();return;\n",
+          "        }\n",
+          "        OccasionScheduler.schedule(this,e);\n"
+        ],
+        [
+          "        OccasionStore.save(this,e);OccasionScheduler.schedule(this,e);\n"
+        ]
+      ]
+    ]
+  },
+  "AnnualOccasionsActivity": {
+    "before": "bb499335941f72d1d07061945ed8b2f8d7a0a914ba4b4b0ff947c72f358c68b2",
+    "after": "f13fc334b36985e8a63bfa26558096238feee16180ade564d1e90a86b8d14a7e",
+    "reverse": [
+      [
+        176,
+        178,
+        [
+          "        OccasionStore.Scan scan=OccasionStore.scan(this);\n",
+          "        List<OccasionStore.Occasion> all=scan.valid;\n"
+        ],
+        [
+          "        List<OccasionStore.Occasion> all=OccasionStore.all(this);\n"
+        ]
+      ],
+      [
+        186,
+        193,
+        [
+          "        if(scan.unreadable||scan.hidden>0){\n",
+          "            TextView warning=UiKit.muted(this,scan.unreadable?\n",
+          "                \"فهرست مناسبت‌ها قابل بررسی نیست؛ دادهٔ اصلی حفظ شده و تغییر آن ممکن نیست.\":\n",
+          "                scan.hidden+\" رکورد ناسازگار یا دارای شناسهٔ مبهم نمایش داده نمی‌شود؛ دادهٔ اصلی حفظ شده است. بدون بررسی حذف یا اصلاح نمی‌شود.\");\n",
+          "            warning.setTag(\"nexa_occasion_retained_warning\");\n",
+          "            list.addView(warning,UiKit.matchWrap(this,0,8));\n",
+          "        }\n"
+        ],
+        []
+      ],
+      [
+        254,
+        257,
+        [
+          "                        OccasionStore.Occasion changed=e.copy();changed.active=!e.active;\n",
+          "                        if(!OccasionStore.update(this,changed)){showWriteFailure();render();return;}\n",
+          "                        OccasionScheduler.schedule(this,changed);\n"
+        ],
+        [
+          "                        OccasionScheduler.cancel(this,e);\n",
+          "                        e.active=!e.active;\n",
+          "                        OccasionStore.save(this,e);\n",
+          "                        if(e.active)OccasionScheduler.schedule(this,e);\n"
+        ]
+      ],
+      [
+        261,
+        262,
+        [
+          "    private void showWriteFailure(){android.widget.Toast.makeText(this,\"تغییر انجام نشد؛ اطلاعات فعلی حفظ شد. دوباره بررسی کنید.\",android.widget.Toast.LENGTH_LONG).show();}\n"
+        ],
+        []
+      ],
+      [
+        265,
+        269,
+        [
+          "            .setPositiveButton(\"حذف\",(d,w)->{\n",
+          "                if(!OccasionStore.delete(this,e)){showWriteFailure();render();return;}\n",
+          "                OccasionScheduler.cancel(this,e);render();\n",
+          "            })\n"
+        ],
+        [
+          "            .setPositiveButton(\"حذف\",(d,w)->{OccasionScheduler.cancel(this,e);OccasionStore.delete(this,e.id);render();})\n"
+        ]
+      ]
+    ]
+  },
+  "SettingsActivity": {
+    "before": "1dfb95faea0eb5a26bc459b391fd0b173aee0390c8c2c50660859aed960a992c",
+    "after": "c7f4b93d1393ed1555ca590beaed086bddd63af214419edbe3c4fb4a7e2bd258",
+    "reverse": [
+      [
+        599,
+        604,
+        [
+          "            if(kind==BackupHealth.GENERAL){\n",
+          "                OccasionStore.Scan annual=OccasionStore.scan(this);\n",
+          "                if(annual.unreadable||annual.hidden>0)card.addView(UiKit.muted(this,\n",
+          "                    \"مناسبت‌های ناسازگار دست‌نخورده حفظ شده‌اند. می‌توانید فایل حفظ داده بسازید، اما بازیابی کامل آن فعلاً ممکن نیست.\"),UiKit.matchWrap(this,4,6));\n",
+          "            }\n"
+        ],
+        []
+      ],
+      [
+        713,
+        714,
+        [
+          "                        checkStatus(kind,time+\"  ·  \"+result,checked==null||(compared!=null&&compared.annualRestoreBlocked)?UiKit.RED:UiKit.TEAL);\n"
+        ],
+        [
+          "                        checkStatus(kind,time+\"  ·  \"+result,checked==null?UiKit.RED:UiKit.TEAL);\n"
+        ]
+      ],
+      [
+        1000,
+        1001,
+        [
+          "                runOnUiThread(()->{checkingBackup=false;if(transferActive(token,epoch))Toast.makeText(this,ex instanceof AssetSaleHistory.RestoreConflict?\"این فایل سابقهٔ فروش‌های ثبت‌شده را کامل ندارد؛ برای حفظ اطلاعات، بازیابی انجام نشد.\":ex instanceof OccasionRawCodec.Invalid?\"فایل دارای مناسبت سالانهٔ ناسازگار یا شناسهٔ مبهم است؛ بازیابی انجام نشد و اطلاعات فعلی حفظ شد.\":\"فایل خالی، ناسازگار یا گذرواژه نادرست است. اطلاعات تغییر نکرد.\",Toast.LENGTH_LONG).show();});\n"
+        ],
+        [
+          "                runOnUiThread(()->{checkingBackup=false;if(transferActive(token,epoch))Toast.makeText(this,ex instanceof AssetSaleHistory.RestoreConflict?\"این فایل سابقهٔ فروش‌های ثبت‌شده را کامل ندارد؛ برای حفظ اطلاعات، بازیابی انجام نشد.\":\"فایل خالی، ناسازگار یا گذرواژه نادرست است. اطلاعات تغییر نکرد.\",Toast.LENGTH_LONG).show();});\n"
+        ]
+      ],
+      [
+        1106,
+        1110,
+        [
+          "                String plain=NexaStore.exportJson(this);\n",
+          "                org.json.JSONObject annual=new org.json.JSONObject(plain).getJSONObject(\"annual_occasions\");\n",
+          "                boolean restorable=!annual.has(\"items\")||OccasionRawCodec.portableValid(annual.opt(\"items\"));\n",
+          "                String raw=PortableBackupUtil.seal(plain,pendingVaultPassword);\n"
+        ],
+        [
+          "                String raw=PortableBackupUtil.exportEncrypted(this,pendingVaultPassword);\n"
+        ]
+      ],
+      [
+        1112,
+        1121,
+        [
+          "                if(restorable){\n",
+          "                    exportFinished(BackupHealth.GENERAL);\n",
+          "                    Toast.makeText(this,\"پشتیبان رمزگذاری‌شده ساخته شد.\",Toast.LENGTH_SHORT).show();\n",
+          "                }else{\n",
+          "                    String warning=\"فایل رمزگذاری‌شدهٔ حفظ داده ساخته شد؛ مناسبت‌های ناسازگار در فایل محفوظ‌اند و بازیابی کامل فعلاً ممکن نیست.\";\n",
+          "                    checkStatus(BackupHealth.GENERAL,warning,UiKit.RED);\n",
+          "                    R03PlannerUi.plannerDialog(this).setTitle(\"فایل حفظ داده، نه پشتیبان قابل بازیابی\")\n",
+          "                        .setMessage(warning).setPositiveButton(\"متوجه شدم\",null).show();\n",
+          "                }\n"
+        ],
+        [
+          "                exportFinished(BackupHealth.GENERAL);\n",
+          "                Toast.makeText(this,\"پشتیبان رمزگذاری‌شده ساخته شد.\",Toast.LENGTH_SHORT).show();\n"
+        ]
+      ]
+    ]
+  },
+  "BackupComparison": {
+    "before": "bf44416cb5f548376dc12952746ca4ca5098c7d3a1ae6d16a7929eba1b41e89c",
+    "after": "549c613b0258f779abdf940fc525de98907e13154c32eb20f374e70bbad8ffed",
+    "reverse": [
+      [
+        20,
+        21,
+        [
+          "        final boolean annualRestoreBlocked;\n"
+        ],
+        []
+      ],
+      [
+        24,
+        25,
+        [
+          "        Result(String detail,String summary,ReminderRecoveryPlan reminders,LedgerRecoveryPlan ledger,MedicineHistoryArchive.Plan medicineArchive,boolean annualRestoreBlocked){this.detail=detail;this.summary=summary;this.reminders=reminders;this.ledger=ledger;this.medicineArchive=medicineArchive;this.annualRestoreBlocked=annualRestoreBlocked;}\n"
+        ],
+        [
+          "        Result(String detail,String summary,ReminderRecoveryPlan reminders,LedgerRecoveryPlan ledger,MedicineHistoryArchive.Plan medicineArchive){this.detail=detail;this.summary=summary;this.reminders=reminders;this.ledger=ledger;this.medicineArchive=medicineArchive;}\n"
+        ]
+      ],
+      [
+        30,
+        36,
+        [
+          "    }\n",
+          "    private static final String ANNUAL_BLOCKED=\"مناسبت‌های ناسازگار در فایل محفوظ‌اند؛ بازیابی کامل این فایل ممکن نیست.\";\n",
+          "    private static String rawAnnualCount(Object value){\n",
+          "        if(value==null)return \"0\";\n",
+          "        if(value instanceof String)try{return String.valueOf(OccasionRawCodec.rows((String)value).size());}catch(OccasionRawCodec.Invalid ignored){}\n",
+          "        return \"نامشخص\";\n"
+        ],
+        []
+      ],
+      [
+        119,
+        120,
+        [
+          "        boolean annualRestoreBlocked=false;\n"
+        ],
+        []
+      ],
+      [
+        121,
+        135,
+        [
+          "            JSONObject source=root.getJSONObject(\"annual_occasions\");\n",
+          "            Object incomingAnnual=source.opt(\"items\");String currentAnnual=annual.getString(\"items\",null);\n",
+          "            annualRestoreBlocked=source.has(\"items\")&&!OccasionRawCodec.portableValid(incomingAnnual);\n",
+          "            if(annualRestoreBlocked)text.append(ANNUAL_BLOCKED).append('\\n');\n",
+          "            try{\n",
+          "                RecordStats s=compareRows(incomingAnnual,currentAnnual);\n",
+          "                append(text,\"مناسبت‌های سالانه\",true,s);\n",
+          "                missing+=s.missing;review+=s.review;ambiguous+=s.ambiguous;\n",
+          "            }catch(Exception invalidAnnual){\n",
+          "                // Only malformed incoming annual data gets a count-only comparison here.\n",
+          "                if(!annualRestoreBlocked)throw invalidAnnual;\n",
+          "                text.append(\"مناسبت‌های سالانه — تعداد خام فایل \").append(rawAnnualCount(incomingAnnual))\n",
+          "                    .append(\"، مقصد \").append(rawAnnualCount(currentAnnual)).append(\"؛ مقایسه شناسه‌ها ممکن نیست.\\n\");\n",
+          "            }\n"
+        ],
+        [
+          "            JSONObject source=root.getJSONObject(\"annual_occasions\");RecordStats s=compareRows(source.opt(\"items\"),annual.getString(\"items\",null));\n",
+          "            append(text,\"مناسبت‌های سالانه\",true,s);\n",
+          "            missing+=s.missing;review+=s.review;ambiguous+=s.ambiguous;\n"
+        ]
+      ],
+      [
+        174,
+        175,
+        [
+          "        return new Result(text.toString(),(annualRestoreBlocked?ANNUAL_BLOCKED+\" \":\"\")+\"در فایل ولی شناسه در مقصد نیست: \"+missing+\"، نیازمند بررسی: \"+review+\"، شناسه نامعتبر/مبهم: \"+ambiguous,reminders,ledger,medicineArchive,annualRestoreBlocked);\n"
+        ],
+        [
+          "        return new Result(text.toString(),\"در فایل ولی شناسه در مقصد نیست: \"+missing+\"، نیازمند بررسی: \"+review+\"، شناسه نامعتبر/مبهم: \"+ambiguous,reminders,ledger,medicineArchive);\n"
+        ]
+      ]
+    ]
+  }
+}

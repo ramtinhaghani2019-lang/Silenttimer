@@ -1,0 +1,152 @@
+[
+  {
+    "path": "app/build.gradle",
+    "before": "a7dbac6c9e4fc29d356048e7b74313b62140e595a41eb43e7acb0b5ef1113a26",
+    "after": "3e8ae23f072f399186553e6008b6167e20edfecc6c8d7e9b82913465c01fa330"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/AnnualOccasionSemanticRestoreFixture.java",
+    "before": null,
+    "after": "fb49b35e55104ad9d42ffdc22d0282d9beaa81b9319cbe1e51f41c1da07487b5"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/AnnualOccasionSemanticRestoreSafetyTest.java",
+    "before": null,
+    "after": "c67f441d8be87a750d17a00b2a54e50dd47fdf4b8a51b4dfcaca8f4f54faeb1f"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/AnnualOccasionUiWriteSafetyTest.java",
+    "before": null,
+    "after": "2e8f14e13ae40b503f886eb27090c97092f348caf96216c3d42e324495667779"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaOccasionSearchRouteTest.java",
+    "before": "2ee6f88ecd41504955cae27829237fef5515392dd4756f73d1d0febca1e84824",
+    "after": "cd5314007b1846bdbe7556a16d10b27d5d0fca47546e4e6a2f38bc6ab6ccbc48"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/AnnualOccasionsActivity.java",
+    "before": "bb499335941f72d1d07061945ed8b2f8d7a0a914ba4b4b0ff947c72f358c68b2",
+    "after": "f13fc334b36985e8a63bfa26558096238feee16180ade564d1e90a86b8d14a7e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/BackupComparison.java",
+    "before": "bf44416cb5f548376dc12952746ca4ca5098c7d3a1ae6d16a7929eba1b41e89c",
+    "after": "549c613b0258f779abdf940fc525de98907e13154c32eb20f374e70bbad8ffed"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/OccasionEditActivity.java",
+    "before": "31ac56c329499d48461e7859376ecca599d43d94e19af11fbb23d2d547d2e95b",
+    "after": "7fd4f8b7abd1a3fc5dbeea69250c6e387de5f4e62786dedb1677406678d45f50"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/OccasionRawCodec.java",
+    "before": null,
+    "after": "659fe4df8f4286b6fd9f49be880e092f7ce340e90a16a41cbb312199042dec6e"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/OccasionStore.java",
+    "before": "ef32c5e15959030c1b8c71fa543c38f6894befbecbbea8910ed20b665941c5ca",
+    "after": "e26543a7812a990efb45216d6e892dbeeef1a45037f898c93e1452a3ae2bc914"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/PortableBackupSchema.java",
+    "before": "1bf273082da900307f14d4b7275175ff7a71bf82aa8cce06a312e998b633376f",
+    "after": "e037f9e38babe40ad2860c1026426f282ce9751f347d39a4dd93a9c1caa141b1"
+  },
+  {
+    "path": "app/src/main/java/com/example/silenttimer/SettingsActivity.java",
+    "before": "1dfb95faea0eb5a26bc459b391fd0b173aee0390c8c2c50660859aed960a992c",
+    "after": "c7f4b93d1393ed1555ca590beaed086bddd63af214419edbe3c4fb4a7e2bd258"
+  },
+  {
+    "path": "tools/311_reviewed_normalizations.json",
+    "before": null,
+    "after": "8fbd231461954d050460983a1548d6c05eca73983908cb3fd48f7ebbcdc0b551"
+  },
+  {
+    "path": "tools/occasion_semantic_jvm/com/example/silenttimer/OccasionRawCodecRegression.java",
+    "before": null,
+    "after": "a5fbc7261f8430608fea4beca49dad0561c67cd507b56b91259c5519c184fefe"
+  },
+  {
+    "path": "tools/occasion_semantic_jvm/com/example/silenttimer/OccasionStore.java",
+    "before": null,
+    "after": "82f0caa1b3b019c2e0411533a896ca956af3663b0e2ce29020ba3be9cf9b7145"
+  },
+  {
+    "path": "tools/qa/validate_broad_305.py",
+    "before": "7520e25096a9b8c94dbe6d43b0ba3a9e45ae9287912ea15c7bfe8c69cb2c443c",
+    "after": "539a0aae2e1178250d132c35e6b15370b1b297b6fb4d681c93dfe46d4aa01d32"
+  },
+  {
+    "path": "tools/qa/validate_quick_shopping_305.py",
+    "before": "e78ed6434ada23795acf7983242134a8a6ecd50d1ec324fa38ceafd8feedf509",
+    "after": "08078521ea0a2668711c78ac65dc0b5b45f50da545e8981517c52257afdf483a"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/AnnualOccasionUpgrade311Fixture.java",
+    "before": null,
+    "after": "8dc7a3ed632b3ada126e5352bd99ea5cbb6182ed180b0728704ab6d2b25fe8cd"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java",
+    "before": "e815385888412784ecfa462eddec18ffba8db05a8ebc63e139ba946006b07a5f",
+    "after": "6eadfa5ca27d268cb1003b08a7cf7cf29d51602d4a1c2ba25a250efcfe042365"
+  },
+  {
+    "path": "tools/release_remediation_upgrade/TransferFixture.java",
+    "before": "e62be1a3582251d28ace7575dda9ddc06de1d7575e9e2e492438566dab083489",
+    "after": "2bdd51c8e4df03f784fbc0a6f37c438d5f6570b4742c1a647833f4aeb8ea7bb0"
+  },
+  {
+    "path": "tools/run_release_remediation_upgrade.sh",
+    "before": "db67c2b07d402a2322f8f9f31c08354221389086c9d22ab3490c273ec9971e35",
+    "after": "f7d4b4fe7e45a480d83131b989a5752b0d0e00c400a83551fced7e54c70c209d"
+  },
+  {
+    "path": "tools/test_311_occasion_semantics.py",
+    "before": null,
+    "after": "8b0496849a5de5f00e0e78f74770bb300fe74927e62f70dcbdde635bda06355f"
+  },
+  {
+    "path": "tools/test_final_rc_contract.py",
+    "before": "569cab802561a3bbf11d0fb8f8241c8799dbb0fd56b297bee702afd18b09c0f5",
+    "after": "23eae9f6f999cb68ffb5f8080b360aec70d559fdd1bf629e6818973f235343aa"
+  },
+  {
+    "path": "tools/test_nexa_occasion_search.py",
+    "before": "a369437e0ed1dce9553e94501e74e3952fa63b069e23c2760ab049a58e35542b",
+    "after": "3aee14189ab7672c385265fffa67fa84b35f0943be0da34e18d87d4592ceadcc"
+  },
+  {
+    "path": "tools/test_nexa_touch_targets_304.py",
+    "before": "9eeebdcdbe9db22ffbb085dc31b489f46197ce739868863bb442ba81e3944fe0",
+    "after": "708b690e6ee30efb12e4bcb7d2708efa107a3d6319e85d710635c2d93f47af0a"
+  },
+  {
+    "path": "tools/test_phase_c_contract.py",
+    "before": "fb19238a3bcf14ca303bea266029cdb17431794fb5d89f86b4c112e76490a617",
+    "after": "4f9767056a697700636bca1ad77fed41c1cabb2f13b3faeefa55ae6e37e6af78"
+  },
+  {
+    "path": "tools/test_pilot_upgrade.sh",
+    "before": "2eba2a66c4c2b444beeda04ef6cc54b25b4ebabe64efd3a1b9055989775f37c7",
+    "after": "a93c982b7533bb570f81bdecf96aa8a4b701d941b9f0bf2eb6a2e82e24d4f09e"
+  },
+  {
+    "path": "tools/test_release_remediation_contract.py",
+    "before": "3faca842c9f38d108cf7e019c55ee1c95382a20520367ac351ed71dcb19728af",
+    "after": "22a25398aedd223e1e6777e3407ca6ab63b950d344b84263e227ea7301df599a"
+  },
+  {
+    "path": "tools/verify_310_reviewed_source.py",
+    "before": "94a55afc61f53def2a460c2ca274c42139faea9e6e9e32b4dd85b00ec2e90fd6",
+    "after": "c87161815f87c3e4092a696001d6e7dd893f074257262e51f21be76896a394fd"
+  },
+  {
+    "path": "tools/verify_311_reviewed_source.py",
+    "before": null,
+    "after": "8f65d1c1f6a2fe25abeb6a9b502a948b48a5d84d8dba77dbe531a1ce1f6d8d84"
+  }
+]
