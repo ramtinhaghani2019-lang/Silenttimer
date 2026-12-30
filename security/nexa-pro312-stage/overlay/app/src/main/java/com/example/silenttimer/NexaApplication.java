@@ -79,6 +79,7 @@ public final class NexaApplication extends Application implements Application.Ac
     @Override public void onActivityResumed(Activity a){
         resumed.add(a);
         long current=SecurityGate.token();
+        NexaResumeCoordinator.diagnostic(a,"resumed unlocked="+(current!=0L)+" requires="+needsSession(a));
         if(current!=0L&&needsSession(a)){authorizedSessions.put(a,current);NexaResumeCoordinator.apply(a,current);}
         enforce(a);main.removeCallbacks(securityTick);main.postDelayed(securityTick,250L);}
     @Override public void onActivityPaused(Activity a){resumed.remove(a);if(resumed.isEmpty())main.removeCallbacks(securityTick);}

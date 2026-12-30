@@ -652,6 +652,7 @@ public class AssetsActivity extends Activity {
         return ResumeRoutePolicy.Route.assets(t,assetsScroll==null?0:Math.max(0,assetsScroll.getScrollY()));
     }
     void applyExpiredRoute(ResumeRoutePolicy.Route route,long token){
+        NexaResumeCoordinator.diagnostic(this,"apply-assets ready="+assetsUiReady+" initialized="+assetsInitialized+" valid="+SecurityGate.matches(token));
         if(!assetsUiReady||!SecurityGate.matches(token)||route.page!=ResumeRoutePolicy.Page.ASSETS)return;
         String tab=route.tab==ResumeRoutePolicy.AssetTab.CASH_FUNDS?"funds":route.tab.name().toLowerCase(java.util.Locale.ROOT);
         openAssetsPage(tab);

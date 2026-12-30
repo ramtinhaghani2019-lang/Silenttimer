@@ -48,6 +48,7 @@ public class NexaResumeExpiryTest {
             assertTrue(limiter.edit().clear().commit());assertTrue(NexaStore.saveAccountWithPin(c,"Synthetic resume QA","","","753196"));
             assertTrue(NexaStore.saveSecuritySettings(c,"753196",true,5,false,false));
             AppPrefs.setMonitoringEnabled(c,false);AppPrefs.setSetupCompleted(c,true);SecurityGate.unlock(c);
+            i.runOnMainSync(NexaResumeCoordinator::resetDiagnostic);
             parent=i.startActivitySync(new Intent(c,ModulesActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             final Activity underlying=parent;waitFor(i,()->resumed(underlying)&&underlying.hasWindowFocus());
             i.runOnMainSync(()->underlying.startActivity(new Intent(underlying,AssetsActivity.class)));
@@ -66,9 +67,20 @@ public class NexaResumeExpiryTest {
             i.runOnMainSync(()->{assertFalse(SecurityGate.isUnlocked());assertTrue(source.isFinishing()||source.isDestroyed());assertEquals(0,reopenedMonitor.getHits());});
             i.runOnMainSync(()->{View r=unlock.findViewById(android.R.id.content);EditText pin=(EditText)find(r,null,EditText.class);assertNotNull(pin);Button b=pinButton(r);assertNotNull(b);pin.setText("753196");assertTrue(b.performClick());});
             next=i.waitForMonitorWithTimeout(asset,10000);assertTrue(next instanceof AssetsActivity);final AssetsActivity reopened=(AssetsActivity)next;
-            waitFor(i,()->resumed(reopened)&&reopened.captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.HISTORY);
+            try{waitFor(i,()->resumed(reopened)&&reopened.captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.HISTORY);}
+            catch(AssertionError failed){
+                final String[] observed={""};
+                i.runOnMainSync(()->observed[0]="stage="+ActivityLifecycleMonitorRegistry.getInstance().getLifecycleStageOf(reopened)
+                    +" finishing="+reopened.isFinishing()+" destroyed="+reopened.isDestroyed()+" focus="+reopened.hasWindowFocus()
+                    +" decor="+reopened.getWindow().getDecorView().isShown()+" tab="+reopened.captureExpiredRoute().tab
+                    +" fresh="+(SecurityGate.token()!=0&&SecurityGate.token()!=original)+" trace="+NexaResumeCoordinator.diagnosticSnapshot());
+                throw new AssertionError("Expected new resumed HISTORY: "+observed[0],failed);
+            }
             assertNotSame(source,reopened);assertTrue(SecurityGate.token()!=0&&SecurityGate.token()!=original);
             assertEquals(1,asset.getHits());
+            // Assets History's actual Back command first returns to overview, then to parent.
+            i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
+            waitFor(i,()->resumed(reopened)&&reopened.captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.OVERVIEW);
             i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
             waitFor(i,()->resumed(underlying)&&underlying.hasWindowFocus()&&underlying.getWindow().getDecorView().isShown());
             assertTrue(SecurityGate.isUnlocked());
