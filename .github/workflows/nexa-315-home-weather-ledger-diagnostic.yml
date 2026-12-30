@@ -17,21 +17,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Require exact independent reviewed parent and added paths
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 13734466019e84e4a556bba8583192a582f75b59
-          printf '%s  %s\n' '86816bd94857b33bdfa314be9a35b79c01a0b90adce1c8540bf4881bc090d033' 'security/nexa-315-home-weather-ledger/publish-checksums.txt' | sha256sum -c -
+          test "$(git rev-parse HEAD^)" = 2bd2da7a9c6349b1231328b8ac15353f379ac0da
+          test "$(git rev-parse HEAD^^)" = 13734466019e84e4a556bba8583192a582f75b59
+          printf '%s  %s\n' '1a5412add546bb9906d5950131cc55f2b61c953b568d59f845a6ca0c35d51d46' 'security/nexa-315-home-weather-ledger/publish-checksums.txt' | sha256sum -c -
           sha256sum -c security/nexa-315-home-weather-ledger/publish-checksums.txt
           python3 - <<'PY2'
           from pathlib import Path
           import subprocess
           expected={('A','.github/workflows/nexa-315-home-weather-ledger-diagnostic.yml'),('A','security/nexa-315-home-weather-ledger/publish-checksums.txt')}
           for line in Path('security/nexa-315-home-weather-ledger/publish-checksums.txt').read_text().splitlines():expected.add(('A',line.split('  ',1)[1]))
-          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','13734466019e84e4a556bba8583192a582f75b59','HEAD'],text=True).splitlines()}
           assert actual==expected,actual
+          immediate={tuple(s.split("\t")) for s in subprocess.check_output(["git","diff","--name-status","HEAD^","HEAD"],text=True).splitlines()}
+          assert immediate=={('M', 'security/nexa-315-home-weather-ledger/overlay-manifest.json'), ('M', 'security/nexa-315-home-weather-ledger/expected-tests.json'), ('M', 'security/nexa-315-home-weather-ledger/overlay/app/src/androidTest/java/com/example/silenttimer/HomeWeatherLedgerPrivacyTest.java'), ('A', 'security/nexa-315-home-weather-ledger/run-selected-tests.sh'), ('M', '.github/workflows/nexa-315-home-weather-ledger-diagnostic.yml'), ('M', 'security/nexa-315-home-weather-ledger/publish-checksums.txt'), ('M', 'security/nexa-315-home-weather-ledger/verify-results.py')},immediate
           PY2
       - name: Verify completed exact R05 source and native artifact IDs/digests
         env:
@@ -106,7 +109,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Actual two new and twenty prior native methods on API${{ matrix.api }}
+      - name: Actual exact selected native methods on API${{ matrix.api }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -117,15 +120,14 @@ jobs:
           working-directory: nexa
           script: |
             python3 ../security/nexa-pro312/runner-readiness.py --api ${{ matrix.api }} --out ../diagnostic-proof/preflight.json
-            classes=$(python3 -c 'import json;print(",".join(json.load(open("../security/nexa-315-home-weather-ledger/expected-tests.json"))))')
-            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true "-Pandroid.testInstrumentationRunnerArguments.class=$classes" connectedDebugAndroidTest
+            bash ../security/nexa-315-home-weather-ledger/run-selected-tests.sh ${{ matrix.api }}
       - name: Verify unchanged precompiled regression packages
         if: always() && hashFiles('diagnostic-proof/precompiled.sha256') != ''
         working-directory: nexa
         run: sha256sum -c ../diagnostic-proof/precompiled.sha256
       - name: Strict exact method count and failure gate, preserve actual XML
         if: always()
-        run: python3 security/nexa-315-home-weather-ledger/verify-results.py nexa/app/build/outputs/androidTest-results/connected/debug diagnostic-proof/xml
+        run: python3 security/nexa-315-home-weather-ledger/verify-results.py nexa/app/build/outputs/androidTest-results/connected/debug diagnostic-proof/xml ${{ matrix.api }}
       - name: Preserve diagnostic reports only; no APK or signing data
         if: always()
         uses: actions/upload-artifact@v4

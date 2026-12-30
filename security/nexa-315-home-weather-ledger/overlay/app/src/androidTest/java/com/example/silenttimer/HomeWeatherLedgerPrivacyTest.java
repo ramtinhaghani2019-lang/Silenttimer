@@ -20,6 +20,119 @@ public class HomeWeatherLedgerPrivacyTest {
     private static final long[] VALUES={900701,170103,900203,160109,730598,740094,9496};
     private final Instrumentation i=InstrumentationRegistry.getInstrumentation();
     private final Context c=ApplicationProvider.getApplicationContext();
+    private final Set<Activity> deferredHomeGuide=Collections.newSetFromMap(new IdentityHashMap<>());
+    private static final String GUIDE_TITLE="یک دسترسی Nexa غیرفعال شده",GUIDE_LATER="بعداً";
+    private static String safeId(CharSequence v){return v!=null&&v.length()<=160&&v.toString().matches("[A-Za-z0-9._:/$-]+")?v.toString():"none";}
+    private boolean homeFocused(Activity home){
+        final boolean[] ok={false};i.runOnMainSync(()->{
+            ArrayList<Activity> matches=new ArrayList<>();
+            for(Activity a:ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED))
+                if(a.getClass()==MainActivity.class&&!a.isFinishing()&&!a.isDestroyed())matches.add(a);
+            ok[0]=matches.size()==1&&matches.get(0)==home&&home.hasWindowFocus()&&home.getWindow().getDecorView().isShown();
+        });return ok[0];
+    }
+    private boolean homeResumedWithoutFocus(Activity home){
+        final boolean[] ok={false};i.runOnMainSync(()->{
+            ArrayList<Activity> matches=new ArrayList<>();
+            for(Activity a:ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED))
+                if(a.getClass()==MainActivity.class&&!a.isFinishing()&&!a.isDestroyed())matches.add(a);
+            ok[0]=matches.size()==1&&matches.get(0)==home&&home.getWindow().getDecorView().isShown()&&!home.hasWindowFocus();
+        });return ok[0];
+    }
+    private void collectGuideNodes(AccessibilityNodeInfo node,String value,List<AccessibilityNodeInfo> hits){
+        if(node==null)return;
+        try{
+            if(value.equals(text(node.getText()))&&node.isVisibleToUser()&&c.getPackageName().contentEquals(text(node.getPackageName())))
+                hits.add(AccessibilityNodeInfo.obtain(node));
+            for(int n=0;n<node.getChildCount();n++)collectGuideNodes(node.getChild(n),value,hits);
+        }finally{node.recycle();}
+    }
+    private AccessibilityNodeInfo appNode(String value){
+        AccessibilityNodeInfo root=i.getUiAutomation().getRootInActiveWindow();
+        if(root==null)return null;
+        if(!c.getPackageName().contentEquals(text(root.getPackageName()))){root.recycle();return null;}
+        List<AccessibilityNodeInfo> hits=new ArrayList<>();collectGuideNodes(root,value,hits);
+        if(hits.size()==1)return hits.get(0);
+        for(AccessibilityNodeInfo n:hits)n.recycle();return null;
+    }
+    private List<Boolean> permissionState(){
+        NotificationManager nm=c.getSystemService(NotificationManager.class);
+        AlarmManager am=c.getSystemService(AlarmManager.class);
+        android.os.PowerManager pm=c.getSystemService(android.os.PowerManager.class);
+        int granted=android.content.pm.PackageManager.PERMISSION_GRANTED;
+        return Arrays.asList(android.os.Build.VERSION.SDK_INT<33||c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)==granted,
+            android.os.Build.VERSION.SDK_INT<31||am.canScheduleExactAlarms(),
+            android.os.Build.VERSION.SDK_INT<34||nm.canUseFullScreenIntent(),
+            pm.isIgnoringBatteryOptimizations(c.getPackageName()),nm.isNotificationPolicyAccessGranted(),
+            c.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)==granted,
+            c.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)==granted);
+    }
+    // Normal user action ONLY when exact visible Nexa permission guide is observed.
+    // Never dismiss unknown windows or select the settings/enable option.
+    private void deferKnownHomeGuideOnce(Activity home){
+        if(deferredHomeGuide.contains(home)||!homeResumedWithoutFocus(home))return;
+        AccessibilityNodeInfo title=appNode(GUIDE_TITLE);if(title==null)return;
+        try{
+            if(!title.refresh()||!title.isVisibleToUser()||!c.getPackageName().contentEquals(text(title.getPackageName())))return;
+            AccessibilityNodeInfo later=appNode(GUIDE_LATER);if(later==null)return;
+            try{
+                if(!later.refresh()||!later.isVisibleToUser()||!later.isEnabled()||!later.isClickable()||title.getWindowId()!=later.getWindowId()||
+                        !c.getPackageName().contentEquals(text(later.getPackageName()))||!homeResumedWithoutFocus(home))return;
+                List<Boolean> before=permissionState();
+                assertTrue("Actual known permission-guide Later action",later.performAction(AccessibilityNodeInfo.ACTION_CLICK));
+                deferredHomeGuide.add(home);i.waitForIdleSync();assertEquals("No permission or system access status change",before,permissionState());
+                android.util.Log.i("Nexa315HomeQA","Observed exact Nexa permission guide; selected Later once; no settings/permission action");
+            }finally{later.recycle();}
+        }finally{title.recycle();}
+    }
+    private String homeWindowMetadata(){
+        java.util.concurrent.FutureTask<String> task=new java.util.concurrent.FutureTask<>(()->{
+            StringBuilder b=new StringBuilder();android.app.UiAutomation u=i.getUiAutomation();
+            AccessibilityNodeInfo active=u.getRootInActiveWindow();
+            if(active!=null)try{
+                b.append("activePackage=").append(safeId(active.getPackageName())).append(";activeClass=").append(safeId(active.getClassName()));
+                android.view.accessibility.AccessibilityWindowInfo w=active.getWindow();
+                if(w!=null)try{b.append(";activeType=").append(w.getType()).append(";focused=").append(w.isFocused());}finally{w.recycle();}
+            }finally{active.recycle();}
+            List<android.view.accessibility.AccessibilityWindowInfo> windows=u.getWindows();int n=0;
+            if(windows!=null)for(android.view.accessibility.AccessibilityWindowInfo w:windows)try{
+                if(n++>=16)continue;b.append(";windowType=").append(w.getType()).append(",focused=").append(w.isFocused());
+                AccessibilityNodeInfo v=w.getRoot();if(v!=null)try{b.append(",package=").append(safeId(v.getPackageName())).append(",class=").append(safeId(v.getClassName()));}finally{v.recycle();}
+            }finally{w.recycle();}
+            // Narrow selected system window identity/type/owner UID, never raw title/text.
+            java.util.regex.Pattern id=java.util.regex.Pattern.compile("Window\\{([0-9a-f]+)\\s+u[0-9]+\\s+([^}]+)\\}");
+            java.util.regex.Pattern component=java.util.regex.Pattern.compile("((?:android|com\\.[A-Za-z0-9_.]+)/(?:[A-Za-z0-9_.$]+))");
+            java.util.regex.Pattern owner=java.util.regex.Pattern.compile("mOwnerUid=([0-9]+)"),type=java.util.regex.Pattern.compile("\\bty=([A-Za-z0-9_-]+)");
+            Map<String,String> owners=new HashMap<>(),types=new HashMap<>();String focus="none",focusComponent="none",current="none";
+            try(android.os.ParcelFileDescriptor.AutoCloseInputStream input=new android.os.ParcelFileDescriptor.AutoCloseInputStream(u.executeShellCommand("dumpsys -t 4 window"));
+                java.io.BufferedReader reader=new java.io.BufferedReader(new java.io.InputStreamReader(input,java.nio.charset.StandardCharsets.UTF_8))){
+                int lines=0,chars=0;String line;
+                while(lines++<8192&&chars<300000&&(line=reader.readLine())!=null){
+                    chars+=line.length();String t=line.trim();java.util.regex.Matcher m=id.matcher(t);
+                    if(t.startsWith("Window #"))current=m.find()?m.group(1):"none";
+                    if(!"none".equals(current)){
+                        java.util.regex.Matcher o=owner.matcher(t),ty=type.matcher(t);
+                        if(o.find())owners.putIfAbsent(current,o.group(1));if(ty.find())types.putIfAbsent(current,ty.group(1));
+                    }
+                    if(t.startsWith("mCurrentFocus=")&&m.find()){
+                        focus=m.group(1);java.util.regex.Matcher x=component.matcher(m.group(2));focusComponent=x.find()?x.group(1):"none";
+                    }
+                }
+            }catch(Exception unavailable){b.append(";dumpsysStatus=").append(unavailable.getClass().getSimpleName());}
+            return b.append(";focusComponent=").append(focusComponent).append(";focusOwnerUid=").append(owners.getOrDefault(focus,"none")).append(";focusType=").append(types.getOrDefault(focus,"none")).toString();
+        });
+        Thread reader=new Thread(task,"Nexa315HomeFocusMetadata");reader.setDaemon(true);reader.start();
+        try{return task.get(6,java.util.concurrent.TimeUnit.SECONDS);}catch(Exception unavailable){task.cancel(true);return "windowMetadata="+unavailable.getClass().getSimpleName();}
+    }
+    private MainActivity awaitHome(MainActivity home,String phase){
+        long end=SystemClock.elapsedRealtime()+10000;
+        while(SystemClock.elapsedRealtime()<end){
+            if(homeFocused(home)){i.waitForIdleSync();if(homeFocused(home))return home;}
+            deferKnownHomeGuideOnce(home);
+            SystemClock.sleep(70);
+        }
+        throw new AssertionError(NexaNativeLifecycleTestHarness.describe(i,home,phase)+"; guideDeferred="+deferredHomeGuide.contains(home)+"; "+homeWindowMetadata());
+    }
     private static String text(CharSequence s){return s==null?"":s.toString();}
     private static String digits(CharSequence s){return NumberFormatUtil.toLatin(text(s)).replace(",","").replace("٬","");}
     private static void assertNoAmounts(CharSequence s){String t=digits(s);for(long n:VALUES)assertFalse("Amount in ordinary display",t.contains(Long.toString(n)));}
@@ -75,11 +188,12 @@ public class HomeWeatherLedgerPrivacyTest {
         i.waitForIdleSync();
     }
     private void tap(Activity a,String label,boolean desc){
+        if(a instanceof MainActivity)awaitHome((MainActivity)a,"home before visible action");
         final View[] target={null};i.runOnMainSync(()->{
             target[0]=find(a.findViewById(android.R.id.content),label,desc);assertNotNull(label,target[0]);
             target[0].requestRectangleOnScreen(new android.graphics.Rect(0,0,target[0].getWidth(),target[0].getHeight()),true);
         });i.waitForIdleSync();
-        i.runOnMainSync(()->{android.graphics.Rect box=new android.graphics.Rect();assertTrue(label,target[0].isShown()&&target[0].getGlobalVisibleRect(box)&&box.width()>0&&box.height()>0);assertTrue(label,target[0].performClick());});
+        i.runOnMainSync(()->{android.graphics.Rect box=new android.graphics.Rect();assertTrue(label,a.hasWindowFocus()&&target[0].isShown()&&target[0].getGlobalVisibleRect(box)&&box.width()>0&&box.height()>0);assertTrue(label,target[0].performClick());});
         i.waitForIdleSync();
     }
     private void checkMasked(Activity a){i.runOnMainSync(()->assertMaskedTree(a.findViewById(android.R.id.content)));}
@@ -127,6 +241,7 @@ public class HomeWeatherLedgerPrivacyTest {
     }
     private <T extends Activity>T start(Class<T> cls,Fixture f)throws Exception{
         T a=cls.cast(i.startActivitySync(new Intent(c,cls).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
+        if(a instanceof MainActivity)return cls.cast(awaitHome((MainActivity)a,"actual MainActivity focus"));
         return NexaNativeLifecycleTestHarness.awaitFocused(i,cls,a,f.baseline,"actual "+cls.getSimpleName()+" focus",10000);
     }
     @Test public void actualHomeWeatherAndDebtEyeAllFourThemes()throws Exception{
@@ -148,7 +263,7 @@ public class HomeWeatherLedgerPrivacyTest {
                 i.runOnMainSync(()->assertNotNull(find(w.findViewById(android.R.id.content),"موقعیت فعلی من",false)));
                 assertEquals(permission,c.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)==android.content.pm.PackageManager.PERMISSION_GRANTED);
                 i.runOnMainSync(w::finish);i.waitForIdleSync();
-                NexaNativeLifecycleTestHarness.awaitFocused(i,MainActivity.class,home,f.baseline,"weather back to home",10000);
+                awaitHome(home,"weather back to home");
                 checkMasked(home);f.unchanged();
                 i.runOnMainSync(home::finish);i.waitForIdleSync();
             }

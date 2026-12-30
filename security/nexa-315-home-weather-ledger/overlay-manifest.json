@@ -2,14 +2,14 @@
   "baseFiles": 835,
   "baseManifestSHA256": "b7a787d33b6360508a76a45185ca554485f1735f86d7213a840c27c3faf7f77b",
   "candidateFiles": 839,
-  "candidateManifestSHA256": "4bf7c1b043a3cc59ef194c04bab0d38874ef937bcdad131a3f4b4dfb36902c38",
+  "candidateManifestSHA256": "4e43e992a1f294569af9025bc5c23bbbb9e8eab6daa49b620d0ea1706ac1b035",
   "updates": {
     "app/build.gradle": {
       "after": "ca4ba918b2f86c77c6e886ec22b749313a86a2e9f7ca493fd9d9be8eb474f09c",
       "before": "4bb07769b23c63e5e3f1302c3857fabd23a1732ba32b520f0ee9d0b7522bbb95"
     },
     "app/src/androidTest/java/com/example/silenttimer/HomeWeatherLedgerPrivacyTest.java": {
-      "after": "92991d9eeb96498fa2f45d5327ffdbf26c171b52ce3fcc2ddaf20de6b7419b7b",
+      "after": "1640323defaa47ed5c080679de15dd96dc6df2e93afbdd448c4ba920cba699f9",
       "before": null
     },
     "app/src/main/java/com/example/silenttimer/HomeWeatherPreview.java": {
