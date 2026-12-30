@@ -1,0 +1,5 @@
+06b04056dfcc928e0c3283bc4bb03687c5ee1ad0c2ec31f80259a9761ef9db8b  security/nexa-owner-qa313-baseline312/OwnerQaPilotTransitionFixture.java
+04b6e20296412ff1672d8eff62e376fe681e682dcde5e8b6aa6ad9aa7f745caf  security/nexa-owner-qa313-baseline312/baseline-only.sh
+1f92cb272e736302724a78fa39cdb56a2e641f1d341b52fc34f6ffa343dd2ff2  security/nexa-owner-qa313-baseline312/build-fixture.sh
+4615a3403fb84d61c259a53db7c8cf64c9a27b1ea123a39adeac9371592fc0c6  security/nexa-owner-qa313-baseline312/prepare-pair.sh
+43b5934c2bc9e42ea1e2e81d3f67c1195532b2b435774b2c597ca6fd5fa42271  security/nexa-owner-qa313-baseline312/verify-r03-pair.py

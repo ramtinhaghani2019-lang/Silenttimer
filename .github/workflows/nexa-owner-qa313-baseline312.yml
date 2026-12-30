@@ -1,0 +1,152 @@
+name: Nexa exact R03 pair predecessor312 native baseline diagnostic
+on:
+  push:
+    branches: [nexa/owner-qa313-baseline312-diagnostic]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require exact staged branch parent and additions; no product overlay changes
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = b47580788074323e0122e60af6926cc7547e1fcc
+          printf '%s  %s\n' 'c8c96cbc190b7fd1ec90fafc634ff2f117f55f04fd1093578c435478b8e87ee0' 'security/nexa-owner-qa313-baseline312/publish-checksums.txt' | sha256sum -c -
+          sha256sum -c security/nexa-owner-qa313-baseline312/publish-checksums.txt
+          sha256sum -c security/nexa-owner-qa313/publish-checksums.txt
+          python3 - <<'PY2'
+          from pathlib import Path
+          import subprocess
+          expected={('A','.github/workflows/nexa-owner-qa313-baseline312.yml'),('A','security/nexa-owner-qa313-baseline312/publish-checksums.txt')}
+          for line in Path('security/nexa-owner-qa313-baseline312/publish-checksums.txt').read_text().splitlines():expected.add(('A',line.split('  ',1)[1]))
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected,actual
+          PY2
+      - name: Verify completed exact R05 sources and existing R03 pair (failed earlier transitions)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52721323483 > "$RUNNER_TEMP/r05-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52721323483/artifacts?per_page=100' > "$RUNNER_TEMP/r05-artifacts.json"
+          python3 security/nexa-owner-qa313/verify-inputs.py "$RUNNER_TEMP/r05-run.json" "$RUNNER_TEMP/r05-artifacts.json"
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52739123115 > "$RUNNER_TEMP/r03-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52739123115/artifacts?per_page=100' > "$RUNNER_TEMP/r03-artifacts.json"
+          python3 security/nexa-owner-qa313-baseline312/verify-r03-pair.py "$RUNNER_TEMP/r03-run.json" "$RUNNER_TEMP/r03-artifacts.json"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: pinned-native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile only the amended release instrumentation fixture
+        run: bash security/nexa-owner-qa313-baseline312/build-fixture.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OwnerQa313-Predecessor312-CI-Fixture-Only
+          path: fixture-output/
+          if-no-files-found: error
+  baseline:
+    needs: build-fixture
+    name: Actual synthetic predecessor312 baseline only API${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26,35]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c security/nexa-owner-qa313-baseline312/publish-checksums.txt
+          sha256sum -c security/nexa-owner-qa313/publish-checksums.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: OwnerQa313-Predecessor312-CI-Fixture-Only
+          path: fixture-output
+      - uses: actions/download-artifact@v4
+        with:
+          name: OwnerQa313-Secure314-CI-Unsigned-NotForDelivery
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52739123115
+          github-token: ${{ github.token }}
+          path: r03-pair
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: pinned-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Pilot-Unsigned
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: pinned-previous
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare exact previous Pilot and exact R03 pair with fixture-only replacement
+        run: |
+          bash security/nexa-owner-qa313/prepare-prior.sh 312
+          bash security/nexa-owner-qa313-baseline312/prepare-pair.sh
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual predecessor312 baseline only, no candidate installation
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          script: |
+            python3 security/nexa-pro312/runner-readiness.py --api ${{ matrix.api }} --out transition-readiness.json
+            bash security/nexa-owner-qa313-baseline312/baseline-only.sh 312 ${{ matrix.api }}
+      - name: Preserve synthetic baseline evidence only, not full acceptance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnerQa313-Predecessor312-Baseline-API${{ matrix.api }}
+          path: |
+            transition-proof/
+            transition-readiness.json
+            prior-badging.txt
+            prior-unsigned.sha256
+          if-no-files-found: warn
