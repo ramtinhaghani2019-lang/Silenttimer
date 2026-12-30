@@ -1,0 +1,980 @@
+{
+  "AndroidManifest": {
+    "before": "93bed98ea7b03d2b461a0d712be1c88d74e2933718d7f2469cc23de95348ac7d",
+    "after": "6b359bfdbb496630f3045d3546622165afbc0fb24af8d21dc9517a67bb96d339",
+    "reverse": [
+      [
+        63,
+        64,
+        [
+          "        <activity android:name=\".ResumeUnlockActivity\" android:exported=\"false\" />\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "PilotTransfer": {
+    "before": "87221ecb317205b0699f92f15b8ec8f0ead61339fad7ad72589870cd122b1261",
+    "after": "8c93539051a2a5566a1814a1da2eab77896e9789f0e01f3c3c64e820292cb77a",
+    "reverse": [
+      [
+        68,
+        78,
+        [
+          "                Object receiptBefore=current.get(ReceiptLotCodec.KEY),receiptFile=section.opt(ReceiptLotCodec.KEY),receiptAfter=next.get(ReceiptLotCodec.KEY);\n",
+          "                message.append(\"خریدهای مطابق رسید: فعلی \").append(receiptCount(receiptBefore))\n",
+          "                    .append(\"، فایل \").append(section.has(ReceiptLotCodec.KEY)?String.valueOf(receiptCount(receiptFile)):\"ندارد\")\n",
+          "                    .append(\"، پس از بازیابی \").append(receiptCount(receiptAfter)).append(\". حذف سابقه یا تغییر خرید قبلی پذیرفته نمی‌شود.\\n\");\n",
+          "                message.append(\"فروش‌های مطابق رسید: فعلی \").append(receiptSaleCount(receiptBefore))\n",
+          "                    .append(\"، فایل \").append(section.has(ReceiptLotCodec.KEY)?String.valueOf(receiptSaleCount(receiptFile)):\"ندارد\")\n",
+          "                    .append(\"، پس از بازیابی \").append(receiptSaleCount(receiptAfter)).append(\".\\n\");\n",
+          "                message.append(\"ثبت‌های ارزش دستی: فعلی \").append(receiptMarkCount(receiptBefore))\n",
+          "                    .append(\"، فایل \").append(section.has(ReceiptLotCodec.KEY)?String.valueOf(receiptMarkCount(receiptFile)):\"ندارد\")\n",
+          "                    .append(\"، پس از بازیابی \").append(receiptMarkCount(receiptAfter)).append(\".\\n\");\n"
+        ],
+        []
+      ],
+      [
+        108,
+        109,
+        [
+          "            .append(\"\\n\\nداده‌های عمومی مقصد جایگزین می‌شوند (به‌جز آرشیو تاریخی دارو و سوابق خرید و فروش مطابق رسید که با قواعد حفظ تاریخچه بررسی می‌شوند). اگر اطلاعاتی داری، ابتدا از آن پشتیبان بگیر. فقط اطلاعات همین برنامه تغییر می‌کند. صندوق امن، تصاویر، رمز ورود و تنظیمات بازیابی منتقل نمی‌شوند.\").toString();\n"
+        ],
+        [
+          "            .append(\"\\n\\nداده‌های عمومی مقصد جایگزین می‌شوند (به‌جز آرشیو تاریخی دارو که فقط ادغام می‌شود). اگر اطلاعاتی داری، ابتدا از آن پشتیبان بگیر. فقط اطلاعات همین برنامه تغییر می‌کند. صندوق امن، تصاویر، رمز ورود و تنظیمات بازیابی منتقل نمی‌شوند.\").toString();\n"
+        ]
+      ],
+      [
+        121,
+        134,
+        [
+          "    }\n",
+          "    private static int receiptCount(Object raw){\n",
+          "        return raw==null?0:ReceiptLotCodec.decode(ReceiptLotCodec.validate(raw)).size();\n",
+          "    }\n",
+          "    private static int receiptSaleCount(Object raw){\n",
+          "        if(raw==null)return 0;int n=0;\n",
+          "        for(ReceiptLotCodec.Entry e:ReceiptLotCodec.decode(ReceiptLotCodec.validate(raw)))n+=e.lot.events.size();\n",
+          "        return n;\n",
+          "    }\n",
+          "    private static int receiptMarkCount(Object raw){\n",
+          "        if(raw==null)return 0;int n=0;\n",
+          "        for(ReceiptLotCodec.Entry e:ReceiptLotCodec.decode(ReceiptLotCodec.validate(raw)))n+=e.marks.size();\n",
+          "        return n;\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "MedicineActivity": {
+    "before": "1e2e434e4444e657d97c7ff8759c0687bafbb68948461a1a16458cfe2017041e",
+    "after": "2bd0b34f17c7cddee548521ae6871b7005fa7997d064f03d0f306dbb27c2edb1",
+    "reverse": [
+      [
+        113,
+        114,
+        [
+          "        NexaQaCapturePolicy.protect(dialog.getWindow());dialog.show();\n"
+        ],
+        [
+          "        dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);dialog.show();\n"
+        ]
+      ]
+    ]
+  },
+  "SecurityGate": {
+    "before": "aad80f066107512a7456d6e4e67d6b93af06baf1b72e50021ee6cb8fb825a20a",
+    "after": "dd800ddb2f79eead63be481154d3d260646f4257c741052e73f980879240321f",
+    "reverse": [
+      [
+        15,
+        17,
+        [
+          "    static long expiredToken(){return session.expiredToken(SystemClock.elapsedRealtime());}\n",
+          "    static long invalidation(){return session.invalidation();}\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "VoiceQuickAddActivity": {
+    "before": "665abe52e64135643b7eecb6a0e5a3f9810a921ebbf25a3890aae0b4b92d9f2a",
+    "after": "6dc2b39f3d33bc1a5496744dd84cff5b75aca34b1a1a4cf04d0ec204d062e607",
+    "reverse": [
+      [
+        25,
+        26,
+        [
+          "        NexaQaCapturePolicy.protect(getWindow());\n"
+        ],
+        [
+          "        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ]
+    ]
+  },
+  "AppearanceActivity": {
+    "before": "50c91893c7c5916b5276a2166dfaf876f088a77cd4b60f8cde54660fbbf30fe9",
+    "after": "30da3ed4fc0f513af58678996996b52c3d4c7210443e4b882001dab934c78942",
+    "reverse": [
+      [
+        37,
+        38,
+        [
+          "        NexaQaCapturePolicy.protect(getWindow());\n"
+        ],
+        [
+          "        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ],
+      [
+        144,
+        145,
+        [
+          "        NexaQaCapturePolicy.protect(d.getWindow());d.show();\n"
+        ],
+        [
+          "        d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);d.show();\n"
+        ]
+      ],
+      [
+        174,
+        175,
+        [
+          "        NexaQaCapturePolicy.protect(d.getWindow());d.show();\n"
+        ],
+        [
+          "        d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);d.show();\n"
+        ]
+      ]
+    ]
+  },
+  "ReceiptReview": {
+    "before": "b61a61a405319681edee15215c354b929ecc96a925396ffd2b033137fa1a4eb6",
+    "after": "d65855bbaee643a02a03d35c46911ba71071dd825784ff44800c7d4c885850f5",
+    "reverse": [
+      [
+        28,
+        37,
+        [
+          "    }\n",
+          "    private static String exactNumber(String input,int field){\n",
+          "        if(input.trim().isEmpty())return \"\";\n",
+          "        try{\n",
+          "            String s=ReceiptLotMath.asciiDigits(input.trim());\n",
+          "            if(field==1)return ReceiptLotMath.quantityText(ReceiptLotMath.units(s));\n",
+          "            if(field==2)return ReceiptLotMath.nominal(s);\n",
+          "            return ReceiptLotMath.rials(s,field==0).toString();\n",
+          "        }catch(RuntimeException invalid){return null;}\n"
+        ],
+        []
+      ],
+      [
+        72,
+        76,
+        [
+          "        final boolean exact;\n",
+          "        Fields(Context c,AssetReceiptParser.Result trusted,String caution,String detail){this(c,trusted,caution,detail,false);}\n",
+          "        Fields(Context c,AssetReceiptParser.Result trusted,String caution,String detail,boolean exact){\n",
+          "            super(c);this.exact=exact;setOrientation(VERTICAL);setLayoutDirection(LAYOUT_DIRECTION_RTL);\n"
+        ],
+        [
+          "        Fields(Context c,AssetReceiptParser.Result trusted,String caution,String detail){\n",
+          "            super(c);setOrientation(VERTICAL);setLayoutDirection(LAYOUT_DIRECTION_RTL);\n"
+        ]
+      ],
+      [
+        78,
+        79,
+        [
+          "            String[] labels={exact?\"مبلغ درج‌شده در رسید (ریال)\":\"مبلغ پرداختی (ریال)\",\"مقدار خالص\",\"قیمت هر واحد (ریال)\",\"کارمزد (ریال)\"};\n"
+        ],
+        [
+          "            String[] labels={\"مبلغ پرداختی (ریال)\",\"مقدار خالص\",\"قیمت هر واحد (ریال)\",\"کارمزد (ریال)\"};\n"
+        ]
+      ],
+      [
+        117,
+        118,
+        [
+          "            addView(line(c,exact?\"هیچ مبلغی از ضرب مقدار و نرخ ساخته نمی‌شود. همهٔ اعداد را از تصویر بررسی یا اصلاح کنید. در فرم بعد مشخص کنید مبلغ درج‌شده بدون کارمزد است یا شامل کارمزد؛ هنوز چیزی ذخیره نمی‌شود.\":\"انتخاب تاریخ و کد رسید اختیاری است؛ تاریخ تأییدنشده باید در فرم خرید دستی تعیین شود. مبنای ثبت مقدار خالص است. برای محاسبه از مبلغ، مقدار خالص را خالی بگذار. انتقال، جایگزین پیش‌نویس فعلی می‌شود؛ هنوز خرید ثبت نمی‌شود.\",UiKit.MUTED));\n"
+        ],
+        [
+          "            addView(line(c,\"انتخاب تاریخ و کد رسید اختیاری است؛ تاریخ تأییدنشده باید در فرم خرید دستی تعیین شود. مبنای ثبت مقدار خالص است. برای محاسبه از مبلغ، مقدار خالص را خالی بگذار. انتقال، جایگزین پیش‌نویس فعلی می‌شود؛ هنوز خرید ثبت نمی‌شود.\",UiKit.MUTED));\n"
+        ]
+      ],
+      [
+        125,
+        126,
+        [
+          "                v[i]=exact?exactNumber(inputs[i].getText().toString(),i):number(inputs[i].getText().toString(),i);\n"
+        ],
+        [
+          "                v[i]=number(inputs[i].getText().toString(),i);\n"
+        ]
+      ],
+      [
+        128,
+        129,
+        [
+          "            if(!exact&&!v[0].isEmpty()&&!v[3].isEmpty()&&new BigDecimal(v[0]).compareTo(new BigDecimal(v[3]))<=0){\n"
+        ],
+        [
+          "            if(!v[0].isEmpty()&&!v[3].isEmpty()&&new BigDecimal(v[0]).compareTo(new BigDecimal(v[3]))<=0){\n"
+        ]
+      ],
+      [
+        131,
+        132,
+        [
+          "            if(!exact&&mismatch(v)){\n"
+        ],
+        [
+          "            if(mismatch(v)){\n"
+        ]
+      ],
+      [
+        140,
+        144,
+        [
+          "        return open(a,bitmap,trusted,caution,detail,false,submit);\n",
+          "    }\n",
+          "    static Dialog open(Activity a,Bitmap bitmap,AssetReceiptParser.Result trusted,String caution,String detail,\n",
+          "            boolean exact, Consumer<AssetReceiptParser.Result> submit){\n"
+        ],
+        []
+      ],
+      [
+        146,
+        147,
+        [
+          "        NexaQaCapturePolicy.protect(window);\n"
+        ],
+        [
+          "        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ],
+      [
+        161,
+        162,
+        [
+          "        Fields fields=new Fields(a,trusted,caution,detail,exact);\n"
+        ],
+        [
+          "        Fields fields=new Fields(a,trusted,caution,detail);\n"
+        ]
+      ]
+    ]
+  },
+  "BackupComparison": {
+    "before": "549c613b0258f779abdf940fc525de98907e13154c32eb20f374e70bbad8ffed",
+    "after": "8cf8874adbb7f7f477cdf71b7d0b177c7c1503d05e72c89d03988edd2ff1dde1",
+    "reverse": [
+      [
+        97,
+        98,
+        [
+          "        for(String k:new String[]{\"history\",\"iran_market_history\",PersonalFinanceStore.KEY,MedicineHistoryArchive.KEY,ReceiptLotCodec.KEY})\n"
+        ],
+        [
+          "        for(String k:new String[]{\"history\",\"iran_market_history\",PersonalFinanceStore.KEY,MedicineHistoryArchive.KEY})\n"
+        ]
+      ],
+      [
+        106,
+        127,
+        [
+          "        Object localReceipts=current.get(ReceiptLotCodec.KEY);\n",
+          "        Object fileReceipts=nexa.has(ReceiptLotCodec.KEY)?nexa.get(ReceiptLotCodec.KEY):null;\n",
+          "        try{\n",
+          "            List<String> fileKeys=new ArrayList<>();\n",
+          "            for(Iterator<String> it=nexa.keys();it.hasNext();)fileKeys.add(it.next());\n",
+          "            ReceiptLotCodec.knownKeys(fileKeys);\n",
+          "            List<ReceiptLotCodec.Entry> existingReceipts=ReceiptLotCodec.decode(localReceipts==null?ReceiptLotCodec.EMPTY:ReceiptLotCodec.validate(localReceipts));\n",
+          "            List<ReceiptLotCodec.Entry> incomingReceipts=ReceiptLotCodec.decode(nexa.has(ReceiptLotCodec.KEY)?ReceiptLotCodec.validate(fileReceipts):ReceiptLotCodec.EMPTY);\n",
+          "            int localReceiptSales=0,fileReceiptSales=0,localMarks=0,fileMarks=0;\n",
+          "            for(ReceiptLotCodec.Entry e:existingReceipts){localReceiptSales+=e.lot.events.size();localMarks+=e.marks.size();}\n",
+          "            for(ReceiptLotCodec.Entry e:incomingReceipts){fileReceiptSales+=e.lot.events.size();fileMarks+=e.marks.size();}\n",
+          "            text.append(\"خریدهای مطابق رسید: فعلی \").append(existingReceipts.size()).append(\"، فایل \")\n",
+          "                .append(nexa.has(ReceiptLotCodec.KEY)?String.valueOf(incomingReceipts.size()):\"ندارد\")\n",
+          "                .append(\"؛ فروش‌ها: فعلی \").append(localReceiptSales).append(\"، فایل \")\n",
+          "                .append(nexa.has(ReceiptLotCodec.KEY)?String.valueOf(fileReceiptSales):\"ندارد\")\n",
+          "                .append(\"؛ ارزش‌های دستی: فعلی \").append(localMarks).append(\"، فایل \")\n",
+          "                .append(nexa.has(ReceiptLotCodec.KEY)?String.valueOf(fileMarks):\"ندارد\").append(\". فقط مقایسه؛ هیچ اطلاعاتی تغییر نمی‌کند.\\n\");\n",
+          "            ReceiptLotCodec.restore(localReceipts,nexa.has(ReceiptLotCodec.KEY),fileReceipts);\n",
+          "        }catch(IllegalArgumentException blocked){\n",
+          "            text.append(\"خرید و فروش مطابق رسید: فایل یا سابقه فعلی نامعتبر یا ناقص است؛ بازیابی برای حفظ سابقه پذیرفته نمی‌شود.\\n\");\n",
+          "        }\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "AssetsActivity": {
+    "before": "7a3d012dbd8962498edd15635fa9cb9a455e4b46ad227b245892587ac1fd4ba9",
+    "after": "5ba7bdb43207f4c0639ec1c1f9f9f19aa150b075b37e88642f6ad64b5bcae376",
+    "reverse": [
+      [
+        37,
+        38,
+        [
+          "    private static final int REQUEST_RECEIPT_IMAGE=8137, REQUEST_EXACT_RECEIPT_IMAGE=8139;\n"
+        ],
+        [
+          "    private static final int REQUEST_RECEIPT_IMAGE=8137;\n"
+        ]
+      ],
+      [
+        51,
+        52,
+        [
+          "    private long receiptPageGeneration=0;\n"
+        ],
+        []
+      ],
+      [
+        148,
+        150,
+        [
+          "    private void chooseReceiptImage(){chooseReceiptImage(false);}\n",
+          "    private void chooseReceiptImage(boolean exact){\n"
+        ],
+        [
+          "    private void chooseReceiptImage(){\n"
+        ]
+      ],
+      [
+        163,
+        164,
+        [
+          "        try{startActivityForResult(picker,exact?REQUEST_EXACT_RECEIPT_IMAGE:REQUEST_RECEIPT_IMAGE);}\n"
+        ],
+        [
+          "        try{startActivityForResult(picker,REQUEST_RECEIPT_IMAGE);}\n"
+        ]
+      ],
+      [
+        169,
+        170,
+        [
+          "            try{startActivityForResult(backup,exact?REQUEST_EXACT_RECEIPT_IMAGE:REQUEST_RECEIPT_IMAGE);}\n"
+        ],
+        [
+          "            try{startActivityForResult(backup,REQUEST_RECEIPT_IMAGE);}\n"
+        ]
+      ],
+      [
+        182,
+        220,
+        [
+          "        if(request==REQUEST_RECEIPT_IMAGE||request==REQUEST_EXACT_RECEIPT_IMAGE){\n",
+          "            long requested=receiptPickerToken;receiptPickerToken=0;\n",
+          "            if(resultCode==RESULT_OK&&data!=null&&data.getData()!=null&&(!NexaStore.lockEnabled(this)||SecurityGate.matches(requested))){\n",
+          "                if(request==REQUEST_EXACT_RECEIPT_IMAGE){if(\"receipts\".equals(assetPage)&&receiptFormCallback==null)readExactReceipt(data.getData());}\n",
+          "                else readReceiptFromImage(data.getData());\n",
+          "            }\n",
+          "        }\n",
+          "    }\n",
+          "    private void readExactReceipt(Uri uri){\n",
+          "        if(receiptReading||!\"receipts\".equals(assetPage)||receiptFormCallback!=null||\n",
+          "            (NexaStore.lockEnabled(this)&&!SecurityGate.isUnlocked()))return;\n",
+          "        final long token=SecurityGate.token();final long pageGeneration=receiptPageGeneration;\n",
+          "        final java.util.function.BooleanSupplier active=()->receiptForeground&&!isFinishing()&&!isDestroyed()\n",
+          "            &&\"receipts\".equals(assetPage)&&receiptPageGeneration==pageGeneration&&receiptFormCallback==null\n",
+          "            &&(!NexaStore.lockEnabled(this)||SecurityGate.matches(token));\n",
+          "        receiptReading=true;\n",
+          "        Toast.makeText(this,\"در حال خواندن رسید…\",Toast.LENGTH_SHORT).show();\n",
+          "        AssetReceiptOcr.readForReview(this,uri,\"\",(receipt,error,preview)->{\n",
+          "            receiptReading=false;if(!active.getAsBoolean())return;\n",
+          "            if(preview==null){Toast.makeText(this,\"تصویر در دسترس نیست؛ دستی ثبت کنید.\",Toast.LENGTH_LONG).show();return;}\n",
+          "            ReceiptLotScan.Suggestion suggested=ReceiptLotScan.suggest(receipt==null?\"\":receipt.rawText);\n",
+          "            if((receipt!=null&&receipt.isSale)||suggested.sale){\n",
+          "                Toast.makeText(this,\"رسید فروش را از تاریخچه همان خرید ثبت کنید؛ این مسیر مخصوص خرید است.\",Toast.LENGTH_LONG).show();return;\n",
+          "            }\n",
+          "            AssetReceiptParser.Result candidate=new AssetReceiptParser.Result();\n",
+          "            candidate.assetType=suggested.group;\n",
+          "            candidate.amountRial=suggested.amount;candidate.netQuantity=suggested.quantity;\n",
+          "            candidate.unitPriceRial=suggested.rate;candidate.cashFeeRial=suggested.fee;\n",
+          "            if(receipt!=null){\n",
+          "                candidate.hasDate=receipt.hasDate;candidate.jalaliYear=receipt.jalaliYear;\n",
+          "                candidate.jalaliMonth=receipt.jalaliMonth;candidate.jalaliDay=receipt.jalaliDay;\n",
+          "                candidate.hour=receipt.hour;candidate.minute=receipt.minute;candidate.tracking=receipt.tracking;\n",
+          "            }\n",
+          "            receiptReview=ReceiptReview.open(this,preview,candidate,\"اعداد پیشنهادی اسکن قطعی نیستند.\",\n",
+          "                \"مبلغ رسید مستقل است؛ مبلغ و واحد پول را با تصویر مطابقت دهید. اگر اعداد خوانده نشده‌اند دستی وارد کنید.\",true,reviewed->{\n",
+          "                    receiptReview=null;if(active.getAsBoolean()&&receiptLotUi!=null)receiptLotUi.scannedPurchase(reviewed);\n",
+          "                });\n",
+          "        });\n"
+        ],
+        [
+          "        if(request==REQUEST_RECEIPT_IMAGE){long requested=receiptPickerToken;receiptPickerToken=0;if(resultCode==RESULT_OK&&data!=null&&data.getData()!=null&&(!NexaStore.lockEnabled(this)||SecurityGate.matches(requested)))readReceiptFromImage(data.getData());}\n"
+        ]
+      ],
+      [
+        271,
+        272,
+        [
+          "                    NexaQaCapturePolicy.protect(confirm.getWindow());\n"
+        ],
+        [
+          "                    confirm.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ],
+      [
+        320,
+        321,
+        [
+          "        hero.addView(UiKit.muted(this,\"ارزش روز خریدهای واحدی قبلی (بدون خرید مطابق رسید و صندوق مبلغی)\"),UiKit.matchWrap(this,0,5));\n"
+        ],
+        [
+          "        hero.addView(UiKit.muted(this,\"ارزش روز دارایی‌های واحدی (بدون صندوق مبلغی)\"),UiKit.matchWrap(this,0,5));\n"
+        ]
+      ],
+      [
+        500,
+        501,
+        [
+          "        receiptShortcut(home,\"ثبت و سوابق خرید مطابق رسید\");\n"
+        ],
+        []
+      ],
+      [
+        509,
+        510,
+        [
+          "        receiptShortcut(holdings,\"خریدهای مطابق رسید (مبلغ و مقدار دقیق)\");\n"
+        ],
+        []
+      ],
+      [
+        519,
+        520,
+        [
+          "        historyPage.addView(UiKit.muted(this,\"این سوابق مربوط به خریدهای واحدی قبلی است؛ سوابق رسیدها جداست.\"),UiKit.matchWrap(this,0,7));\n"
+        ],
+        [
+          "        historyPage.addView(UiKit.muted(this,\"این سوابق مربوط به دارایی‌های واحدی است.\"),UiKit.matchWrap(this,0,7));\n"
+        ]
+      ],
+      [
+        523,
+        524,
+        [
+          "        receiptShortcut(historyPage,\"سوابق دقیق خرید و فروش رسیدها\");\n"
+        ],
+        []
+      ],
+      [
+        533,
+        534,
+        [
+          "        reports.addView(UiKit.muted(this,\"این گزارش مربوط به خریدهای واحدی قبلی است؛ خرید مطابق رسید و صندوق مبلغی جداست.\"),UiKit.matchWrap(this,0,7));\n"
+        ],
+        [
+          "        reports.addView(UiKit.muted(this,\"این گزارش مربوط به دارایی‌های واحدی است؛ گزارش صندوق‌های مبلغی جداست.\"),UiKit.matchWrap(this,0,7));\n"
+        ]
+      ],
+      [
+        537,
+        538,
+        [
+          "        receiptShortcut(reports,\"گزارش خریدهای مطابق رسید (جداگانه)\");\n"
+        ],
+        []
+      ],
+      [
+        541,
+        542,
+        [
+          "        receiptLotUi=new ReceiptLotUi(this,page(\"receipts\"),this::assetTypeValues,()->chooseReceiptImage(true));\n"
+        ],
+        []
+      ],
+      [
+        639,
+        659,
+        [
+          "    ResumeRoutePolicy.Route captureExpiredRoute(){\n",
+          "        ResumeRoutePolicy.AssetTab t;\n",
+          "        switch(assetPage){\n",
+          "            case \"holdings\":t=ResumeRoutePolicy.AssetTab.HOLDINGS;break;\n",
+          "            case \"history\":t=ResumeRoutePolicy.AssetTab.HISTORY;break;\n",
+          "            case \"reports\":t=ResumeRoutePolicy.AssetTab.REPORTS;break;\n",
+          "            case \"settings\":t=ResumeRoutePolicy.AssetTab.SETTINGS;break;\n",
+          "            case \"funds\":t=ResumeRoutePolicy.AssetTab.CASH_FUNDS;break;\n",
+          "            case \"receipts\":t=ResumeRoutePolicy.AssetTab.RECEIPTS;break;\n",
+          "            case \"market\":t=ResumeRoutePolicy.AssetTab.MARKET;break;\n",
+          "            default:t=ResumeRoutePolicy.AssetTab.OVERVIEW;\n",
+          "        }\n",
+          "        return ResumeRoutePolicy.Route.assets(t,assetsScroll==null?0:Math.max(0,assetsScroll.getScrollY()));\n",
+          "    }\n",
+          "    void applyExpiredRoute(ResumeRoutePolicy.Route route,long token){\n",
+          "        if(!assetsUiReady||!SecurityGate.matches(token)||route.page!=ResumeRoutePolicy.Page.ASSETS)return;\n",
+          "        String tab=route.tab==ResumeRoutePolicy.AssetTab.CASH_FUNDS?\"funds\":route.tab.name().toLowerCase(java.util.Locale.ROOT);\n",
+          "        openAssetsPage(tab);\n",
+          "        if(assetsScroll!=null)assetsScroll.post(()->{if(!isFinishing()&&SecurityGate.matches(token)&&tab.equals(assetPage))assetsScroll.scrollTo(0,route.scroll);});\n",
+          "    }\n"
+        ],
+        []
+      ],
+      [
+        660,
+        664,
+        [
+          "    private ReceiptLotUi receiptLotUi;\n",
+          "    private void receiptShortcut(LinearLayout panel,String label){\n",
+          "        Button btn=UiKit.secondaryButton(this,label);btn.setOnClickListener(v->openAssetsPage(\"receipts\"));panel.addView(btn,UiKit.matchWrap(this,0,8));\n",
+          "    }\n"
+        ],
+        []
+      ],
+      [
+        667,
+        668,
+        [
+          "        receiptPageGeneration++;assetPage=destination;\n"
+        ],
+        [
+          "        assetPage=destination;\n"
+        ]
+      ],
+      [
+        672,
+        673,
+        [
+          "            \"receipts\".equals(destination)?\"ثبت مطابق رسید\":\n"
+        ],
+        []
+      ],
+      [
+        680,
+        681,
+        [
+          "        if(\"receipts\".equals(destination)&&receiptLotUi!=null)receiptLotUi.render();\n"
+        ],
+        []
+      ],
+      [
+        754,
+        755,
+        [
+          "            if(assetsUiReady&&NexaApplication.resumeExpiredPage(this))return;\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "NexaStore": {
+    "before": "a0f806e90b7a92f7255e1d8b1e571ee9451813bb4bd57116aace032f0de16cde",
+    "after": "2ce25340e3d3b745b20a9560a44ed05b230b79f5aa4194aa659b4a43f5e75781",
+    "reverse": [
+      [
+        914,
+        926,
+        [
+          "    static synchronized String receiptLotsRaw(Context c){\n",
+          "        return p(c).getString(ReceiptLotCodec.KEY,null);\n",
+          "    }\n",
+          "    static synchronized boolean replaceReceiptLots(Context c,String expected,String replacement,long token){\n",
+          "        try{\n",
+          "            if(lockEnabled(c)&&!SecurityGate.matches(token))return false;\n",
+          "            String before=receiptLotsRaw(c);\n",
+          "            if(!java.util.Objects.equals(expected,before))return false;\n",
+          "            String safe=ReceiptLotCodec.preserve(before,replacement);\n",
+          "            return commitChanges(p(c),java.util.Collections.singletonMap(ReceiptLotCodec.KEY,safe));\n",
+          "        }catch(Exception invalid){return false;}\n",
+          "    }\n"
+        ],
+        []
+      ],
+      [
+        933,
+        935,
+        [
+          "            ReceiptLotCodec.knownKeys(safe.keySet());\n",
+          "            safe.put(ReceiptLotCodec.KEY,ReceiptLotCodec.validate(safe.containsKey(ReceiptLotCodec.KEY)?safe.get(ReceiptLotCodec.KEY):ReceiptLotCodec.EMPTY));\n"
+        ],
+        []
+      ],
+      [
+        1025,
+        1031,
+        [
+          "            // Exact receipt lots and their event prefixes are immutable during restore.\n",
+          "            ReceiptLotCodec.knownKeys(snapshot.keySet());\n",
+          "            ReceiptLotCodec.knownKeys(decoded.keySet());\n",
+          "            if(decoded.containsKey(ReceiptLotCodec.KEY)||snapshot.containsKey(ReceiptLotCodec.KEY))\n",
+          "                decoded.put(ReceiptLotCodec.KEY,ReceiptLotCodec.restore(snapshot.get(ReceiptLotCodec.KEY),\n",
+          "                    decoded.containsKey(ReceiptLotCodec.KEY),decoded.get(ReceiptLotCodec.KEY)));\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "NexaApplication": {
+    "before": "0580ee7a41e908bd8e00fb219dd1db1de5d0deeadd0ede6dcd24749ac7c44548",
+    "after": "290946b4715fff9b39ec126fd7d19907f9b679cc5c5a8b497e867a3e99ce327c",
+    "reverse": [
+      [
+        25,
+        26,
+        [
+          "        if(authorizedSessions.containsKey(a)&&needsSession(a)&&!SecurityGate.isUnlocked())a.getWindow().getDecorView().setVisibility(android.view.View.INVISIBLE);\n"
+        ],
+        []
+      ],
+      [
+        33,
+        34,
+        [
+          "        NexaQaCapturePolicy.protectRecentsForQa(a);\n"
+        ],
+        []
+      ],
+      [
+        39,
+        40,
+        [
+          "            NexaQaCapturePolicy.protect(a.getWindow());\n"
+        ],
+        [
+          "            a.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ],
+      [
+        41,
+        42,
+        [
+          "    private final java.util.WeakHashMap<Activity,Long> authorizedSessions=new java.util.WeakHashMap<>();\n"
+        ],
+        []
+      ],
+      [
+        60,
+        62,
+        [
+          "            // Home has its own authentication round trip. Eligible expired ordinary pages\n",
+          "            // are retired and recreated only after normal successful authentication.\n"
+        ],
+        [
+          "            // Home can perform its own authentication round trip; keep every other\n",
+          "            // private screen fail-closed exactly as before.\n"
+        ]
+      ],
+      [
+        63,
+        64,
+        [
+          "            else if(!resumeExpired(a))a.finish();\n"
+        ],
+        [
+          "            else a.finish();\n"
+        ]
+      ],
+      [
+        70,
+        83,
+        [
+          "    static boolean resumeExpiredPage(Activity a){\n",
+          "        return a.getApplication() instanceof NexaApplication&&((NexaApplication)a.getApplication()).resumeExpired(a);\n",
+          "    }\n",
+          "    private boolean resumeExpired(Activity a){\n",
+          "        Long previous=authorizedSessions.get(a);\n",
+          "        if(resumed.size()>1||previous==null||previous==0L||SecurityGate.expiredToken()!=previous||!NexaStore.lockEnabled(a))return false;\n",
+          "        return NexaResumeCoordinator.begin(a,previous);\n",
+          "    }\n",
+          "    @Override public void onActivityResumed(Activity a){\n",
+          "        resumed.add(a);\n",
+          "        long current=SecurityGate.token();\n",
+          "        if(current!=0L&&needsSession(a)){authorizedSessions.put(a,current);NexaResumeCoordinator.apply(a,current);}\n",
+          "        enforce(a);main.removeCallbacks(securityTick);main.postDelayed(securityTick,250L);}\n"
+        ],
+        [
+          "    @Override public void onActivityResumed(Activity a){resumed.add(a);enforce(a);main.removeCallbacks(securityTick);main.postDelayed(securityTick,250L);}\n"
+        ]
+      ],
+      [
+        85,
+        86,
+        [
+          "    @Override public void onActivityDestroyed(Activity a){resumed.remove(a);authorizedSessions.remove(a);}\n"
+        ],
+        [
+          "    @Override public void onActivityDestroyed(Activity a){resumed.remove(a);}\n"
+        ]
+      ]
+    ]
+  },
+  "PortableBackupSchema": {
+    "before": "e037f9e38babe40ad2860c1026426f282ce9751f347d39a4dd93a9c1caa141b1",
+    "after": "ab68c4535284e70283c8e29a20ce6a86b8fce90ea271c9247e825b5301ed58be",
+    "reverse": [
+      [
+        39,
+        43,
+        [
+          "            if(key.startsWith(\"receipt_unit_lots_\")){\n",
+          "                if(!ReceiptLotCodec.KEY.equals(key))throw new IllegalArgumentException(\"Unknown receipt lot schema\");\n",
+          "                return ReceiptLotCodec.validate(value);\n",
+          "            }\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "AccountSetupActivity": {
+    "before": "2b8d3606e602be106edea39b01e091f378cf3acce11428326735256281ef4871",
+    "after": "8973a3e871dec8686ff16d670e366e1c8e23528248c5ca0e05ec73711e4e723d",
+    "reverse": [
+      [
+        21,
+        22,
+        [
+          "    @Override protected void onCreate(Bundle b){super.onCreate(b);R03OrbitLoginUi.applyWindow(this);NexaQaCapturePolicy.protect(getWindow());if(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()){finish();return;}build();}\n"
+        ],
+        [
+          "    @Override protected void onCreate(Bundle b){super.onCreate(b);R03OrbitLoginUi.applyWindow(this);getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);if(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()){finish();return;}build();}\n"
+        ]
+      ]
+    ]
+  },
+  "PersianDatePickerHelper": {
+    "before": "8fe16cc32bba2a8959c8956fb233cf97c39bb63d09e6771f73a2048dc219c1c2",
+    "after": "9407d702759426c523ae41a4e176a5f87cb41670ec47810fa8813ef1f3500c3a",
+    "reverse": [
+      [
+        67,
+        75,
+        [
+          "        pickDateTimeInternal(a,current,title,cb,false);\n",
+          "    }\n",
+          "\n",
+          "    static void pickFinancialDateTime(Activity a,long current,String title,Callback cb){\n",
+          "        pickDateTimeInternal(a,current,title,cb,true);\n",
+          "    }\n",
+          "\n",
+          "    private static void pickDateTimeInternal(Activity a,long current,String title,Callback cb,boolean preserveMinute){\n"
+        ],
+        []
+      ],
+      [
+        80,
+        81,
+        [
+          "        final FinancialDateMinutePolicy exact=new FinancialDateMinutePolicy(current,j[0],j[1],j[2],hm[0],hm[1]);\n"
+        ],
+        []
+      ],
+      [
+        102,
+        103,
+        [
+          "        dialog.setOnShowListener(x->{dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(R03PlannerUi.plannerTone(a,UiKit.TEAL));dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(R03PlannerUi.plannerTone(a,UiKit.MUTED));dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{refresh.run();cb.onPicked(preserveMinute?exact.resolve(year.getValue(),month.getValue(),day.getValue(),hm[0],hm[1]):selected[0]);dialog.dismiss();});});\n"
+        ],
+        [
+          "        dialog.setOnShowListener(x->{dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(R03PlannerUi.plannerTone(a,UiKit.TEAL));dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(R03PlannerUi.plannerTone(a,UiKit.MUTED));dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{refresh.run();cb.onPicked(selected[0]);dialog.dismiss();});});\n"
+        ]
+      ]
+    ]
+  },
+  "SearchActivity": {
+    "before": "09090ecbfda6addb1c423570f475f7a038f7d1807d6cd87bc6469dc3b8e1a767",
+    "after": "ea91a023ff394158c0214b44f4e1412afa26998c9e819ed8e12fe2dbf51b2788",
+    "reverse": [
+      [
+        158,
+        159,
+        [
+          "        if(!authorized()){getWindow().getDecorView().setVisibility(View.INVISIBLE);if(!NexaApplication.resumeExpiredPage(this))finish();return;}\n"
+        ],
+        [
+          "        if(!authorized()){finish();return;}\n"
+        ]
+      ]
+    ]
+  },
+  "SecurityActivity": {
+    "before": "43cbb132d4d58a0d0402c39860e5ef3130fc8001577c7c79d0149a1c9956bc77",
+    "after": "1272d0d8b9daba1f57932012a291110f65166243fff47ccf66a63106d2cfcc3d",
+    "reverse": [
+      [
+        24,
+        25,
+        [
+          "    @Override protected void onCreate(Bundle b){super.onCreate(b);UiKit.applyWindow(this);NexaQaCapturePolicy.protect(getWindow());if(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()){finish();return;}build();}\n"
+        ],
+        [
+          "    @Override protected void onCreate(Bundle b){super.onCreate(b);UiKit.applyWindow(this);getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);if(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()){finish();return;}build();}\n"
+        ]
+      ]
+    ]
+  },
+  "HomeScheduleEditor": {
+    "before": "daacdbe15ddd9e23ab0d9600f9a16ea4a51a6b187b794e34d27ca35ed9cb3d08",
+    "after": "39fc04440050e768a0dcc151690a0e0ac6f572e724fcde5124adbc471534c339",
+    "reverse": [
+      [
+        88,
+        89,
+        [
+          "        if(skipUnchanged)NexaQaCapturePolicy.protect(d.getWindow());\n"
+        ],
+        [
+          "        if(skipUnchanged)d.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ]
+    ]
+  },
+  "PersonalFinanceActivity": {
+    "before": "9056a6780742fcb4a4fcbd1fa857d48d40ad602df767b3c3bdc3fff3b563f7b5",
+    "after": "6bc5ace2fe4eda419580a2219a4f755df1449398a8e3a93c6fca324bc991157c",
+    "reverse": [
+      [
+        29,
+        30,
+        [
+          "    @Override public void onCreate(Bundle b){super.onCreate(b);NexaQaCapturePolicy.protect(getWindow());if(b!=null){managementOpen=b.getBoolean(\"finance_management_open\",false);monthAt=b.getLong(\"monthAt\",monthAt);pendingExportMonth=b.getString(\"financeExportMonth\");pendingExportFormat=b.getInt(\"financeExportFormat\");pendingExportToken=b.getLong(\"financeExportToken\");}UiKit.applyWindow(this);R03HomeUi.applyWindow(this);render();if(b==null&&getIntent().getBooleanExtra(\"quick_add\",false)&&book!=null)transaction(null);}\n"
+        ],
+        [
+          "    @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);if(b!=null){managementOpen=b.getBoolean(\"finance_management_open\",false);monthAt=b.getLong(\"monthAt\",monthAt);pendingExportMonth=b.getString(\"financeExportMonth\");pendingExportFormat=b.getInt(\"financeExportFormat\");pendingExportToken=b.getLong(\"financeExportToken\");}UiKit.applyWindow(this);R03HomeUi.applyWindow(this);render();if(b==null&&getIntent().getBooleanExtra(\"quick_add\",false)&&book!=null)transaction(null);}\n"
+        ]
+      ]
+    ]
+  },
+  "SessionState": {
+    "before": "539ab95ae770af413c091c30cf4a78ac8b4471b015191623bb14a48d5d71e7d8",
+    "after": "f4c012b2be198b55d2b2b4575ee345ad3d5847327c6033ec8c55c42e7c0d0cac",
+    "reverse": [
+      [
+        3,
+        4,
+        [
+          "    private long deadline, generation, expiredGeneration, invalidation;\n"
+        ],
+        [
+          "    private long deadline, generation;\n"
+        ]
+      ],
+      [
+        5,
+        10,
+        [
+          "    synchronized void unlock(long now,long duration){generation++;if(generation==0)generation++;deadline=now+duration;unlocked=true;expiredGeneration=0;}\n",
+          "    synchronized void lock(){unlocked=false;deadline=0;expiredGeneration=0;invalidation++;}\n",
+          "    synchronized long token(long now){if(unlocked&&now>=deadline){unlocked=false;deadline=0;expiredGeneration=generation;}return unlocked?generation:0;}\n",
+          "    synchronized long expiredToken(long now){token(now);return expiredGeneration;}\n",
+          "    synchronized long invalidation(){return invalidation;}\n"
+        ],
+        [
+          "    synchronized void unlock(long now,long duration){generation++;if(generation==0)generation++;deadline=now+duration;unlocked=true;}\n",
+          "    synchronized void lock(){unlocked=false;deadline=0;}\n",
+          "    synchronized long token(long now){if(unlocked&&now>=deadline)lock();return unlocked?generation:0;}\n"
+        ]
+      ]
+    ]
+  },
+  "UnlockActivity": {
+    "before": "3de23b5ea93e22371cb12d5dd563fb4fa264b030961e106f2f5466d504061f25",
+    "after": "26004a3fe32030105b0bc1d733681597e17c373b577248f4b25c1d5afaa2a14d",
+    "reverse": [
+      [
+        33,
+        34,
+        [
+          "        R03OrbitLoginUi.applyWindow(this);NexaQaCapturePolicy.protect(getWindow());\n"
+        ],
+        [
+          "        R03OrbitLoginUi.applyWindow(this);getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ],
+      [
+        86,
+        87,
+        [
+          "        setResult(RESULT_OK);afterAuthentication();finish();\n"
+        ],
+        [
+          "        setResult(RESULT_OK);finish();\n"
+        ]
+      ],
+      [
+        88,
+        91,
+        [
+          "\n",
+          "    /** Optional internal continuation runs only after normal successful authentication. */\n",
+          "    protected void afterAuthentication(){}\n"
+        ],
+        []
+      ]
+    ]
+  },
+  "HomeLayout": {
+    "before": "f1b8a22700f221c021fcac44ee8761d4e2aa19915e15e21841c2e024d735061a",
+    "after": "faa0b418e8040fb68b41199d7bfd46830b928c310124b52a469f06a6dfc26e1f",
+    "reverse": [
+      [
+        157,
+        158,
+        [
+          "            if(skipUnchanged)NexaQaCapturePolicy.protect(dialog.getWindow());\n"
+        ],
+        [
+          "            if(skipUnchanged)dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ]
+    ]
+  },
+  "SettingsActivity": {
+    "before": "c7f4b93d1393ed1555ca590beaed086bddd63af214419edbe3c4fb4a7e2bd258",
+    "after": "afaab6b361df75a99887f09bb147fe5587e74fd6ccb1c8fe45dc4a38a4cad99e",
+    "reverse": [
+      [
+        115,
+        116,
+        [
+          "    @Override protected void onCreate(Bundle b){super.onCreate(b);UiKit.applyWindow(this);NexaQaCapturePolicy.protect(getWindow());\n"
+        ],
+        [
+          "    @Override protected void onCreate(Bundle b){super.onCreate(b);UiKit.applyWindow(this);getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ],
+      [
+        137,
+        138,
+        [
+          "    @Override protected void onResume(){super.onResume();if(awaitingSettingsUnlock)return;if(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()){pendingVaultPassword=\"\";getWindow().getDecorView().setVisibility(View.INVISIBLE);if(!NexaApplication.resumeExpiredPage(this))finish();return;}if(appearanceDirectorySignature>=0&&appearanceDirectorySignature!=R03Appearance.signature(this)){appearanceDirectorySignature=R03Appearance.signature(this);Toast.makeText(this,\"ظاهر جدید اعمال شد؛ برای تازه شدن رنگ این فهرست، تنظیمات را دوباره باز کنید.\",Toast.LENGTH_LONG).show();}refreshStatuses();if(setupInProgress&&waitingSpecialStep!=0){int step=waitingSpecialStep;waitingSpecialStep=0;if(!stepGranted(step)){setupInProgress=false;Toast.makeText(this,\"این دسترسی تأیید نشد. از همین صفحه دوباره راه‌اندازی کامل را بزن.\",Toast.LENGTH_LONG).show();return;}handler.postDelayed(this::continueSetup,300);}}\n"
+        ],
+        [
+          "    @Override protected void onResume(){super.onResume();if(awaitingSettingsUnlock)return;if(NexaStore.pinConfigured(this)&&!SecurityGate.isUnlocked()){pendingVaultPassword=\"\";finish();return;}if(appearanceDirectorySignature>=0&&appearanceDirectorySignature!=R03Appearance.signature(this)){appearanceDirectorySignature=R03Appearance.signature(this);Toast.makeText(this,\"ظاهر جدید اعمال شد؛ برای تازه شدن رنگ این فهرست، تنظیمات را دوباره باز کنید.\",Toast.LENGTH_LONG).show();}refreshStatuses();if(setupInProgress&&waitingSpecialStep!=0){int step=waitingSpecialStep;waitingSpecialStep=0;if(!stepGranted(step)){setupInProgress=false;Toast.makeText(this,\"این دسترسی تأیید نشد. از همین صفحه دوباره راه‌اندازی کامل را بزن.\",Toast.LENGTH_LONG).show();return;}handler.postDelayed(this::continueSetup,300);}}\n"
+        ]
+      ],
+      [
+        909,
+        910,
+        [
+          "        NexaQaCapturePolicy.protect(d.getWindow());\n"
+        ],
+        [
+          "        d.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ]
+    ]
+  },
+  "VaultActivity": {
+    "before": "8127f5ce584fff0a8b012f882c20db935b14e8a7873052dfaa503c8b6e32f915",
+    "after": "12c628719b94cfd44b95185b8af52c2b3e51c4b8cb977203aa572738c9041e6e",
+    "reverse": [
+      [
+        45,
+        46,
+        [
+          "        NexaQaCapturePolicy.protect(getWindow());\n"
+        ],
+        [
+          "        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);\n"
+        ]
+      ]
+    ]
+  }
+}
