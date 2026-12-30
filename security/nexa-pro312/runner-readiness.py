@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only pre-launch gate for disposable CI emulators; never dismiss a window."""
+"""Strict CI boot/API gate and separate bounded read-only window diagnostic."""
 import argparse
 import hashlib
 import json
@@ -118,38 +118,51 @@ def query(deadline, *args):
         return ""
 
 def probe(api, out):
+    # Boot/API are the only strict environment preconditions. Their time budget
+    # cannot be consumed by unsupported optional HOME/window dump metadata.
     deadline = time.monotonic() + 45
-    last = None
-    samples = []
-    result = False
+    boot_samples = []
+    consecutive = 0
     while time.monotonic() < deadline:
         actual_api = query(deadline, "getprop", "ro.build.version.sdk").strip()
         boot = query(deadline, "getprop", "sys.boot_completed").strip()
-        home = None
-        owner = None
-        state = "not-booted-or-api-mismatch"
-        if actual_api == str(api) and boot == "1":
-            if api == 26:
-                # The existing API26 tests retain their own strict native focus gates;
-                # no dependency on API35 window dump layout is introduced.
-                state = "api26-boot-ready"
-                owner = "api26"
-            else:
-                home = resolve_home(query(deadline, "cmd", "package", "resolve-activity", "--brief", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME"))
-                owner, state = focus(query(deadline, "dumpsys", "-t", "3", "window"), home)
-        # Only record explicitly resolved launcher component; never raw dump or other window title.
-        samples.append({"elapsedMs": 45000 - max(0, int((deadline-time.monotonic())*1000)),
-                        "apiMatches": actual_api == str(api), "bootComplete": boot == "1",
-                        "state": state, "launcher": owner if owner and api != 26 else None})
-        if owner and owner == last:
-            result = True
+        matches = actual_api == str(api) and boot == "1"
+        boot_samples.append({"elapsedMs": 45000 - max(0, int((deadline-time.monotonic())*1000)),
+                             "apiMatches": actual_api == str(api), "bootComplete": boot == "1"})
+        consecutive = consecutive + 1 if matches else 0
+        if consecutive >= 2:
             break
-        last = owner
-        time.sleep(min(1.0, max(0,deadline-time.monotonic())))
-    proof = {"api": api, "ready": result, "samples": samples}
+        time.sleep(min(1.0, max(0, deadline-time.monotonic())))
+    boot_passed = consecutive >= 2
+
+    # Window ownership is a diagnostic only. Observe up to two bounded samples;
+    # unsupported layouts / overlays remain explicitly unresolved. This does
+    # not attest readiness and does not replace any in-app native focus check.
+    focus_samples = []
+    window_result = "not-run-boot-api-unproven"
+    if boot_passed and api == 26:
+        window_result = "not-requested-api26"
+    elif boot_passed:
+        window_deadline = time.monotonic() + 12
+        for attempt in range(2):
+            if time.monotonic() >= window_deadline:
+                break
+            home = resolve_home(query(window_deadline, "cmd", "package", "resolve-activity", "--brief", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME"))
+            owner, state = focus(query(window_deadline, "dumpsys", "-t", "3", "window"), home)
+            focus_samples.append({"state": state, "launcher": owner})
+            if attempt == 0:
+                time.sleep(min(1.0, max(0, window_deadline-time.monotonic())))
+        if len(focus_samples) == 2 and focus_samples[0]["launcher"] and focus_samples[0]["launcher"] == focus_samples[1]["launcher"]:
+            window_result = "launcher-observed-two-samples-not-readiness-proof"
+        else:
+            window_result = "unresolved-diagnostic-only-not-readiness-proof"
+
+    proof = {"api": api, "bootPreconditionPassed": boot_passed,
+             "bootSamples": boot_samples, "windowDiagnostic": window_result,
+             "windowSamples": focus_samples}
     Path(out).write_text(json.dumps(proof, indent=2)+"\n")
     print(json.dumps(proof))
-    assert result, "CI pre-launch readiness unproven; no tests skipped or accepted"
+    assert boot_passed, "CI boot/API precondition unproven; no tests skipped or accepted"
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

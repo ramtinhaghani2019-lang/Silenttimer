@@ -1798,7 +1798,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p receipt-resume-readiness
-          printf '%s  %s\n' 'e819cdf8ac77fbb7ffd23617b6e14aeae030210c6005cfe014fa37845272bf58' 'r04-review-checkout/security/nexa-pro312/runner-readiness.py' | sha256sum -c -
+          printf '%s  %s\n' '7af45dd3d12b205b5e59b97c4caea318ed343d04fd4483a7a89158efd16ca952' 'r04-review-checkout/security/nexa-pro312/runner-readiness.py' | sha256sum -c -
           python3 r04-review-checkout/security/nexa-pro312/runner-readiness.py --source nexa | tee receipt-resume-readiness/source.json
       - uses: actions/download-artifact@v4
         with:
