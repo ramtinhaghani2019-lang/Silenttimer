@@ -1,0 +1,136 @@
+name: Nexa 315 exact Android 15 inset diagnostic
+on:
+  push:
+    branches: [nexa/inset-diagnostic-315]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-inset:
+    name: 315 exact native inset diagnostic API35 (3 methods)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require only reviewed new diagnostic files
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = aeb305750c79e591e99026634d45cd333ef4a838
+          printf '%s  %s\n' '8af476479797ddb3670313a4d2bd02e470ec63c31e35275d84b69451a042c807' 'security/nexa-315-inset-diagnostic/publish-checksums.txt' | sha256sum -c -
+          sha256sum -c security/nexa-315-inset-diagnostic/publish-checksums.txt
+          python3 - <<'PY2'
+          from pathlib import Path
+          import subprocess
+          expected={('A','.github/workflows/nexa-315-inset-diagnostic.yml'),('A','security/nexa-315-inset-diagnostic/publish-checksums.txt')}
+          expected.update(('A',x.split('  ',1)[1]) for x in Path('security/nexa-315-inset-diagnostic/publish-checksums.txt').read_text().splitlines())
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected and len(actual)==6,actual
+          PY2
+      - name: Verify exact original source/native artifacts and failed native job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir inset-proof
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52756423971 > "$RUNNER_TEMP/full315-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52756423971/artifacts?per_page=100' > "$RUNNER_TEMP/full315-artifacts.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52756423971/jobs?per_page=100' > "$RUNNER_TEMP/full315-jobs.json"
+          python3 - <<'PY2'
+          from pathlib import Path
+          import json,os
+          p=Path(os.environ['RUNNER_TEMP']);run=json.loads((p/'full315-run.json').read_text())
+          assert run['id']==52756423971 and run['head_sha']=='aeb305750c79e591e99026634d45cd333ef4a838'
+          jobs=json.loads((p/'full315-jobs.json').read_text())['jobs']
+          expected_jobs={163285933003:'success',163286481518:'success',163287106195:'failure'}
+          for identity,status in expected_jobs.items():
+              found=[x for x in jobs if x['id']==identity]
+              assert len(found)==1 and found[0]['status']=='completed' and found[0]['conclusion']==status,(identity,status)
+          rows=json.loads((p/'full315-artifacts.json').read_text())['artifacts']
+          expected={'Nexa-FA315-Source':(18242884695,8334002,'sha256:80d0fd2f71af6892a8e25ed1166f5114d6b6d0b1b3d27f7e4e21bd3ed622770c'),'Nexa-FA315-Native':(18244210237,14413194,'sha256:51b17b495b2e3d839e2ea860b29b62e03a8a0bd9c9c91f334753744ee87e311e')}
+          for name,(identity,size,digest) in expected.items():
+              found=[x for x in rows if x['name']==name]
+              assert len(found)==1 and found[0]['id']==identity and found[0]['size_in_bytes']==size and found[0]['digest']==digest and not found[0]['expired'],name
+          Path('inset-proof/exact-inputs.json').write_text(json.dumps({'run':run['id'],'head':run['head_sha'],'artifacts':expected,'jobs':expected_jobs},indent=2))
+          PY2
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52756423971
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - name: Replay exact source and one test-only replacement
+        run: |
+          set -euo pipefail
+          test "$(find pinned-source -type f | wc -l)" -eq 1
+          python3 security/nexa-315-inset-diagnostic/apply.py pinned-source/Nexa-FA315-Source.zip nexa | tee inset-proof/exact-source.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52756423971
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Exact unchanged native payload and provenance
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' '678b6ec9fe981356397318a70b99cba855f24509eea0eca03582ab37b7b613ac' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' 'ad5669b0780626d540dfcca45d0cf7a2efe12d0eb1c259f58c091b8b7d790de8' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' 'cbd0170310f1efffb2b9d8ed816d776c6cfd158dbec12c2348e480f5b1d11080' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          printf '%s  %s\n' 'd66205bde6143b0593d954d26a83d59be04963128f313cb3fc59826728e0ea24' 'security/nexa-pro315/runner-readiness.py' | sha256sum -c -
+          python3 nexa/tools/ocr_native/verify_310_native.py nexa/ocr-native | tee inset-proof/native-verification.txt
+          python3 security/nexa-pro315/runner-readiness.py --native nexa/ocr-native | tee inset-proof/native-inventory.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Precompile exact secure-default regression and test APK before emulator
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true :app:assembleDebug :app:assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../inset-proof/badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='315' versionName='5.4.293'" ../inset-proof/badging.txt
+          if grep -F 'Nexa QA Capture' ../inset-proof/badging.txt; then exit 1;fi
+          grep -F 'NEXA_QA_CAPTURE = false' app/build/generated/source/buildConfig/debug/com/example/silenttimer/BuildConfig.java
+          sha256sum app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > ../inset-proof/precompiled.sha256
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual three read-only native geometry cases
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            python3 ../security/nexa-pro315/runner-readiness.py --api 35 --out ../inset-proof/preflight.json
+            bash ../security/nexa-315-inset-diagnostic/run-inset.sh
+      - name: Verify unchanged precompiled regression packages
+        if: always() && hashFiles('inset-proof/precompiled.sha256') != ''
+        working-directory: nexa
+        run: sha256sum -c ../inset-proof/precompiled.sha256
+      - name: Strict exact three-method XML gate, preserve actual failures
+        if: always()
+        run: python3 security/nexa-315-inset-diagnostic/verify-results.py nexa/app/build/outputs/androidTest-results/connected/debug inset-proof/xml
+      - name: Preserve metadata-only synthetic diagnostics, no APK
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nexa-315-Inset-Metadata-API35
+          path: inset-proof/
+          if-no-files-found: warn
