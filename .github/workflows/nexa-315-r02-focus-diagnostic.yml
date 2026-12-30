@@ -1,0 +1,102 @@
+name: Nexa 315 R02 isolated exact focus-window metadata diagnostic
+on:
+  push:
+    branches: [nexa/pro315-r02-focus-diagnostic]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    name: 315 R02 exact native receipt/resume API35 ${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: default
+            flags: ''
+          - mode: capture
+            flags: '-PnexaQaCapture=true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify only exact independent diagnostic additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 5722149edf581ed15ed3de23ac725f91f259722e
+          printf '%s  %s\n' '0b3c59be1953669e2e935e1c008d695727de9f8fa54aba251a6afd1b07723c5c' 'security/nexa-315-r02-focus-diagnostic/publish-checksums.txt' | sha256sum -c -
+          sha256sum -c security/nexa-315-r02-focus-diagnostic/publish-checksums.txt
+          printf '%s  %s\n' 'fcb016b1e4dd6f2b3a0a5891d03e56875ef640154508592da332d55029649145' 'security/nexa-pro315-r02/runner-readiness.py' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          expected={('A','.github/workflows/nexa-315-r02-focus-diagnostic.yml'),('A','security/nexa-315-r02-focus-diagnostic/publish-checksums.txt')}
+          expected.update(('A',x.split('  ',1)[1]) for x in Path('security/nexa-315-r02-focus-diagnostic/publish-checksums.txt').read_text().splitlines())
+          actual={tuple(x.split('\t')) for x in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected,actual
+          PY
+      - name: Pin exact terminal R02 CI source/native artifact identity and raw archive bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-proof
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52766762686 > "$RUNNER_TEMP/r02-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52766762686/artifacts?per_page=100' > "$RUNNER_TEMP/r02-artifacts.json"
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/artifacts/18246843671/zip > source-outer.zip
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/artifacts/18247771525/zip > native-outer.zip
+          python3 security/nexa-315-r02-focus-diagnostic/prepare.py "$RUNNER_TEMP/r02-run.json" "$RUNNER_TEMP/r02-artifacts.json"
+          rm source-outer.zip native-outer.zip
+          python3 nexa/tools/ocr_native/verify_310_native.py nexa/ocr-native | tee diagnostic-proof/native-verification.txt
+          python3 security/nexa-pro315-r02/runner-readiness.py --native nexa/ocr-native | tee diagnostic-proof/native-inventory.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Precompile exact isolated regression variant before emulator
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} assembleDebug assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../diagnostic-proof/isolated-badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='315' versionName='5.4.293'" ../diagnostic-proof/isolated-badging.txt
+          if [ '${{ matrix.mode }}' = capture ]; then grep -F "application-label:'Nexa QA Capture'" ../diagnostic-proof/isolated-badging.txt; else ! grep -F 'Nexa QA Capture' ../diagnostic-proof/isolated-badging.txt; fi
+          sha256sum app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > ../diagnostic-proof/precompiled.sha256
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Original nine actual native receipt/resume methods API35
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            python3 ../security/nexa-pro315-r02/runner-readiness.py --api 35 --out ../diagnostic-proof/preflight.json
+            python3 ../security/nexa-315-r02-focus-diagnostic/prelaunch-window-metadata.py --out ../diagnostic-proof/prelaunch-window.json
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} -Pandroid.testInstrumentationRunnerArguments.class=com.example.silenttimer.NexaResumeExpiryTest,com.example.silenttimer.NexaReceiptExactUiTest,com.example.silenttimer.NexaReceiptBackupSafetyTest,com.example.silenttimer.NexaBiometricLifecycleTest,com.example.silenttimer.R03OrbitLoginUiTest connectedDebugAndroidTest
+      - name: Verify unchanged precompiled debug and test packages
+        if: always() && hashFiles('diagnostic-proof/precompiled.sha256') != ''
+        working-directory: nexa
+        run: sha256sum -c ../diagnostic-proof/precompiled.sha256
+      - name: Preserve exact XML and strict original nine-method gate
+        if: always()
+        run: python3 security/nexa-315-r02-focus-diagnostic/verify-results.py nexa/app/build/outputs/androidTest-results/connected/debug diagnostic-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nexa315-R02-Focus-Window-API35-${{ matrix.mode }}
+          path: diagnostic-proof/**
+          if-no-files-found: warn

@@ -1,0 +1,30 @@
+{
+  "run": 52766762686,
+  "head": "5722149edf581ed15ed3de23ac725f91f259722e",
+  "artifacts": {
+    "Nexa-FA315-Source": {
+      "id": 18246843671,
+      "size": 8347225,
+      "sha256": "79cbc65c5e054505c683446a51cfc7ca2634a8044a7ffa070eea6f042d8b0fd9"
+    },
+    "Nexa-FA315-Native": {
+      "id": 18247771525,
+      "size": 14413192,
+      "sha256": "18d3918658e6069668d7c7fb7cf88639e93e9b1fbed0c69ab818a07bab84ee27"
+    }
+  },
+  "source": {
+    "files": 848,
+    "before": "51ec577a1683466a22630f95506231146701d57c88e5bff001641e6b48918824",
+    "after": "6117af1244a5f3dc98bcbddf2b25ff8c9009f193e1dd2a64971b6cd5db90ff1b",
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaNativeLifecycleTestHarness.java",
+    "beforeHelper": "da8e6d2590ad640671db52bc16b8966ed9ffba44cdce9747df688ff18ee13a46",
+    "afterHelper": "5f81ee49b0dd1d5687c57ab8256c9305e0a3b7265a3c63fbbeabecab7468e7fa"
+  },
+  "native": {
+    "aar": "d7e3bdfdc16e77e5a90dd13cb95b1562cc3d75a18f816f6637c5cd2c73edb562",
+    "provenance": "71ca013eeff0f77b748d1b4ede91b4f6ad1dcfdaf1883e587febb426add3dfb9",
+    "tar": "a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107",
+    "canonical": "1803cb3df3bd7a210b6ae20f2cbfe9a4fdea90fb13bf9958a1730e90ad70a44b"
+  }
+}

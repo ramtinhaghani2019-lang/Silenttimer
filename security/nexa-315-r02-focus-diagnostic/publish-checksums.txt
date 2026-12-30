@@ -1,0 +1,5 @@
+5f81ee49b0dd1d5687c57ab8256c9305e0a3b7265a3c63fbbeabecab7468e7fa  security/nexa-315-r02-focus-diagnostic/NexaNativeLifecycleTestHarness.java
+13aea07b6b58400391599287377a5282d365152fcc5b3e8b85c813a84c34b337  security/nexa-315-r02-focus-diagnostic/manifest.json
+3f94750079765c4b4671a0527d3da62b7373d09c92e06f4dfbf8ec9a8f91e124  security/nexa-315-r02-focus-diagnostic/prelaunch-window-metadata.py
+2d6b522e3a4eb4a46b6bc73ced4c86d95760be2d3c57d0ef0ba82ce7f601d912  security/nexa-315-r02-focus-diagnostic/prepare.py
+c29b8caf598de4630a543c6beb6fab7655fe34d755ada0527b1781c486904483  security/nexa-315-r02-focus-diagnostic/verify-results.py
