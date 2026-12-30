@@ -1,0 +1,72 @@
+{
+  "baseFiles": 843,
+  "baseManifestSHA256": "ae54f1839cf27bdf451b4cf61a777ae6aad3d6560ab12a38cb35be95bbbf168b",
+  "candidateFiles": 848,
+  "candidateManifestSHA256": "51ec577a1683466a22630f95506231146701d57c88e5bff001641e6b48918824",
+  "updates": {
+    "app/src/androidTest/java/com/example/silenttimer/FinanceRegistrationFlowTest.java": {
+      "after": "d35869901f348f829d3566019b0eea8463eae40f0d9262fd3bb3d7edda21f932",
+      "before": "797b3824ee5c71c5bfdc69c67d670e7f8982b5c937d48c18b3046f0d7879d5dd"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/NexaLedgerRegistrationTest.java": {
+      "after": "a9b03048907dce69ee3bc5d94d188f7519730a486cbf086624c5ea472ea59bdd",
+      "before": "6f9581be6a76336ed806669d3d930241263aed8abc37321b56ec616b292aed5b"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/R03OrbitFocusUiTest.java": {
+      "after": "0fafb7e52d09f016336422cc79bc4850daeb543e934aee910b0e000f9012ea3f",
+      "before": "ccbb05281ed243cdf675f8ae72bae8d13b7bdee45a054aa7447adb9851ad1a9f"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationPartyRowFixture.java": {
+      "after": "4ecbffc1dd2a400343d68bc9d9223fb8ec295fd4d94fa2b1175c2ac026be482e",
+      "before": null
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationSecureHostFixture.java": {
+      "after": "c4f2bf07756159c91970f2bc925f289c2a718a31dcdf59c0ea7da67c76ba80eb",
+      "before": null
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationWindowDiagnostic.java": {
+      "after": "be55b038ee5c7fd8df2f87f26842fa5abaef1a5cb3f831546850cd67b5f14397",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/EmergencyActivity.java": {
+      "after": "d6df29d3a105a94f53bfcd156f41bed6c9ba0eceed9bc860107d46a679625231",
+      "before": "fc3c13fd0be046704f658a02dde774476e576b9a978ce230e3fdce4ed73a2636"
+    },
+    "app/src/main/java/com/example/silenttimer/R03FocusWindowInsets.java": {
+      "after": "34ab81ecc8a85c18fe3417982eec751491f6ab74f604ef56211ea88f5964b337",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/SilentHubActivity.java": {
+      "after": "5b7fdcce01eb207713389dd4cf514f386c7da6f303eaa71cc598a316fc2a00a8",
+      "before": "cdde36f89d3a8acdc7e1654ee514903b1c357472be1eb4f3b94c822130e4e496"
+    },
+    "app/src/main/java/com/example/silenttimer/SmartSilentActivity.java": {
+      "after": "bb0e4f7a217085c14a0c31e6ec49ef8e6ffe09b56db55244cbf11d7a32c0a390",
+      "before": "9bb5e9a017ed4667277d491804a040d2048e2e1b6a9dc9ef81acca8de057f8ba"
+    },
+    "tools/315-product-manifest.json": {
+      "after": "8dd0c2f01492e1a1e446d6e105eddb741a70814610311a3cbad4624872017c00",
+      "before": "fc7188132d95cdae648c464627455d9ca635f09f95e2792441289f9fd6939d5a"
+    },
+    "tools/release_remediation_upgrade/AnnualOccasionUpgrade311Fixture.java": {
+      "after": "211bd3ee6203a45979a2f900a7ac3846b3bfc44f24059dce5d3fba0dadc303e5",
+      "before": "a37579b4779c43144fefbbe6de56f30c83f204eabf18cda5683153693693c9f3"
+    },
+    "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java": {
+      "after": "04d73304a8c67122b9c0103a066cb391ac786dcc30d5ec69bac639498002c419",
+      "before": "c3290b6f1f5283cbc6e750dc2aff6e12e80e5e692aa8f716c23efc0c09152632"
+    },
+    "tools/release_remediation_upgrade/TransferFixture.java": {
+      "after": "b5dc0220b63406e68af096a77d2ac42060f379588cd94e9d3d7d6ae03c35f3fc",
+      "before": "4306d8dbcd151acbdc8b6702182b43c8767e3f3037c7375673defce04f3e0f8b"
+    },
+    "tools/run_release_remediation_upgrade.sh": {
+      "after": "0694fbb8583b5236a2e54375338f7110f0648586d0fd70d949ca03b8c69bff09",
+      "before": "78e4b74ac8e3726c05253dd89cd0b12906cd16d6cab5624049bbc82ecade534d"
+    },
+    "tools/test_315_focus_insets.py": {
+      "after": "6eabff15428e4a7daff5f61057221d15d08827dc49f59e9bb3a2f7b5768ac47b",
+      "before": null
+    }
+  }
+}
