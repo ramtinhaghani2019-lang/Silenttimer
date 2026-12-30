@@ -1,0 +1,16 @@
+{
+  "baseFiles": 841,
+  "baseManifestSHA256": "70df815f685c8a1206bcb33b350f4584bf9398d330b89be3f4b775391bb5717f",
+  "candidateFiles": 842,
+  "candidateManifestSHA256": "37677bdb6d1e94efe48ecc0044133884c5f895b43157739b9bfcb7aa5c4779cd",
+  "updates": {
+    "app/src/androidTest/java/com/example/silenttimer/NexaLedgerRegistrationTest.java": {
+      "after": "a9b03048907dce69ee3bc5d94d188f7519730a486cbf086624c5ea472ea59bdd",
+      "before": "e7541187648cab64ccf659b41acdf037a6dabe480a3bf36e87c3b98db60864cd"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationPartyRowFixture.java": {
+      "after": "4ecbffc1dd2a400343d68bc9d9223fb8ec295fd4d94fa2b1175c2ac026be482e",
+      "before": null
+    }
+  }
+}
