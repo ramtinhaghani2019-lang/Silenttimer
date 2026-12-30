@@ -1,0 +1,24 @@
+{
+  "baseFiles": 840,
+  "baseManifestSHA256": "cd082fba77867eb5e4ebd0efad2419302111dbe96492cf911a7c461faa701f38",
+  "candidateFiles": 841,
+  "candidateManifestSHA256": "70df815f685c8a1206bcb33b350f4584bf9398d330b89be3f4b775391bb5717f",
+  "updates": {
+    "app/src/androidTest/java/com/example/silenttimer/FinanceRegistrationFlowTest.java": {
+      "after": "d35869901f348f829d3566019b0eea8463eae40f0d9262fd3bb3d7edda21f932",
+      "before": "1f39965514889f84168718c29870cebcc437840cd348fbf689be2bb3342d60d0"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/NexaLedgerRegistrationTest.java": {
+      "after": "e7541187648cab64ccf659b41acdf037a6dabe480a3bf36e87c3b98db60864cd",
+      "before": "729c522dfc668ec1765d27112014e54f7a08d53a5a0928024d31aca569a8b078"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationSecureHostFixture.java": {
+      "after": "c4f2bf07756159c91970f2bc925f289c2a718a31dcdf59c0ea7da67c76ba80eb",
+      "before": null
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationWindowDiagnostic.java": {
+      "after": "be55b038ee5c7fd8df2f87f26842fa5abaef1a5cb3f831546850cd67b5f14397",
+      "before": "3bdcc3b7096306eedb1722e838a936db639e9c65cd15cae98913c1a95de28c7b"
+    }
+  }
+}
