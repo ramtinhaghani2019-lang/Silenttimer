@@ -1,0 +1,196 @@
+name: Nexa 312 full-class isolated Android focus metadata diagnostic
+on:
+  push:
+    branches: [nexa/focus-full-diagnostic-312]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    name: 312 full-class focus metadata API35 ${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: receipt-default
+          - mode: feature-default
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact independent diagnostic commit only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 13734466019e84e4a556bba8583192a582f75b59
+          python3 - <<'PY'
+          import subprocess
+          expected={('A', 'security/nexa-312-focus-full/CashValueFundUiFlowTest.java'), ('A', '.github/workflows/nexa-312-focus-full-diagnostic.yml'), ('A', 'security/nexa-312-focus-full/prelaunch-window-metadata.py'), ('A', 'security/nexa-312-focus-full/AssetDatedSaleUiTest.java'), ('A', 'security/nexa-312-focus-full/NexaNativeLifecycleTestHarness.java'), ('A', 'security/nexa-312-focus-full/base-r05-manifest.json')}
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected,actual
+          PY
+      - name: Verify exact R05 source and native artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-proof
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52721323483 > "$RUNNER_TEMP/r05-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52721323483/artifacts?per_page=100' > "$RUNNER_TEMP/r05-artifacts.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP']);r=json.loads((t/'r05-run.json').read_text())
+          assert r['id']==52721323483 and r['head_sha']=='13734466019e84e4a556bba8583192a582f75b59'
+          assert r['status']=='completed'
+          rows=json.loads((t/'r05-artifacts.json').read_text())['artifacts']
+          expected={'Nexa-FA312-Source':(18228182065,8300120,'sha256:cab3c4f611c42a837b0b4f3d3c227bd7c26a5091fa49b2eeb19dd4928f872d93'),
+                    'Nexa-FA312-Native':(18227923116,14413194,'sha256:08ca971a4815c29af4fd784cdddfe232944990ff0e03a42ba7550cc5ad7e0567')}
+          for name,(identity,size,digest) in expected.items():
+              found=[x for x in rows if x['name']==name]
+              assert len(found)==1 and found[0]['id']==identity and found[0]['size_in_bytes']==size and found[0]['digest']==digest and not found[0]['expired'],name
+          Path('diagnostic-proof/exact-inputs.json').write_text(json.dumps({'run':r['id'],'head':r['head_sha'],'artifacts':expected},indent=2))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - name: Verify all835 source bytes and inject only reviewed diagnostic tests
+        run: |
+          set -euo pipefail
+          test "$(find pinned-source -type f | wc -l)" -eq 1
+          test ! -e nexa
+          printf '%s  %s\n' '93232034a507c877b859d5f3d79ee9148cbf6f97fa60c7600cc6580c12cfc96e' 'pinned-source/Nexa-FA312-Source.zip' | sha256sum -c -
+          printf '%s  %s\n' 'b7a787d33b6360508a76a45185ca554485f1735f86d7213a840c27c3faf7f77b' 'security/nexa-312-focus-full/base-r05-manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '469ef07b1a709450cb81fef94ae6cd439f1c90228fbf0918600c50905945ad46' 'security/nexa-312-focus-full/NexaNativeLifecycleTestHarness.java' | sha256sum -c -
+          printf '%s  %s\n' 'ae4c8618ca7034ef723c5e481643263d30a7e73ed2ecc9d689abef9591fbdb89' 'security/nexa-312-focus-full/CashValueFundUiFlowTest.java' | sha256sum -c -
+          printf '%s  %s\n' '502beb66d5803c2c7ca15c4844fcbcc55a96ef6eefc90cabda4bbc6f5d02153b' 'security/nexa-312-focus-full/AssetDatedSaleUiTest.java' | sha256sum -c -
+          printf '%s  %s\n' '3f94750079765c4b4671a0527d3da62b7373d09c92e06f4dfbf8ec9a8f91e124' 'security/nexa-312-focus-full/prelaunch-window-metadata.py' | sha256sum -c -
+          printf '%s  %s\n' '7af45dd3d12b205b5e59b97c4caea318ed343d04fd4483a7a89158efd16ca952' 'security/nexa-pro312/runner-readiness.py' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          from zipfile import ZipFile
+          import stat,hashlib,json,shutil
+          p=Path('security/nexa-312-focus-full')
+          expected=json.loads((p/'base-r05-manifest.json').read_text());assert len(expected)==835
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          with ZipFile('pinned-source/Nexa-FA312-Source.zip') as archive:
+              assert archive.testzip() is None
+              actual={}
+              for x in archive.infolist():
+                  n=PurePosixPath(x.filename);assert not n.is_absolute() and '..' not in n.parts
+                  assert not stat.S_ISLNK(x.external_attr>>16)
+                  if not x.is_dir():
+                      assert x.filename not in actual;actual[x.filename]=h(archive.read(x))
+              assert actual==expected and len(actual)==835
+              archive.extractall('nexa')
+          updates={'NexaNativeLifecycleTestHarness.java': ('da8e6d2590ad640671db52bc16b8966ed9ffba44cdce9747df688ff18ee13a46', '469ef07b1a709450cb81fef94ae6cd439f1c90228fbf0918600c50905945ad46'), 'CashValueFundUiFlowTest.java': ('f9dd456e8f70918b320e38df6b1a4c701eee5f06e675c1d6f955af3d28e55269', 'ae4c8618ca7034ef723c5e481643263d30a7e73ed2ecc9d689abef9591fbdb89'), 'AssetDatedSaleUiTest.java': ('2a0785d262a190e35d28142fe1d48b887f474564d12a8543ce5a102eb9aa434d', '502beb66d5803c2c7ca15c4844fcbcc55a96ef6eefc90cabda4bbc6f5d02153b')}
+          for name,(before,after) in updates.items():
+              target='app/src/androidTest/java/com/example/silenttimer/'+name
+              assert expected[target]==before
+              assert h((Path('nexa')/target).read_bytes())==before
+              shutil.copyfile(p/name,Path('nexa')/target)
+              expected[target]=after
+          actual={f.relative_to('nexa').as_posix():h(f.read_bytes()) for f in Path('nexa').rglob('*') if f.is_file()}
+          assert actual==expected and len(actual)==835
+          Path('diagnostic-proof/exact-source.json').write_text(json.dumps({'files':len(actual),'onlyChanged':updates,'exact':True}))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52721323483
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Exact unchanged native artifact parity
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' '13b84d3ff1dbd9586ab97576667f98a44db662897891e88eea3557c9630aea20' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' 'd2e6109864e8e15298ba1f17ce76862b70e29d466ce578d1b16a90bda040c4f4' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' 'dac0abf4a3ce695d71c019ffdaec414e8a306ab4da1c17ecbb6345a276a0167f' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          python3 nexa/tools/ocr_native/verify_310_native.py nexa/ocr-native | tee diagnostic-proof/native-verification.txt
+          python3 security/nexa-pro312/runner-readiness.py --native nexa/ocr-native | tee diagnostic-proof/native-inventory.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Precompile exact receipt default variant before emulator
+        if: matrix.mode == 'receipt-default'
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleDebug assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../diagnostic-proof/isolated-badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='312' versionName='5.4.290'" ../diagnostic-proof/isolated-badging.txt
+          ! grep -F 'Nexa QA Capture' ../diagnostic-proof/isolated-badging.txt
+          sha256sum app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > ../diagnostic-proof/precompiled.sha256
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual nine receipt/resume methods API35 default
+        if: matrix.mode == 'receipt-default'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            python3 ../security/nexa-pro312/runner-readiness.py --api 35 --out ../diagnostic-proof/preflight.json
+            python3 ../security/nexa-312-focus-full/prelaunch-window-metadata.py --out ../diagnostic-proof/prelaunch-window.json
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.silenttimer.NexaResumeExpiryTest,com.example.silenttimer.NexaReceiptExactUiTest,com.example.silenttimer.NexaReceiptBackupSafetyTest,com.example.silenttimer.NexaBiometricLifecycleTest,com.example.silenttimer.R03OrbitLoginUiTest connectedDebugAndroidTest
+      - name: Actual ten feature methods API35 default (unchanged cold compile)
+        if: matrix.mode == 'feature-default'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            adb shell getprop ro.build.version.sdk > ../diagnostic-proof/api.txt
+            adb shell getprop sys.boot_completed > ../diagnostic-proof/boot-completed.txt
+            python3 ../security/nexa-312-focus-full/prelaunch-window-metadata.py --out ../diagnostic-proof/prelaunch-window.json
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true -Pandroid.testInstrumentationRunnerArguments.class=com.example.silenttimer.NexaBiometricLifecycleTest,com.example.silenttimer.CashValueFundBackupRegressionTest,com.example.silenttimer.CashValueFundRestoreFaultTest,com.example.silenttimer.CashValueFundUiFlowTest,com.example.silenttimer.AssetDatedSaleRegressionTest,com.example.silenttimer.AssetDatedSaleUiTest connectedDebugAndroidTest
+      - name: Verify unchanged precompiled receipt packages
+        if: always() && matrix.mode == 'receipt-default'
+        working-directory: nexa
+        run: sha256sum -c ../diagnostic-proof/precompiled.sha256
+      - name: Preserve exact full-class actual XML and failure metadata
+        if: always()
+        working-directory: nexa
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET,shutil,json
+          reports=list(Path("app/build/outputs/androidTest-results/connected/debug").rglob("TEST-*.xml"))
+          assert len(reports)==1,reports
+          suite=ET.parse(reports[0]).getroot()
+          expected={'receipt-default': [('NexaResumeExpiryTest', 'actualExpiredAssetsHistoryReturnsOnlyAfterPin'), ('NexaResumeExpiryTest', 'actualExpiredReceiptModalRetiredAndCancelDoesNotReopen'), ('NexaReceiptExactUiTest', 'actualReceiptPurchaseAndPartialSaleExactRialAmountsAfterReview'), ('NexaReceiptBackupSafetyTest', 'actualStaleReviewedPlanAndStaleWriteCannotEraseNewSale'), ('NexaReceiptBackupSafetyTest', 'actualEncryptedAppendRoundTripAndLegacyAbsence'), ('NexaReceiptBackupSafetyTest', 'actualMalformedUnknownAndDestructiveRestoreRejectedWithoutWrites'), ('NexaBiometricLifecycleTest', 'actualRepeatedHomeReturnRecreatesUnlockAndDoesNotExitAfterSuccess'), ('R03OrbitLoginUiTest', 'actualUnlockEntryReadOnlyAndSecure'), ('R03OrbitLoginUiTest', 'nativeEmptyLoginFitsReducedViewportBothModes')], 'feature-default': [('NexaBiometricLifecycleTest', 'actualRepeatedHomeReturnRecreatesUnlockAndDoesNotExitAfterSuccess'), ('CashValueFundBackupRegressionTest', 'legacyAbsentVersusExplicitEmptyAndFreshness'), ('CashValueFundBackupRegressionTest', 'exactRoundTripAndStaleWrite'), ('CashValueFundBackupRegressionTest', 'malformedUnknownAndDuplicateIdsFailClosed'), ('CashValueFundRestoreFaultTest', 'laterCommittedStoreFailureRestoresExactFundAndUnrelatedPortableValues'), ('CashValueFundUiFlowTest', 'themedRtlNativePanelFitsReducedWidths'), ('CashValueFundUiFlowTest', 'actualFundFlowExactDateCashflowsValidationAndReopen'), ('AssetDatedSaleRegressionTest', 'encryptedRoundTripAndLegacyRestoreFailsClosed'), ('AssetDatedSaleRegressionTest', 'actualDatedRecordsLegacyAggregatesAndRawCas'), ('AssetDatedSaleUiTest', 'actualOldDatePartialAndFullSalePersistsHistory')]}['${{ matrix.mode }}']
+          names=[(x.get("classname").split(".")[-1],x.get("name")) for x in suite.findall("testcase")]
+          assert int(suite.get("tests"))==len(expected) and len(names)==len(expected) and set(names)==set(expected),(suite.attrib,names)
+          shutil.copyfile(reports[0],"../diagnostic-proof/actual-focus.xml")
+          Path("../diagnostic-proof/result.json").write_text(json.dumps({"tests":suite.get("tests"),"failures":suite.get("failures"),"errors":suite.get("errors"),"skips":suite.get("skipped")},indent=2))
+          assert all(suite.get(k,"0")=="0" for k in ("failures","errors","skipped")),suite.attrib
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nexa312-Full-Focus-Window-API35-${{ matrix.mode }}
+          path: diagnostic-proof/**
+          if-no-files-found: warn
