@@ -1,0 +1,36 @@
+{
+  "baseFiles": 835,
+  "baseManifestSHA256": "b7a787d33b6360508a76a45185ca554485f1735f86d7213a840c27c3faf7f77b",
+  "candidateFiles": 839,
+  "candidateManifestSHA256": "4bf7c1b043a3cc59ef194c04bab0d38874ef937bcdad131a3f4b4dfb36902c38",
+  "updates": {
+    "app/build.gradle": {
+      "after": "ca4ba918b2f86c77c6e886ec22b749313a86a2e9f7ca493fd9d9be8eb474f09c",
+      "before": "4bb07769b23c63e5e3f1302c3857fabd23a1732ba32b520f0ee9d0b7522bbb95"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/HomeWeatherLedgerPrivacyTest.java": {
+      "after": "92991d9eeb96498fa2f45d5327ffdbf26c171b52ce3fcc2ddaf20de6b7419b7b",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/HomeWeatherPreview.java": {
+      "after": "e9b98bcfa0d0b41d347e2e3f288d8166ea6f4134e2a710cd5e32b56e7568fb01",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/LedgerActivity.java": {
+      "after": "b6b3eb6cdbd47161dfd47bce239d6734ec9cfd2c607e94f7ab38497aec76e20f",
+      "before": "2bb59daf086363a9fc8d3478ff4c99745cef3b35cd93de47ef21d98b6afabac2"
+    },
+    "app/src/main/java/com/example/silenttimer/LedgerAmountVisibility.java": {
+      "after": "516c6aed612b8593eafa7a199b7cfcb4cec33ba0838da7689ff4fce183261620",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/LedgerPrivacyUi.java": {
+      "after": "351cdec621d0324ddfb3e78884018457b2d64ce60450fbe86781cf29bafa2d18",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/MainActivity.java": {
+      "after": "e15a4ff51c459cdcaa1912d764562019e23967e3584ed1990425e3e55b3c8832",
+      "before": "7ff10bca6be836bc44ed6e5cfbb63871481efd634405639154be42a9a4420903"
+    }
+  }
+}

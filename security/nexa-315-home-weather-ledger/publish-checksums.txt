@@ -1,0 +1,11 @@
+c381f63b870a85ce94a2db2c1d693e962eb7f089d74bf59398a939dc0a1265ae  security/nexa-315-home-weather-ledger/apply-overlay.py
+bd1d9972abe3484f10c9651bad3070f78dc14b24746011534cd91bc2237e253b  security/nexa-315-home-weather-ledger/expected-tests.json
+ca4ba918b2f86c77c6e886ec22b749313a86a2e9f7ca493fd9d9be8eb474f09c  security/nexa-315-home-weather-ledger/overlay/app/build.gradle
+92991d9eeb96498fa2f45d5327ffdbf26c171b52ce3fcc2ddaf20de6b7419b7b  security/nexa-315-home-weather-ledger/overlay/app/src/androidTest/java/com/example/silenttimer/HomeWeatherLedgerPrivacyTest.java
+e9b98bcfa0d0b41d347e2e3f288d8166ea6f4134e2a710cd5e32b56e7568fb01  security/nexa-315-home-weather-ledger/overlay/app/src/main/java/com/example/silenttimer/HomeWeatherPreview.java
+b6b3eb6cdbd47161dfd47bce239d6734ec9cfd2c607e94f7ab38497aec76e20f  security/nexa-315-home-weather-ledger/overlay/app/src/main/java/com/example/silenttimer/LedgerActivity.java
+516c6aed612b8593eafa7a199b7cfcb4cec33ba0838da7689ff4fce183261620  security/nexa-315-home-weather-ledger/overlay/app/src/main/java/com/example/silenttimer/LedgerAmountVisibility.java
+351cdec621d0324ddfb3e78884018457b2d64ce60450fbe86781cf29bafa2d18  security/nexa-315-home-weather-ledger/overlay/app/src/main/java/com/example/silenttimer/LedgerPrivacyUi.java
+e15a4ff51c459cdcaa1912d764562019e23967e3584ed1990425e3e55b3c8832  security/nexa-315-home-weather-ledger/overlay/app/src/main/java/com/example/silenttimer/MainActivity.java
+32a3d94d2dfa68f7c0f10f4911f8d898acd7ff279b009b7d1fcadcfd90a1f95d  security/nexa-315-home-weather-ledger/overlay-manifest.json
+e1e75140ba9e0ef2f3300cd90b6dbe38cb101b69c1da8dec958a519c2c13caf4  security/nexa-315-home-weather-ledger/verify-results.py
