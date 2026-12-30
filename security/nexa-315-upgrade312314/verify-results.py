@@ -32,5 +32,5 @@ for v in ('312','314'):
  pilot=read('pilot.txt'); pairs=re.findall(r'^com\.example\.silenttimer\.pilot (\d+) cert ([0-9a-f]{64}) APK SHA-256 ([0-9a-f]{64})$',pilot,re.M);assert len(pairs)==2 and pairs[0][0]==v and pairs[1][0]=='315' and pairs[0][1]==pairs[1][1] and pairs[0][2]!=pairs[1][2]
  assert len(re.findall(r'^Success\s*$',pilot,re.M))==2 and re.search(rf'versionCode={v} ',pilot) and 'versionCode=315 ' in pilot and pilot.count('Pilot certificate mismatch')==1 and pilot.count('android.permission.READ_CONTACTS: granted=true')==2
  assert 'PASS pilot coexistence, wrong-key rejection, retained synthetic permission and version upgrade' in pilot
- result[v]={'api':int(api),'files':len(expected_files),'realFixtureMethods':8,'actualSameSigner':True,'actualPilotSameSigner':True,'ocrParity':True,'annualRawPreservation':True,'recovery':True,'transfer':True,'exactReceiptAndLedgerDataInVerifyFixture':True,'passed':True}
+ result[v]={'api':int(api),'files':len(expected_files),'realFixtureMethods':8,'actualSameSigner':True,'actualPilotSameSigner':True,'ocrParity':True,'annualRawPreservation':True,'recovery':True,'transfer':True,'exactReceiptAndLedgerDataInVerifyFixture':True,'exactReceiptAndLedgerRawTransfer':True,'passed':True}
 print(json.dumps(result,indent=2))

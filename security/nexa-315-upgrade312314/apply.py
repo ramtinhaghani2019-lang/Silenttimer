@@ -21,8 +21,9 @@ for name,(folder,digest,count,manifest) in expected.items():
   z.extractall(dest)
  actual=inv(dest);assert len(actual)==count and canon(actual)==manifest;rows[folder]=actual
 assert {n for n in rows['previous-312'] if rows['previous-312'][n]!=rows['previous-314'].get(n)}=={'app/build.gradle'} and set(rows['previous-312'])==set(rows['previous-314'])
+assert sha((payload/'overlay-manifest.json').read_bytes())=='5e989f1a1a34a3097414f60c785c4a0985b59dd0724c744b56846bbfa5cf9639'
 m=json.loads((payload/'overlay-manifest.json').read_text());old=rows['nexa'];assert len(old)==m['baseFiles']==843 and canon(old)==m['baseManifestSHA256']
-expected=dict(old);assert set(m['updates'])=={'tools/run_release_remediation_upgrade.sh','tools/release_remediation_upgrade/AnnualOccasionUpgrade311Fixture.java'}
+expected=dict(old);assert set(m['updates'])=={'tools/run_release_remediation_upgrade.sh','tools/release_remediation_upgrade/AnnualOccasionUpgrade311Fixture.java','tools/release_remediation_upgrade/TransferFixture.java','tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java'}
 for n,v in m['updates'].items():
  assert old[n]==v['before'];f=payload/'overlay'/n;assert sha(f.read_bytes())==v['after'];shutil.copyfile(f,root/'nexa'/n);expected[n]=v['after']
 actual=inv(root/'nexa');assert actual==expected and len(actual)==m['candidateFiles']==843 and canon(actual)==m['candidateManifestSHA256']

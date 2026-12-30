@@ -2,14 +2,22 @@
   "baseFiles": 843,
   "baseManifestSHA256": "ae54f1839cf27bdf451b4cf61a777ae6aad3d6560ab12a38cb35be95bbbf168b",
   "candidateFiles": 843,
-  "candidateManifestSHA256": "9b9ae9c25b4b45e0226f921aa9c26e1213ac1af4eb04daa31922bed80bcf7f6f",
+  "candidateManifestSHA256": "37474f9dc578d92fb065ab653c8d6551bb4b0eb457cdc589ec49b4b1751ba93e",
   "updates": {
     "tools/release_remediation_upgrade/AnnualOccasionUpgrade311Fixture.java": {
       "after": "211bd3ee6203a45979a2f900a7ac3846b3bfc44f24059dce5d3fba0dadc303e5",
       "before": "a37579b4779c43144fefbbe6de56f30c83f204eabf18cda5683153693693c9f3"
     },
+    "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java": {
+      "after": "04d73304a8c67122b9c0103a066cb391ac786dcc30d5ec69bac639498002c419",
+      "before": "c3290b6f1f5283cbc6e750dc2aff6e12e80e5e692aa8f716c23efc0c09152632"
+    },
+    "tools/release_remediation_upgrade/TransferFixture.java": {
+      "after": "b5dc0220b63406e68af096a77d2ac42060f379588cd94e9d3d7d6ae03c35f3fc",
+      "before": "4306d8dbcd151acbdc8b6702182b43c8767e3f3037c7375673defce04f3e0f8b"
+    },
     "tools/run_release_remediation_upgrade.sh": {
-      "after": "77b6d1f96ec10ddaf76c9242cc6b0e552051e4a8e4dab7a6e7ce86a00d8e474a",
+      "after": "0694fbb8583b5236a2e54375338f7110f0648586d0fd70d949ca03b8c69bff09",
       "before": "78e4b74ac8e3726c05253dd89cd0b12906cd16d6cab5624049bbc82ecade534d"
     }
   }

@@ -17,21 +17,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Require only exact new reviewed test harness paths
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = aeb305750c79e591e99026634d45cd333ef4a838
-          printf '%s  %s\n' 'e807b50eaa80f22c8a1b24110ec13603075f3039a523bf3dc07ddbc5282f8b31' 'security/nexa-315-upgrade312314/publish-checksums.txt' | sha256sum -c -
+          test "$(git rev-parse HEAD^)" = d42318f33619ac33991fd920049a8d0113f5c7cc
+          test "$(git rev-parse HEAD^^)" = aeb305750c79e591e99026634d45cd333ef4a838
+          printf '%s  %s\n' 'ae65c70c370739f9a9567869371ac0eb01cf690ec439f6cddbe9e3ee3af0a0e8' 'security/nexa-315-upgrade312314/publish-checksums.txt' | sha256sum -c -
           sha256sum -c security/nexa-315-upgrade312314/publish-checksums.txt
           python3 - <<'PY2'
           from pathlib import Path
           import subprocess
           expected={('A','.github/workflows/nexa-315-upgrade312314.yml'),('A','security/nexa-315-upgrade312314/publish-checksums.txt')}
           expected.update(('A',x.split('  ',1)[1]) for x in Path('security/nexa-315-upgrade312314/publish-checksums.txt').read_text().splitlines())
-          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
-          assert actual==expected and len(actual)==7,actual
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^^','HEAD'],text=True).splitlines()}
+          assert actual==expected and len(actual)==10,actual
+          immediate={tuple(s.split("\t")) for s in subprocess.check_output(["git","diff","--name-status","HEAD^","HEAD"],text=True).splitlines()}
+          assert immediate=={('M', 'security/nexa-315-upgrade312314/verify-results.py'), ('M', 'security/nexa-315-upgrade312314/apply.py'), ('A', 'security/nexa-315-upgrade312314/precheck-versions.py'), ('M', 'security/nexa-315-upgrade312314/overlay-manifest.json'), ('M', '.github/workflows/nexa-315-upgrade312314.yml'), ('M', 'security/nexa-315-upgrade312314/overlay/tools/run_release_remediation_upgrade.sh'), ('A', 'security/nexa-315-upgrade312314/overlay/tools/release_remediation_upgrade/TransferFixture.java'), ('M', 'security/nexa-315-upgrade312314/publish-checksums.txt'), ('A', 'security/nexa-315-upgrade312314/overlay/tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java')},immediate
           PY2
       - name: Verify completed original source/native/predecessor artifacts and actual failed upgrade jobs
         env:
@@ -42,6 +45,9 @@ jobs:
           gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52756423971 > "$RUNNER_TEMP/full315-run.json"
           gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52756423971/artifacts?per_page=100' > "$RUNNER_TEMP/full315-artifacts.json"
           gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52756423971/jobs?per_page=100' > "$RUNNER_TEMP/full315-jobs.json"
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52762236395 > "$RUNNER_TEMP/r01-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52762236395/artifacts?per_page=100' > "$RUNNER_TEMP/r01-artifacts.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52762236395/jobs?per_page=100' > "$RUNNER_TEMP/r01-jobs.json"
           python3 - <<'PY2'
           from pathlib import Path
           import json,os
@@ -56,6 +62,11 @@ jobs:
               'Nexa-FA315-Upgrade-API-26':(18244932262,85529,'sha256:df791c154a7eb90a75619e171088855f4a947623fa0a2ea0e220da962da250f1'),'Nexa-FA315-Upgrade-API-35':(18245726493,86849,'sha256:9c06a3309dbd6aa68e07c0dd5341fd691c668bdccc84154fa03cf34151bd77f5')}
           for name,(identity,size,digest) in expected.items():
               found=[x for x in rows if x['name']==name];assert len(found)==1 and found[0]['id']==identity and found[0]['size_in_bytes']==size and found[0]['digest']==digest and not found[0]['expired'],name
+          rr=json.loads((p/'r01-run.json').read_text());assert rr['id']==52762236395 and rr['head_sha']=='d42318f33619ac33991fd920049a8d0113f5c7cc' and rr['status']=='completed' and rr['conclusion']=='failure'
+          jj=json.loads((p/'r01-jobs.json').read_text())['jobs'];assert len(jj)==2 and {x['id'] for x in jj}=={163305643630,163305644113} and all(x['status']=='completed' and x['conclusion']=='failure' for x in jj)
+          aa=json.loads((p/'r01-artifacts.json').read_text())['artifacts'];expected_r01={'Nexa-315-Upgrade312314-API26':(18246131087,9885,'sha256:e809a6f826207202484e866bba3bc57a477dbc181a447708a67779effca4133a'),'Nexa-315-Upgrade312314-API35':(18245923537,9960,'sha256:5d64594cdba314c4e41ab2f93b6f0305ba71e051ad6c0d1478621a00c8303597')}
+          for name,(identity,size,digest) in expected_r01.items():
+              row=[x for x in aa if x['name']==name];assert len(row)==1 and row[0]['id']==identity and row[0]['size_in_bytes']==size and row[0]['digest']==digest and not row[0]['expired'],name
           Path('upgrade-proof/exact-inputs.json').write_text(json.dumps({'run':run['id'],'head':run['head_sha'],'artifacts':expected},indent=2))
           PY2
       - uses: actions/download-artifact@v4
@@ -83,6 +94,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 security/nexa-315-upgrade312314/apply.py pinned-source . | tee upgrade-proof/exact-source.json
+          python3 security/nexa-315-upgrade312314/precheck-versions.py nexa previous-312 previous-314 | tee upgrade-proof/version-precheck.json
       - uses: actions/download-artifact@v4
         with:
           name: Nexa-FA315-Native

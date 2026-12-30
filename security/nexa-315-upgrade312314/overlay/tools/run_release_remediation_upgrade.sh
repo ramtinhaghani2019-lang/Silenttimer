@@ -41,7 +41,7 @@ grep -F 'OK (1 test)' "$evidence"/ocr-baseline.txt
 adb shell am force-stop com.example.silenttimer.regression
 adb install -r "$apk" | tee "$evidence"/install-new.txt
 adb install -r "$testapk" | tee "$evidence"/install-new-test.txt
-adb shell am instrument -w -e class com.example.silenttimer.ReleaseRemediationUpgradeFixture#readAfterBuild315 com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee "$evidence"/verify.txt
+adb shell am instrument -w -e nexaExpectedPrior "$expected" -e class com.example.silenttimer.ReleaseRemediationUpgradeFixture#readAfterBuild315 com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee "$evidence"/verify.txt
 grep -F 'OK (1 test)' "$evidence"/verify.txt
 if [[ "$expected" == "310" || "$expected" == "311" || "$expected" == "312" || "$expected" == "314" ]]; then
     adb shell am instrument -w -e nexaExpectedPrior "$expected" -e class com.example.silenttimer.AnnualOccasionUpgrade311Fixture#actualPriorRawPreservedAfterInPlaceUpgrade com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee "$evidence"/annual-preservation.txt
@@ -66,6 +66,6 @@ adb shell am force-stop com.example.silenttimer.regression
 adb shell am instrument -w -e class com.example.silenttimer.RecoveryProcessFixture#startupRecoveredAfterForceStop com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee "$evidence"/recovery-after-force-stop.txt
 grep -F 'OK (1 test)' "$evidence"/recovery-after-force-stop.txt
 echo 'PASS durable encrypted rollback after force-stop and new process startup' | tee "$evidence"/recovery-result.txt
-adb shell am instrument -w -e class com.example.silenttimer.TransferFixture#readPreviousExport com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee "$evidence"/transfer.txt
+adb shell am instrument -w -e nexaExpectedPrior "$expected" -e class com.example.silenttimer.TransferFixture#readPreviousExport com.example.silenttimer.regression.test/androidx.test.runner.AndroidJUnitRunner | tee "$evidence"/transfer.txt
 grep -F 'OK (1 test)' "$evidence"/transfer.txt
 bash tools/test_pilot_upgrade.sh "$previous" "$expected"
