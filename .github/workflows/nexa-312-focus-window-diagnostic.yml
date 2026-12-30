@@ -1,0 +1,170 @@
+name: Nexa 312 isolated Android focus metadata diagnostic
+on:
+  push:
+    branches: [nexa/focus-diagnostic-312]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    name: 312 focus metadata API35 ${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: default
+            flags: ''
+          - mode: capture
+            flags: '-PnexaQaCapture=true'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact independent diagnostic commit only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = dcd2c654e76b4595ef41073c42a04a6cff7648b4
+          python3 - <<'PY'
+          import subprocess
+          expected={('A','.github/workflows/nexa-312-focus-window-diagnostic.yml'),('A','security/nexa-312-focus-window/base-r03b-manifest.json'),('A','security/nexa-312-focus-window/NexaNativeLifecycleTestHarness.java')}
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected,actual
+          PY
+      - name: Verify exact R03b source and native artifact identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-proof
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52707035465 > "$RUNNER_TEMP/r03b-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52707035465/artifacts?per_page=100' > "$RUNNER_TEMP/r03b-artifacts.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP']);r=json.loads((t/'r03b-run.json').read_text())
+          assert r['id']==52707035465 and r['head_sha']=='dcd2c654e76b4595ef41073c42a04a6cff7648b4'
+          assert r['status']=='completed'
+          rows=json.loads((t/'r03b-artifacts.json').read_text())['artifacts']
+          expected={'Nexa-FA312-Source':(18220984784,8300167,'sha256:e11060b0daa51eed84661f4f147e544d6be19811e36d4efb63c7c99aa7f2c189'),
+                    'Nexa-FA312-Native':(18223215343,14413192,'sha256:448027c1ea8facda7e5705f0d66a7d858831c9a351ab5dbd7fc567a098c7cea4')}
+          for name,(identity,size,digest) in expected.items():
+              found=[x for x in rows if x['name']==name]
+              assert len(found)==1 and found[0]['id']==identity and found[0]['size_in_bytes']==size and found[0]['digest']==digest and not found[0]['expired'],name
+          Path('diagnostic-proof/exact-inputs.json').write_text(json.dumps({'run':r['id'],'head':r['head_sha'],'artifacts':expected},indent=2))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52707035465
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - name: Verify all835 source bytes and inject only reviewed diagnostic helper
+        run: |
+          set -euo pipefail
+          test "$(find pinned-source -type f | wc -l)" -eq 1
+          printf '%s  %s\n' 'b26f61e1a13010a1c58dac5694e08cdbc50847ae00977aa90757fbfd4d3671ea' 'pinned-source/Nexa-FA312-Source.zip' | sha256sum -c -
+          printf '%s  %s\n' 'b7a787d33b6360508a76a45185ca554485f1735f86d7213a840c27c3faf7f77b' 'security/nexa-312-focus-window/base-r03b-manifest.json' | sha256sum -c -
+          printf '%s  %s\n' 'b491da910297e57e0f325a0e4c0b4c786d594c95646db7ee4f672239756c8101' 'security/nexa-312-focus-window/NexaNativeLifecycleTestHarness.java' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          from zipfile import ZipFile
+          import stat,hashlib,json,shutil
+          p=Path('security/nexa-312-focus-window')
+          expected=json.loads((p/'base-r03b-manifest.json').read_text());assert len(expected)==835
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          with ZipFile('pinned-source/Nexa-FA312-Source.zip') as archive:
+              assert archive.testzip() is None
+              actual={}
+              for x in archive.infolist():
+                  n=PurePosixPath(x.filename);assert not n.is_absolute() and '..' not in n.parts
+                  assert not stat.S_ISLNK(x.external_attr>>16)
+                  if not x.is_dir():
+                      assert x.filename not in actual;actual[x.filename]=h(archive.read(x))
+              assert actual==expected and len(actual)==835
+              archive.extractall('nexa')
+          helper='app/src/androidTest/java/com/example/silenttimer/NexaNativeLifecycleTestHarness.java'
+          assert expected[helper]=='da8e6d2590ad640671db52bc16b8966ed9ffba44cdce9747df688ff18ee13a46'
+          shutil.copyfile(p/'NexaNativeLifecycleTestHarness.java',Path('nexa')/helper)
+          expected[helper]='b491da910297e57e0f325a0e4c0b4c786d594c95646db7ee4f672239756c8101'
+          actual={f.relative_to('nexa').as_posix():h(f.read_bytes()) for f in Path('nexa').rglob('*') if f.is_file()}
+          assert actual==expected and len(actual)==835
+          Path('diagnostic-proof/exact-source.json').write_text(json.dumps({'files':len(actual),'onlyChanged':helper,'exact':True}))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA312-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52707035465
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Exact unchanged native artifact parity
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' '71ba6d0a36be41a388538ccefb0d3a53378b7dc380da5a4b0b1700310f7612eb' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' 'b468854fee9b1feb4c84a3df33d596a18b0a169c28a4e1f72b3d588a466051d0' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' '39ac950c836c8f1904bca317a88bd36df662f8d7069b1de25148072d5bb6cacd' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          python3 nexa/tools/ocr_native/verify_310_native.py nexa/ocr-native | tee diagnostic-proof/native-verification.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile isolated Android debug and test packages only
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} assembleDebug assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../diagnostic-proof/isolated-badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='312' versionName='5.4.290'" ../diagnostic-proof/isolated-badging.txt
+          if [ '${{ matrix.mode }}' = capture ]; then grep -F "application-label:'Nexa QA Capture'" ../diagnostic-proof/isolated-badging.txt; else ! grep -F 'Nexa QA Capture' ../diagnostic-proof/isolated-badging.txt; fi
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual focused synthetic Android lifecycle methods (no settings/dismissal)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            adb shell getprop ro.build.version.sdk > ../diagnostic-proof/api.txt
+            adb shell getprop sys.boot_completed > ../diagnostic-proof/boot-completed.txt
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} -Pandroid.testInstrumentationRunnerArguments.class=com.example.silenttimer.NexaResumeExpiryTest,com.example.silenttimer.NexaBiometricLifecycleTest connectedDebugAndroidTest
+      - name: Preserve exact three actual XML methods and failure metadata
+        if: always()
+        working-directory: nexa
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET,shutil,json
+          reports=list(Path("app/build/outputs/androidTest-results/connected/debug").rglob("TEST-*.xml"))
+          assert len(reports)==1,reports
+          suite=ET.parse(reports[0]).getroot()
+          assert suite.get('tests')=='3',suite.attrib
+          names={(x.get('classname').split('.')[-1],x.get('name')) for x in suite.findall('testcase')}
+          expected={('NexaResumeExpiryTest','actualExpiredAssetsHistoryReturnsOnlyAfterPin'),('NexaResumeExpiryTest','actualExpiredReceiptModalRetiredAndCancelDoesNotReopen'),('NexaBiometricLifecycleTest','actualRepeatedHomeReturnRecreatesUnlockAndDoesNotExitAfterSuccess')}
+          assert names==expected,names
+          shutil.copyfile(reports[0],'../diagnostic-proof/actual-focus.xml')
+          Path('../diagnostic-proof/result.json').write_text(json.dumps({'tests':suite.get('tests'),'failures':suite.get('failures'),'errors':suite.get('errors'),'skips':suite.get('skipped')},indent=2))
+          assert all(suite.get(k,'0')=='0' for k in ('failures','errors','skipped')),suite.attrib
+          print("PASS exact three actual native focus/lifecycle methods")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nexa312-Focus-Window-API35-${{ matrix.mode }}
+          path: diagnostic-proof/**
+          if-no-files-found: warn
