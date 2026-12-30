@@ -1,0 +1,194 @@
+name: Nexa 312 isolated compile and runtime diagnostic
+on:
+  push:
+    branches: [nexa/pro-312-diagnostic]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api-level: 26
+            mode: default
+            flags: ''
+          - api-level: 35
+            mode: default
+            flags: ''
+          - api-level: 35
+            mode: capture
+            flags: '-PnexaQaCapture'
+    name: 312 diagnostic API ${{ matrix.api-level }} ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exact reviewed diagnostic commit only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 87851cbdd83392ee120f27503c61e792b379e756
+          python3 - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          s='security/nexa-pro312-stage/'
+          expected={('A','.github/workflows/nexa-pro312-stage-diagnostic.yml'),('A',s+'base-311-manifest.json'),('A',s+'manifest.json'),('A',s+'apply.py')}
+          expected|={('A',s+'overlay/'+r['path']) for r in json.loads(Path(s+'manifest.json').read_text())}
+          actual={tuple(row.split('\t')) for row in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected and len(expected)==49,actual
+          PY
+      - name: Verify accepted source and native artifact identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p stage-proof
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52459514174 > "$RUNNER_TEMP/accepted-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52459514174/artifacts?per_page=100' > "$RUNNER_TEMP/accepted-artifacts.json"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP'])
+          r=json.loads((t/'accepted-run.json').read_text())
+          assert r['id']==52459514174 and r['head_sha']=='87851cbdd83392ee120f27503c61e792b379e756'
+          assert r['status']=='completed' and r['conclusion']=='success'
+          rows=json.loads((t/'accepted-artifacts.json').read_text())['artifacts']
+          expected={'Nexa-FA311-Source':(18119845471,8246242,'sha256:d95d94a56516ecf9ed12f2216ce037fbe34eac680bbcd1aea0a49efc2f498583'),
+                    'Nexa-FA311-Native':(18118428195,14413190,'sha256:e2d2cfbd5f84ffe6a42d13a90171336405f847d9c692199adc06a70e46b2bdf3')}
+          for name,(identity,size,digest) in expected.items():
+              found=[x for x in rows if x['name']==name]
+              assert len(found)==1 and found[0]['id']==identity and found[0]['size_in_bytes']==size and found[0]['digest']==digest and not found[0]['expired'],name
+          Path('stage-proof/accepted-inputs.json').write_text(json.dumps({'run':r['id'],'head':r['head_sha'],'artifacts':expected},indent=2))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA311-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52459514174
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - name: Exact source baseline and reviewed overlay
+        run: |
+          set -euo pipefail
+          test "$(find pinned-source -type f | wc -l)" -eq 1
+          printf '%s  %s\n' '02760a3ca67c8455328768877d0dd66fc9d3e20b5b137b8f57e0cdac8a575099' 'pinned-source/Nexa-FA311-Source.zip' | sha256sum -c -
+          printf '%s  %s\n' '38c2ea30386fd607feacf12804b63d3244164e0d1493b628c15e5e242fe12398' 'security/nexa-pro312-stage/base-311-manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '71f89bfccee6b6efd74679a790ab79c74fb19ebb1e16016fd32def80e8c73545' 'security/nexa-pro312-stage/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '52e37a049909cbfd3bbd67a7e0bfba3c660a0500b00be3a5340b5fb17d7ed00f' 'security/nexa-pro312-stage/apply.py' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          import stat
+          with ZipFile('pinned-source/Nexa-FA311-Source.zip') as archive:
+              assert archive.testzip() is None
+              files=[x.filename for x in archive.infolist() if not x.is_dir()]
+              assert len(files)==810 and len(set(files))==810
+              for x in archive.infolist():
+                  p=PurePosixPath(x.filename);assert not p.is_absolute() and '..' not in p.parts
+                  assert not stat.S_ISLNK(x.external_attr>>16)
+          PY
+          mkdir nexa
+          unzip -q pinned-source/Nexa-FA311-Source.zip -d nexa
+          python3 security/nexa-pro312-stage/apply.py nexa apply | tee stage-proof/exact-312.json
+          python3 security/nexa-pro312-stage/apply.py nexa candidate | tee stage-proof/exact-inventory.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA311-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52459514174
+          github-token: ${{ github.token }}
+          path: nexa/ocr-native
+      - name: Exact native artifact parity
+        run: |
+          set -euo pipefail
+          test "$(find nexa/ocr-native -type f | wc -l)" -eq 4
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'nexa/ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          printf '%s  %s\n' 'a2ea66327e688fb975b4a041091067630d754e19f5c9296da0a8aa31f132d55c' 'nexa/ocr-native/native-build-evidence.json' | sha256sum -c -
+          printf '%s  %s\n' '2bda7945cf2e6552f5c1c4df251321e26d30fb9a1da5cae0b6424b9e586cb1d3' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar' | sha256sum -c -
+          printf '%s  %s\n' '76f4131a37a4e317a396c1b4862aefa9e626535dac85b86a28f74e013a5c403f' 'nexa/ocr-native/tesseract4android-4.9.0-nexa-png-1.6.59.aar.sha256' | sha256sum -c -
+          python3 nexa/tools/ocr_native/verify_310_native.py nexa/ocr-native | tee stage-proof/native-verification.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Exact pure receipt and session model checks
+        if: matrix.api-level == 26
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          mkdir jvm-stage
+          javac -encoding UTF-8 -d jvm-stage app/src/main/java/com/example/silenttimer/{ReceiptLotMath,ReceiptLotCodec,ReceiptLotDraft,ReceiptLotMark,ReceiptLotScan,ResumeRoutePolicy,SessionState}.java tools/312-stage-jvm/*.java
+          for x in ReceiptLotCodecTest ReceiptLotDraftTest ReceiptLotMarkTest ReceiptLotScanTest ResumeExpirySessionTest ResumeRoutePolicyTest; do java -cp jvm-stage "com.example.silenttimer.$x"; done | tee ../stage-proof/model-results.txt
+      - name: Reject QA capture combined with Pilot build before any signing
+        if: matrix.api-level == 26
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaQaCapture=true -PnexaPilot=true tasks > ../stage-proof/qa-pilot-rejection.txt 2>&1; then exit 1; fi
+          grep -F 'Screenshot QA cannot produce a Pilot package' ../stage-proof/qa-pilot-rejection.txt
+      - name: Compile isolated Android debug and test packages
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} assembleDebug assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../stage-proof/isolated-badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='312' versionName='5.4.290'" ../stage-proof/isolated-badging.txt
+          if [ '${{ matrix.mode }}' = capture ]; then grep -F "application-label:'Nexa QA Capture'" ../stage-proof/isolated-badging.txt; else ! grep -F 'Nexa QA Capture' ../stage-proof/isolated-badging.txt; fi
+      - name: Exact isolated lint (default only)
+        if: matrix.api-level == 26
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true lintDebug > ../stage-proof/lint-debug.txt 2>&1
+          cp app/build/reports/lint-results-debug.xml ../stage-proof/
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual synthetic receipt, security and resume entry points
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} -Pandroid.testInstrumentationRunnerArguments.class=com.example.silenttimer.NexaResumeExpiryTest,com.example.silenttimer.NexaReceiptExactUiTest,com.example.silenttimer.NexaBiometricLifecycleTest,com.example.silenttimer.R03OrbitLoginUiTest connectedDebugAndroidTest
+      - name: Verify exact six actual methods
+        working-directory: nexa
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          reports=list(Path("app/build/outputs/androidTest-results/connected/debug").rglob("TEST-*.xml"))
+          assert len(reports)==1,reports
+          suite=ET.parse(reports[0]).getroot()
+          assert suite.get('tests')=='6',suite.attrib
+          assert all(suite.get(k,'0')=='0' for k in ('failures','errors','skipped')),suite.attrib
+          actual={(x.get('classname').split('.')[-1],x.get('name')) for x in suite.findall('testcase')}
+          expected={('NexaResumeExpiryTest','actualExpiredAssetsHistoryReturnsOnlyAfterPin'),('NexaResumeExpiryTest','actualExpiredReceiptModalRetiredAndCancelDoesNotReopen'),
+                    ('NexaReceiptExactUiTest','actualReceiptPurchaseAndPartialSaleExactRialAmountsAfterReview'),
+                    ('NexaBiometricLifecycleTest','actualRepeatedHomeReturnRecreatesUnlockAndDoesNotExitAfterSuccess'),
+                    ('R03OrbitLoginUiTest','nativeEmptyLoginFitsReducedViewportBothModes'),('R03OrbitLoginUiTest','actualUnlockEntryReadOnlyAndSecure')}
+          assert actual==expected,actual
+          print("PASS exact six synthetic native methods; no real phone, owner key, permission or production settings")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nexa312-Stage-API${{ matrix.api-level }}-${{ matrix.mode }}
+          path: |
+            stage-proof/**
+            nexa/app/build/outputs/androidTest-results/**
+            nexa/app/build/reports/androidTests/**
+          if-no-files-found: warn
