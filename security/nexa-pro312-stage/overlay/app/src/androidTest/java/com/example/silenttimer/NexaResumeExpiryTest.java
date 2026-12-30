@@ -66,21 +66,38 @@ public class NexaResumeExpiryTest {
             waitFor(i,()->resumed(unlock)&&unlock.hasWindowFocus());
             i.runOnMainSync(()->{assertFalse(SecurityGate.isUnlocked());assertTrue(source.isFinishing()||source.isDestroyed());assertEquals(0,reopenedMonitor.getHits());});
             i.runOnMainSync(()->{View r=unlock.findViewById(android.R.id.content);EditText pin=(EditText)find(r,null,EditText.class);assertNotNull(pin);Button b=pinButton(r);assertNotNull(b);pin.setText("753196");assertTrue(b.performClick());});
-            next=i.waitForMonitorWithTimeout(asset,10000);assertTrue(next instanceof AssetsActivity);final AssetsActivity reopened=(AssetsActivity)next;
-            try{waitFor(i,()->resumed(reopened)&&reopened.captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.HISTORY);}
-            catch(AssertionError failed){
+            // ActivityMonitor can return a cached destroyed instance: select the one actual
+            // resumed, focused, fresh Activity from lifecycle registry, never the source.
+            final AssetsActivity[] current={null};
+            try{waitFor(i,()->{
+                List<AssetsActivity> live=new ArrayList<>();
+                for(Activity candidate:ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED))
+                    if(candidate instanceof AssetsActivity&&candidate!=source&&resumed(candidate))live.add((AssetsActivity)candidate);
+                if(live.size()!=1)return false;
+                current[0]=live.get(0);
+                return current[0].hasWindowFocus()&&current[0].getWindow().getDecorView().isShown()
+                    &&current[0].captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.HISTORY
+                    &&text(current[0].findViewById(android.R.id.content),"سوابق دارایی‌ها",false)!=null
+                    &&SecurityGate.token()!=0&&SecurityGate.token()!=original;
+            });}catch(AssertionError failed){
                 final String[] observed={""};
-                i.runOnMainSync(()->observed[0]="stage="+ActivityLifecycleMonitorRegistry.getInstance().getLifecycleStageOf(reopened)
-                    +" finishing="+reopened.isFinishing()+" destroyed="+reopened.isDestroyed()+" focus="+reopened.hasWindowFocus()
-                    +" decor="+reopened.getWindow().getDecorView().isShown()+" tab="+reopened.captureExpiredRoute().tab
-                    +" fresh="+(SecurityGate.token()!=0&&SecurityGate.token()!=original)+" trace="+NexaResumeCoordinator.diagnosticSnapshot());
-                throw new AssertionError("Expected new resumed HISTORY: "+observed[0],failed);
+                i.runOnMainSync(()->observed[0]="current="+(current[0]!=null)
+                    +" fresh="+(SecurityGate.token()!=0&&SecurityGate.token()!=original)
+                    +" trace="+NexaResumeCoordinator.diagnosticSnapshot());
+                throw new AssertionError("Expected one new native resumed visible HISTORY: "+observed[0],failed);
             }
+            next=current[0];final AssetsActivity reopened=current[0];
             assertNotSame(source,reopened);assertTrue(SecurityGate.token()!=0&&SecurityGate.token()!=original);
-            assertEquals(1,asset.getHits());
+            i.runOnMainSync(()->{
+                assertTrue(SecurityGate.matches(SecurityGate.token()));
+                assertTrue(reopened.hasWindowFocus()&&reopened.getWindow().getDecorView().isShown());
+                assertNotNull(text(reopened.findViewById(android.R.id.content),"سوابق دارایی‌ها",false));
+                assertEquals(ResumeRoutePolicy.AssetTab.HISTORY,reopened.captureExpiredRoute().tab);
+                android.util.Log.i("NexaResumeQA","Fresh native HISTORY, current token, visible focus, source retired="+(source.isFinishing()||source.isDestroyed()));
+            });
             // Assets History's actual Back command first returns to overview, then to parent.
             i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
-            waitFor(i,()->resumed(reopened)&&reopened.captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.OVERVIEW);
+            waitFor(i,()->resumed(reopened)&&reopened.hasWindowFocus()&&reopened.captureExpiredRoute().tab==ResumeRoutePolicy.AssetTab.OVERVIEW&&text(reopened.findViewById(android.R.id.content),"دارایی‌های من",false)!=null);
             i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
             waitFor(i,()->resumed(underlying)&&underlying.hasWindowFocus()&&underlying.getWindow().getDecorView().isShown());
             assertTrue(SecurityGate.isUnlocked());

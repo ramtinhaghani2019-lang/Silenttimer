@@ -26,12 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Exact reviewed diagnostic commit only
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 404f665492edf496ecd9b6a3959df285ff4e83ac
+          test "$(git rev-parse HEAD^)" = 1aa190ef1e574694df9f16af2a377d067ec49341
           python3 - <<'PY'
           import json,subprocess
           from pathlib import Path
@@ -77,7 +77,7 @@ jobs:
           test "$(find pinned-source -type f | wc -l)" -eq 1
           printf '%s  %s\n' '02760a3ca67c8455328768877d0dd66fc9d3e20b5b137b8f57e0cdac8a575099' 'pinned-source/Nexa-FA311-Source.zip' | sha256sum -c -
           printf '%s  %s\n' '38c2ea30386fd607feacf12804b63d3244164e0d1493b628c15e5e242fe12398' 'security/nexa-pro312-stage/base-311-manifest.json' | sha256sum -c -
-          printf '%s  %s\n' 'e9c1457aa7440cf41bb56c57c9c02aa68b2fb52aa284797d0c5a7521d22a9ff2' 'security/nexa-pro312-stage/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' 'b3ea83668952e6343a0076154e4c6d2fa3de4791b864f2400ed7ac10befdeb15' 'security/nexa-pro312-stage/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '52e37a049909cbfd3bbd67a7e0bfba3c660a0500b00be3a5340b5fb17d7ed00f' 'security/nexa-pro312-stage/apply.py' | sha256sum -c -
           python3 - <<'PY'
           from pathlib import PurePosixPath
