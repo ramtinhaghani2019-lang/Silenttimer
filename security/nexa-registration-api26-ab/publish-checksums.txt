@@ -1,0 +1,6 @@
+3bdcc3b7096306eedb1722e838a936db639e9c65cd15cae98913c1a95de28c7b  security/nexa-registration-api26-ab/RegistrationWindowDiagnostic.java
+147f46e31f8577a2cd034dd5a35d1faac509311f7707d0f5aac259d59860138a  security/nexa-registration-api26-ab/manifest.json
+c49bc9607d8c7a8273cfef72768c02950fdeba6c35c5a86c6362eb53334b6a44  security/nexa-registration-api26-ab/expected-tests.json
+935048f593aec37dbf9f5ec51f343efdd1c14b5b47b45e4e1ffed08e199ebbc3  security/nexa-registration-api26-ab/prepare.py
+1a2f4916d87f8843ec94e310eeddda25fa3376f8c3e6a9d462aeb913fa90f364  security/nexa-registration-api26-ab/run-selected-tests.sh
+c7ee89dde9f64ecdc7682f9aaa326eb9e31cf80e4f674a6e3c95cdf70466fc13  security/nexa-registration-api26-ab/verify-results.py

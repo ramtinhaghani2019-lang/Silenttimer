@@ -1,0 +1,44 @@
+{
+  "parent": "aa02c8e8bdc0ce937cec8160f933e5aa5db36fd5",
+  "source": {
+    "run": 52721323483,
+    "commit": "13734466019e84e4a556bba8583192a582f75b59",
+    "innerSHA256": "93232034a507c877b859d5f3d79ee9148cbf6f97fa60c7600cc6580c12cfc96e",
+    "artifact": 18228182065,
+    "size": 8300120,
+    "digest": "cab3c4f611c42a837b0b4f3d3c227bd7c26a5091fa49b2eeb19dd4928f872d93"
+  },
+  "native": {
+    "artifact": 18227923116,
+    "size": 14413194,
+    "digest": "08ca971a4815c29af4fd784cdddfe232944990ff0e03a42ba7550cc5ad7e0567"
+  },
+  "variants": {
+    "312": {
+      "beforeFiles": 835,
+      "beforeSHA256": "b7a787d33b6360508a76a45185ca554485f1735f86d7213a840c27c3faf7f77b",
+      "afterFiles": 836,
+      "afterSHA256": "0b7fdbd02e1e135819b243fc7e69251a5748fbbaacf8fedba6e78787839f3a94"
+    },
+    "315": {
+      "beforeFiles": 839,
+      "beforeSHA256": "4e43e992a1f294569af9025bc5c23bbbb9e8eab6daa49b620d0ea1706ac1b035",
+      "afterFiles": 840,
+      "afterSHA256": "cd082fba77867eb5e4ebd0efad2419302111dbe96492cf911a7c461faa701f38"
+    }
+  },
+  "updates": {
+    "app/src/androidTest/java/com/example/silenttimer/NexaLedgerRegistrationTest.java": {
+      "before": "6f9581be6a76336ed806669d3d930241263aed8abc37321b56ec616b292aed5b",
+      "after": "729c522dfc668ec1765d27112014e54f7a08d53a5a0928024d31aca569a8b078"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/FinanceRegistrationFlowTest.java": {
+      "before": "797b3824ee5c71c5bfdc69c67d670e7f8982b5c937d48c18b3046f0d7879d5dd",
+      "after": "1f39965514889f84168718c29870cebcc437840cd348fbf689be2bb3342d60d0"
+    },
+    "app/src/androidTest/java/com/example/silenttimer/RegistrationWindowDiagnostic.java": {
+      "before": null,
+      "after": "3bdcc3b7096306eedb1722e838a936db639e9c65cd15cae98913c1a95de28c7b"
+    }
+  }
+}

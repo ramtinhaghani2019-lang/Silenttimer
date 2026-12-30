@@ -1,0 +1,17 @@
+{
+  "26": {
+    "com.example.silenttimer.NexaLedgerRegistrationTest": [
+      "emptyQuickRegistrationCancelIsReadOnly",
+      "existingPartySearchOpensExactDraftWithoutChanges",
+      "filteringChangesResultPositionButOpensOnlyBoundPartyAndKeepsData",
+      "explicitFirstPartyCreationContinuesAndDraftCancelDoesNotWriteTransaction",
+      "guidedDuplicateNameDoesNotOverwriteExistingMetadata"
+    ],
+    "com.example.silenttimer.FinanceRegistrationFlowTest": [
+      "setupCancellationDoesNotCreateDefinitions",
+      "invalidSecondNameDoesNotPartiallyWriteThenContinues",
+      "existingAccountAndBudgetArePreserved",
+      "preparedBookBypassesSetupAndKeepsExistingEntry"
+    ]
+  }
+}
