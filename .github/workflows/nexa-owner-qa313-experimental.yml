@@ -12,14 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 3
+          fetch-depth: 4
           persist-credentials: false
       - name: Require exact independent reviewed parent and added paths
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 7f003684d23d66751e6aed385b56bd9d439b4912
-          test "$(git rev-parse HEAD^^)" = 13734466019e84e4a556bba8583192a582f75b59
-          printf '%s  %s\n' 'b5aab040e8fc372d95c6929a1de955871cb47e96a93b2c8dcf305e3b23f08ead' 'security/nexa-owner-qa313/publish-checksums.txt' | sha256sum -c -
+          test "$(git rev-parse HEAD^)" = 89ebaa7ccc5d08b8ebbd44b42fc0f90f6d17b6d1
+          test "$(git rev-parse HEAD^^)" = 7f003684d23d66751e6aed385b56bd9d439b4912
+          test "$(git rev-parse HEAD^^^)" = 13734466019e84e4a556bba8583192a582f75b59
+          printf '%s  %s\n' 'e15f495bee5789c7cc53b5ef25c92974297c7f094bbf24e320a405bb74cb377d' 'security/nexa-owner-qa313/publish-checksums.txt' | sha256sum -c -
           sha256sum -c security/nexa-owner-qa313/publish-checksums.txt
           python3 - <<'PY2'
           from pathlib import Path
@@ -28,8 +29,8 @@ jobs:
           for line in Path('security/nexa-owner-qa313/publish-checksums.txt').read_text().splitlines():expected.add(('A',line.split('  ',1)[1]))
           actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','13734466019e84e4a556bba8583192a582f75b59','HEAD'],text=True).splitlines()}
           assert actual==expected,actual
-          r02={tuple(s.split("\t")) for s in subprocess.check_output(["git","diff","--name-status","HEAD^","HEAD"],text=True).splitlines()}
-          assert r02=={("M",".github/workflows/nexa-owner-qa313-experimental.yml"),("M","security/nexa-owner-qa313/build-pair.sh"),("M","security/nexa-owner-qa313/publish-checksums.txt")},r02
+          r03={tuple(s.split("\t")) for s in subprocess.check_output(["git","diff","--name-status","HEAD^","HEAD"],text=True).splitlines()}
+          assert r03=={("M",".github/workflows/nexa-owner-qa313-experimental.yml"),("M","security/nexa-owner-qa313/build-pair.sh"),("M","security/nexa-owner-qa313/publish-checksums.txt")},r03
           PY2
       - name: Verify completed exact R05 artifacts
         env:

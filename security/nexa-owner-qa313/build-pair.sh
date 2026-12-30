@@ -45,32 +45,49 @@ reject(){
  if ! gradle --no-daemon "${qa_flags[@]}" tasks --all > "$tasklog" 2>&1; then
    show_failure 'positive owner QA tasks' "$tasklog"
  fi
- if ! grep -E '^assembleRelease([[:space:]]|$)' "$tasklog"; then
-   show_failure 'missing release task' "$tasklog"
+ # Gradle root tasks --all emits qualified app:assembleRelease (observed R02b).
+ # A similarly named task, root task, or description is not proof of the app variant.
+ if ! grep -E '^(:?app:assembleRelease)([[:space:]]|$)' "$tasklog"; then
+   show_failure 'missing qualified app release task' "$tasklog"
  fi
- if grep -E '^assembleDebug([[:space:]]|$)' "$tasklog"; then
-   show_failure 'unexpected debug variant' "$tasklog"
+ # Reject ANY app/root debug task token, not just assembleDebug. Three exact
+ # observed release-only metadata/symbol tasks refer to native debug symbols,
+ # not to a Debug build variant.
+ debug_tasks="$(awk '
+   $1 ~ /^(:?app:)?[[:alnum:]_]*Debug[[:alnum:]_]*$/ {
+     name=$1; sub(/^:?app:/,"",name);
+     if (name!="extractReleaseNativeDebugMetadata" &&
+         name!="mergeReleaseNativeDebugMetadata" &&
+         name!="stripReleaseDebugSymbols") print $1
+   }' "$tasklog")"
+ if [ -n "$debug_tasks" ]; then
+   printf '%s\n' "$debug_tasks"
+   show_failure 'unexpected debug variant task' "$tasklog"
  fi
- echo 'PASS release task present; debug variant absent'
- # No debug APK output regardless of command result.
- echo 'BEGIN debug build guard'
+ echo 'PASS qualified app release task present; debug variant tasks absent'
+ # No debug APK output regardless of command result. An exact module task
+ # must be absent; no successful no-op or unrelated Gradle failure qualifies.
+ echo 'BEGIN qualified debug build guard'
  debuglog="$repo/pair/negative-debug.txt"
- if gradle --no-daemon "${qa_flags[@]}" assembleDebug > "$debuglog" 2>&1; then
-   echo 'Debug request returned success; checking that no APK was generated'
- elif ! grep -Eq "Task 'assembleDebug' not found|Cannot locate tasks that match 'assembleDebug'" "$debuglog"; then
-   show_failure 'debug request failed outside expected absent-task guard' "$debuglog"
- fi
+ debug_status=0
+ gradle --no-daemon "${qa_flags[@]}" :app:assembleDebug > "$debuglog" 2>&1 || debug_status=$?
  if [ -n "$(find app/build/outputs/apk -type f -name '*.apk' 2>/dev/null || true)" ]; then
    show_failure 'debug request generated APK' "$debuglog"
  fi
- echo 'PASS no debug APK'
+ if [ "$debug_status" -eq 0 ]; then
+   show_failure 'qualified debug request unexpectedly succeeded' "$debuglog"
+ fi
+ if ! grep -Eq "Task '(assembleDebug|:app:assembleDebug)' not found|Cannot locate tasks that match ':app:assembleDebug'" "$debuglog"; then
+   show_failure 'debug request failed outside expected absent-task guard' "$debuglog"
+ fi
+ echo 'PASS qualified debug task absent; no debug APK'
  echo 'BEGIN actual QA313 release compile'
- gradle --no-daemon "${qa_flags[@]}" assembleRelease
+ gradle --no-daemon "${qa_flags[@]}" :app:assembleRelease
  cp app/build/outputs/apk/release/app-release-unsigned.apk "$repo/pair/QA313-unsigned.apk"
 )
 (
  cd "$work/restore"
- gradle --no-daemon "${secure_flags[@]}" assembleRelease
+ gradle --no-daemon "${secure_flags[@]}" :app:assembleRelease
  cp app/build/outputs/apk/release/app-release-unsigned.apk "$repo/pair/secure314-unsigned.apk"
 )
 # Instrumentation APK only from a separate test checkout; never in either candidate binary.
@@ -82,7 +99,7 @@ p=Path('app/build.gradle');s=p.read_text();assert s.count('android {\n')==1
 p.write_text(s.replace('android {\n','android {\n    testBuildType "release"\n',1))
 PY2
  cp "$payload/OwnerQaPilotTransitionFixture.java" app/src/androidTest/java/com/example/silenttimer/
- gradle --no-daemon "${qa_flags[@]}" assembleReleaseAndroidTest
+ gradle --no-daemon "${qa_flags[@]}" :app:assembleReleaseAndroidTest
  mapfile -t tests < <(find app/build/outputs/apk/androidTest -type f -name '*.apk')
  test "${#tests[@]}" -eq 1
  cp "${tests[0]}" "$repo/pair/fixture-test.apk"
