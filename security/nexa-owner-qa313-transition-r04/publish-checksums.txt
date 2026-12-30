@@ -1,0 +1,3 @@
+e70ab7994941d7828d3f068cc1aff269e62c0e2583b2deea71f7b2fc3c0a9528  security/nexa-owner-qa313-transition-r04/transition.sh
+e10561e7aa13a1fec09f5f13e4b056c0bac5c1da3769be2effe18702e2e771dd  security/nexa-owner-qa313-transition-r04/verify-pinned.py
+0c81c6838a18cb3b531d44e57fc426dab015a1aa6910334dba38b319a26c73f6  security/nexa-owner-qa313-transition-r04/manifest.json

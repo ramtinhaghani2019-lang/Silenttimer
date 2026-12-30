@@ -1,0 +1,105 @@
+{
+  "parent": "109b588d0dfdcb0a9c66fc738e64b1174a2f4efa",
+  "parentTree": "4e69840a1d009f5524b29095c70f4f99a5ad3dc3",
+  "r05": {
+    "run": 52721323483,
+    "head": "13734466019e84e4a556bba8583192a582f75b59",
+    "status": "completed",
+    "conclusion": "failure"
+  },
+  "r03": {
+    "run": 52739123115,
+    "head": "b47580788074323e0122e60af6926cc7547e1fcc",
+    "status": "completed",
+    "conclusion": "failure",
+    "buildJob": 163227619271
+  },
+  "baseline": {
+    "run": 52745112533,
+    "head": "109b588d0dfdcb0a9c66fc738e64b1174a2f4efa",
+    "status": "completed",
+    "conclusion": "success",
+    "jobs": {
+      "build-fixture": 163247796828,
+      "Actual synthetic predecessor312 baseline only API26": 163248295416,
+      "Actual synthetic predecessor312 baseline only API35": 163248295378
+    }
+  },
+  "artifacts": {
+    "309": {
+      "run": 52721323483,
+      "name": "Nexa-FA312-Upgrade-Baseline-309",
+      "id": 18226974475,
+      "size": 8162711,
+      "sha": "eccd044dfe46e50c4db6ab0a7d95abef67e3c8d03d0a63d139f39c5d94de6680",
+      "dest": "pinned-previous"
+    },
+    "311": {
+      "run": 52721323483,
+      "name": "Nexa-FA312-Upgrade-Baseline-311",
+      "id": 18228685828,
+      "size": 8246282,
+      "sha": "51591401c00ba6fdbe5e426878ece9cf2e65e2e0fc2dde7cfb1525a2c34540fa",
+      "dest": "pinned-previous"
+    },
+    "312": {
+      "run": 52721323483,
+      "name": "Nexa-FA312-Pilot-Unsigned",
+      "id": 18228832015,
+      "size": 20760178,
+      "sha": "6266b4f39374ba8c5d60b0c7d9d4fe67f1400c3474224636cb701e7fe284af22",
+      "dest": "pinned-previous"
+    },
+    "source": {
+      "run": 52721323483,
+      "name": "Nexa-FA312-Source",
+      "id": 18228182065,
+      "size": 8300120,
+      "sha": "cab3c4f611c42a837b0b4f3d3c227bd7c26a5091fa49b2eeb19dd4928f872d93",
+      "dest": "pinned-source"
+    },
+    "native": {
+      "run": 52721323483,
+      "name": "Nexa-FA312-Native",
+      "id": 18227923116,
+      "size": 14413194,
+      "sha": "08ca971a4815c29af4fd784cdddfe232944990ff0e03a42ba7550cc5ad7e0567",
+      "dest": "pinned-native"
+    },
+    "pair": {
+      "run": 52739123115,
+      "name": "OwnerQa313-Secure314-CI-Unsigned-NotForDelivery",
+      "id": 18236257663,
+      "size": 42984403,
+      "sha": "00e180b29acd0657ab66a18dc486f9725c82bea89972dc22066106bb939941ee",
+      "dest": "r03-pair"
+    },
+    "fixture": {
+      "run": 52745112533,
+      "name": "OwnerQa313-Predecessor312-CI-Fixture-Only",
+      "id": 18238019629,
+      "size": 1458629,
+      "sha": "86fcf44310c52977e37bc0a3216e88713ccf9d52a4b28681f84f5ba46111c77d",
+      "dest": "fixture-output"
+    },
+    "proof26": {
+      "run": 52745112533,
+      "name": "OwnerQa313-Predecessor312-Baseline-API26",
+      "id": 18238581508,
+      "size": 7454,
+      "sha": "1b16fea4ac698e58753f20e2f482ae97977bcdff5d1b651ce9f98e18e9b422e4"
+    },
+    "proof35": {
+      "run": 52745112533,
+      "name": "OwnerQa313-Predecessor312-Baseline-API35",
+      "id": 18239275898,
+      "size": 7562,
+      "sha": "7d4770834a649ac27da4eb5cf0e94db4e9f4259625777e2b3773f0d14e21123e"
+    }
+  },
+  "inner": {
+    "r03-pair/QA313-unsigned.apk": "e43eca687fee993ec2b7e4107a31fe72a901de1852517b412db58460419d268f",
+    "r03-pair/secure314-unsigned.apk": "95707131dda80336be1b442d9b6e60e22fc9e2a49ad6948760eb75c0cbcaf0c6",
+    "fixture-output/fixture-test.apk": "4f4cfe10d3ef9f11a4118f20d33e666a070d4073cdbb9dda8f1eaac4943b98ee"
+  }
+}
