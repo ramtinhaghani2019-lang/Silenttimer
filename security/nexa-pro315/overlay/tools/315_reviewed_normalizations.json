@@ -1,0 +1,470 @@
+{
+  "MainActivity": {
+    "before": "7ff10bca6be836bc44ed6e5cfbb63871481efd634405639154be42a9a4420903",
+    "after": "e15a4ff51c459cdcaa1912d764562019e23967e3584ed1990425e3e55b3c8832",
+    "hunks": [
+      [
+        45,
+        48,
+        [
+          "    private TextView homeWeatherValue,orbitReminderCount,orbitTodoCount;\n",
+          "    private Button homeLedgerEye;\n",
+          "    private boolean homeLedgerRendered;\n"
+        ],
+        [
+          "    private TextView personalExpenseValue,personalBudgetValue,orbitReminderCount,orbitTodoCount,orbitBudgetPercent;\n",
+          "    private android.widget.ProgressBar orbitBudgetProgress;\n"
+        ]
+      ],
+      [
+        80,
+        81,
+        [
+          "        LedgerPrivacyUi.hide();maskHomeLedger();\n"
+        ],
+        []
+      ],
+      [
+        157,
+        158,
+        [
+          "        renderHomeLedger();refreshHomeWeather(System.currentTimeMillis());\n"
+        ],
+        []
+      ],
+      [
+        223,
+        224,
+        [
+          "        maskHomeLedger();\n"
+        ],
+        []
+      ],
+      [
+        396,
+        408,
+        [
+          "        // Weather replaces the former personal-income/expense home tiles only.\n",
+          "        // The bottom Finance route and module directory remain unchanged.\n",
+          "        LinearLayout weather=R03OrbitHomeUi.balanceCard(this,\"هواشناسی\",\"weather\",R03HomeUi.accent(this),false);\n",
+          "        homeWeatherValue=R03HomeUi.secondary(this,\"انتخاب شهر و مشاهده پیش‌بینی\");\n",
+          "        homeWeatherValue.setMaxLines(3);\n",
+          "        weather.addView(homeWeatherValue,UiKit.matchWrap(this,5,0));\n",
+          "        R03HomeUi.destination(this,weather,\"هواشناسی؛ مشاهده وضعیت و پیش‌بینی هوا\",R03HomeUi.accent(this));\n",
+          "        weather.setOnClickListener(v->startActivity(new Intent(this,WeatherActivity.class)));\n",
+          "        sectionFor(root,\"finance\").addView(weather,UiKit.matchWrap(this,0,9));\n",
+          "        refreshHomeWeather(System.currentTimeMillis());\n",
+          "        LinearLayout financeHeader=new LinearLayout(this);\n",
+          "        financeHeader.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);financeHeader.setGravity(Gravity.CENTER_VERTICAL);\n"
+        ],
+        [
+          "        // Reference dashboard: four live, semantically colored financial tiles.\n",
+          "        // Unlike the visual mock-up, no sample balance is ever displayed.\n",
+          "        TextView personalHeading=R03HomeUi.sectionLabel(this,\"درآمد و هزینه شخصی\");\n",
+          "        sectionFor(root,\"finance\").addView(personalHeading,UiKit.matchWrap(this,0,5));\n",
+          "        LinearLayout personalGrid=new LinearLayout(this);personalGrid.setOrientation(LinearLayout.VERTICAL);personalGrid.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);\n",
+          "        LinearLayout expense=R03OrbitHomeUi.balanceCard(this,\"هزینه‌های امروز\",\"bills\",R03HomeUi.accent(this),false);\n",
+          "        personalExpenseValue=R03HomeUi.money(this,\"در حال خواندن\",R03OrbitHomeUi.titleColor(this));\n",
+          "        expense.addView(personalExpenseValue,UiKit.matchWrap(this,6,0));\n",
+          "        R03HomeUi.destination(this,expense,\"هزینه‌های امروز؛ دفتر درآمد و هزینه\",R03HomeUi.accent(this));\n",
+          "        expense.setOnClickListener(v->startActivity(new Intent(this,PersonalFinanceActivity.class)));\n",
+          "        LinearLayout budget=R03OrbitHomeUi.balanceCard(this,\"مانده بودجهٔ ماه\",\"assets\",R03HomeUi.positive(this),true);\n",
+          "        personalBudgetValue=R03HomeUi.money(this,\"در حال خواندن\",R03OrbitHomeUi.WHITE);\n",
+          "        personalBudgetValue.setAutoSizeTextTypeUniformWithConfiguration(13,25,1,TextView.AUTO_SIZE_TEXT_TYPE_UNIFORM);\n",
+          "        budget.addView(personalBudgetValue,UiKit.matchWrap(this,8,0));\n",
+          "        orbitBudgetProgress=new android.widget.ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);\n",
+          "        orbitBudgetProgress.setMax(1000);orbitBudgetProgress.setProgressTintList(android.content.res.ColorStateList.valueOf(R03OrbitHomeUi.heroAccent(this)));\n",
+          "        orbitBudgetProgress.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0xFF5965A3));\n",
+          "        orbitBudgetProgress.setVisibility(View.GONE);\n",
+          "        LinearLayout.LayoutParams progressParams=new LinearLayout.LayoutParams(-1,UiKit.dp(this,6));\n",
+          "        progressParams.topMargin=UiKit.dp(this,9);budget.addView(orbitBudgetProgress,progressParams);\n",
+          "        orbitBudgetPercent=R03OrbitHomeUi.agendaText(this,\"\",false,11);\n",
+          "        orbitBudgetPercent.setVisibility(View.GONE);budget.addView(orbitBudgetPercent,UiKit.matchWrap(this,4,0));\n",
+          "        R03HomeUi.destination(this,budget,\"مانده بودجه ماه؛ دفتر درآمد و هزینه\",R03HomeUi.accent(this));\n",
+          "        budget.setOnClickListener(v->startActivity(new Intent(this,PersonalFinanceActivity.class)));\n",
+          "        R03OrbitHomeUi.personalPair(this,personalGrid,budget,expense);\n",
+          "        sectionFor(root,\"finance\").addView(personalGrid,UiKit.matchWrap(this,0,7));\n"
+        ]
+      ],
+      [
+        409,
+        413,
+        [
+          "        financeHeader.addView(financeHeading,new LinearLayout.LayoutParams(0,-2,1f));\n",
+          "        homeLedgerEye=LedgerPrivacyUi.eye(this,()->renderHomeLedger());\n",
+          "        financeHeader.addView(homeLedgerEye,new LinearLayout.LayoutParams(-2,-2));\n",
+          "        sectionFor(root,\"finance\").addView(financeHeader,UiKit.matchWrap(this,0,5));\n"
+        ],
+        [
+          "        sectionFor(root,\"finance\").addView(financeHeading,UiKit.matchWrap(this,0,5));\n"
+        ]
+      ],
+      [
+        417,
+        418,
+        [
+          "        financeReceiptValue=R03HomeUi.money(this,LedgerAmountVisibility.MASK,R03HomeUi.positive(this));\n"
+        ],
+        [
+          "        financeReceiptValue=R03HomeUi.money(this,\"۰\",R03HomeUi.positive(this));\n"
+        ]
+      ],
+      [
+        422,
+        423,
+        [
+          "        financePaymentValue=R03HomeUi.money(this,LedgerAmountVisibility.MASK,R03HomeUi.accent(this));\n"
+        ],
+        [
+          "        financePaymentValue=R03HomeUi.money(this,\"۰\",R03HomeUi.accent(this));\n"
+        ]
+      ],
+      [
+        427,
+        428,
+        [
+          "        financeCreditValue=R03HomeUi.money(this,LedgerAmountVisibility.MASK,R03HomeUi.positive(this));\n"
+        ],
+        [
+          "        financeCreditValue=R03HomeUi.money(this,\"۰\",R03HomeUi.positive(this));\n"
+        ]
+      ],
+      [
+        432,
+        433,
+        [
+          "        financeDebtValue=R03HomeUi.money(this,LedgerAmountVisibility.MASK,R03HomeUi.negative(this));\n"
+        ],
+        [
+          "        financeDebtValue=R03HomeUi.money(this,\"۰\",R03HomeUi.negative(this));\n"
+        ]
+      ],
+      [
+        439,
+        440,
+        [
+          "        renderHomeLedger();\n"
+        ],
+        []
+      ],
+      [
+        698,
+        699,
+        [
+          "        if(homeLedgerRendered!=LedgerPrivacyUi.shown(this))renderHomeLedger();\n"
+        ],
+        []
+      ],
+      [
+        792,
+        794,
+        [
+          "        if(HomeRefreshGate.due(now,lastFinanceRefresh,HomeRefreshGate.FINANCE_MS)){\n",
+          "            lastFinanceRefresh=now;renderHomeLedger();refreshHomeWeather(now);\n"
+        ],
+        [
+          "        if(financeDebtValue!=null && financeCreditValue!=null\n",
+          "                && HomeRefreshGate.due(now,lastFinanceRefresh,HomeRefreshGate.FINANCE_MS)){\n",
+          "            lastFinanceRefresh=now;\n",
+          "            long owed=0,receivable=0;\n",
+          "            for(NexaStore.LedgerParty p:NexaStore.ledgerParties(this)){\n",
+          "                long balance=NexaStore.ledgerBalance(this,p.id);\n",
+          "                if(balance<0)owed+=balance==Long.MIN_VALUE?Long.MAX_VALUE:-balance;\n",
+          "                else if(balance>0)receivable+=balance;\n",
+          "            }\n",
+          "            financeDebtValue.setText(PersianFinancialDisplay.amount(owed));\n",
+          "            financeCreditValue.setText(PersianFinancialDisplay.amount(receivable));\n",
+          "            long receipts=0,payments=0;\n",
+          "            for(NexaStore.LedgerEntry entry:NexaStore.ledgerEntries(this)){\n",
+          "                if(\"RECEIPT\".equals(entry.kind))receipts+=Math.max(0,entry.amount);\n",
+          "                if(\"PAYMENT\".equals(entry.kind))payments+=Math.max(0,entry.amount);\n",
+          "            }\n",
+          "            financeReceiptValue.setText(PersianFinancialDisplay.amount(receipts));\n",
+          "            financePaymentValue.setText(PersianFinancialDisplay.amount(payments));\n",
+          "            // New journal is deliberately separate from legacy debt/credit and assets.\n",
+          "            if(personalExpenseValue!=null&&personalBudgetValue!=null){\n",
+          "                try{\n",
+          "                    PersonalFinance.Book personal=PersonalFinanceStore.load(this);\n",
+          "                    java.util.Calendar day=java.util.Calendar.getInstance();day.setTimeInMillis(now);\n",
+          "                    day.set(java.util.Calendar.HOUR_OF_DAY,0);day.set(java.util.Calendar.MINUTE,0);day.set(java.util.Calendar.SECOND,0);day.set(java.util.Calendar.MILLISECOND,0);\n",
+          "                    long startDay=day.getTimeInMillis();day.add(java.util.Calendar.DAY_OF_MONTH,1);long endDay=day.getTimeInMillis();\n",
+          "                    long expenseToday=0L;\n",
+          "                    for(PersonalFinance.Entry entry:personal.entries)if(PersonalFinance.EXPENSE.equals(entry.kind)&&entry.when>=startDay&&entry.when<endDay)expenseToday=Math.addExact(expenseToday,entry.rial);\n",
+          "                    String month=PersonalFinance.month(now);long monthlyBudget=personal.budget(month);\n",
+          "                    personalExpenseValue.setText(R03HomeUi.faDigits(PersonalFinance.toman(expenseToday)));\n",
+          "                    if(monthlyBudget<=0){personalBudgetValue.setText(\"تعیین نشده\");personalBudgetValue.setTextColor(R03OrbitHomeUi.PALE);updateOrbitBudget(0,0);}\n",
+          "                    else{long monthlyExpense=personal.totals(month,null,null).expense;long remaining=Math.subtractExact(monthlyBudget,monthlyExpense);personalBudgetValue.setText(R03HomeUi.faDigits(PersonalFinance.toman(remaining)));personalBudgetValue.setTextColor(remaining<0?R03OrbitHomeUi.budgetNegative():R03OrbitHomeUi.WHITE);updateOrbitBudget(monthlyBudget,monthlyExpense);}\n",
+          "                }catch(Exception e){personalExpenseValue.setText(\"در دسترس نیست\");personalBudgetValue.setText(\"در دسترس نیست\");personalBudgetValue.setTextColor(R03OrbitHomeUi.PALE);updateOrbitBudget(0,0);}\n",
+          "            }\n"
+        ]
+      ],
+      [
+        819,
+        852,
+        [
+          "    private void maskHomeLedger(){\n",
+          "        homeLedgerRendered=false;\n",
+          "        LedgerPrivacyUi.text(financeDebtValue,\"\",false);LedgerPrivacyUi.text(financeCreditValue,\"\",false);\n",
+          "        LedgerPrivacyUi.text(financeReceiptValue,\"\",false);LedgerPrivacyUi.text(financePaymentValue,\"\",false);\n",
+          "        LedgerPrivacyUi.update(this,homeLedgerEye,false);\n",
+          "    }\n",
+          "    private void renderHomeLedger(){\n",
+          "        if(financeDebtValue==null||financeCreditValue==null||financeReceiptValue==null||financePaymentValue==null)return;\n",
+          "        if(!LedgerPrivacyUi.shown(this)){maskHomeLedger();return;}\n",
+          "        homeLedgerRendered=true;LedgerPrivacyUi.update(this,homeLedgerEye,true);\n",
+          "        long owed=0,receivable=0;\n",
+          "        for(NexaStore.LedgerParty p:NexaStore.ledgerParties(this)){\n",
+          "            long balance=NexaStore.ledgerBalance(this,p.id);\n",
+          "            if(balance<0)owed+=balance==Long.MIN_VALUE?Long.MAX_VALUE:-balance;\n",
+          "            else if(balance>0)receivable+=balance;\n",
+          "        }\n",
+          "        long receipts=0,payments=0;\n",
+          "        for(NexaStore.LedgerEntry entry:NexaStore.ledgerEntries(this)){\n",
+          "            if(\"RECEIPT\".equals(entry.kind))receipts+=Math.max(0,entry.amount);\n",
+          "            if(\"PAYMENT\".equals(entry.kind))payments+=Math.max(0,entry.amount);\n",
+          "        }\n",
+          "        LedgerPrivacyUi.text(financeDebtValue,PersianFinancialDisplay.amount(owed),true);\n",
+          "        LedgerPrivacyUi.text(financeCreditValue,PersianFinancialDisplay.amount(receivable),true);\n",
+          "        LedgerPrivacyUi.text(financeReceiptValue,PersianFinancialDisplay.amount(receipts),true);\n",
+          "        LedgerPrivacyUi.text(financePaymentValue,PersianFinancialDisplay.amount(payments),true);\n",
+          "    }\n",
+          "    private void refreshHomeWeather(long now){\n",
+          "        if(homeWeatherValue==null)return;\n",
+          "        String city=WeatherRepository.savedCity(this);WeatherRepository.Data data=WeatherRepository.cached(this);\n",
+          "        String label=HomeWeatherPreview.text(city,data==null?null:data.city,data==null?null:data.summary,\n",
+          "                data==null?-1:data.code,data==null?Double.NaN:data.temp,\n",
+          "                data==null?0:data.updatedAt,data==null?0:data.observedAt,now);\n",
+          "        homeWeatherValue.setText(R03HomeUi.faDigits(label));\n"
+        ],
+        [
+          "    private void updateOrbitBudget(long cap,long expense){\n",
+          "        if(orbitBudgetProgress==null||orbitBudgetPercent==null)return;\n",
+          "        String percent=R03OrbitHomeUi.budgetPercent(cap,expense);\n",
+          "        boolean visible=!percent.isEmpty();\n",
+          "        orbitBudgetProgress.setVisibility(visible?View.VISIBLE:View.GONE);\n",
+          "        orbitBudgetPercent.setVisibility(visible?View.VISIBLE:View.GONE);\n",
+          "        orbitBudgetProgress.setProgress(R03OrbitHomeUi.budgetProgress(cap,expense));\n",
+          "        orbitBudgetPercent.setText(percent);\n"
+        ]
+      ]
+    ]
+  },
+  "LedgerActivity": {
+    "before": "2bb59daf086363a9fc8d3478ff4c99745cef3b35cd93de47ef21d98b6afabac2",
+    "after": "b6b3eb6cdbd47161dfd47bce239d6734ec9cfd2c607e94f7ab38497aec76e20f",
+    "hunks": [
+      [
+        37,
+        73,
+        [
+          "    private Button ledgerEye;\n",
+          "    private boolean privacyPaused,privacyRendered;\n",
+          "    private Runnable activePartyRefresh;\n",
+          "    private AlertDialog activeDeleteDialog;\n",
+          "    private NexaStore.LedgerEntry activeDeleteEntry;\n",
+          "    private final Handler privacyHandler=new Handler(Looper.getMainLooper());\n",
+          "    private final Runnable privacyTick=new Runnable(){@Override public void run(){\n",
+          "        if(isFinishing()||isDestroyed()||privacyPaused)return;\n",
+          "        if(privacyRendered!=amountsShown())refreshPrivacyViews();\n",
+          "        privacyHandler.postDelayed(this,250L);\n",
+          "    }};\n",
+          "    private boolean amountsShown(){return !privacyPaused&&LedgerPrivacyUi.shown(this);}\n",
+          "    private String displayMoney(long value){return LedgerAmountVisibility.display(amountsShown(),money(value));}\n",
+          "    private String displaySignedMoney(long value,boolean plus){\n",
+          "        return LedgerAmountVisibility.display(amountsShown(),(plus&&value>=0?\"+\":\"\")+NumberFormatUtil.grouped(value)+\" تومان\");\n",
+          "    }\n",
+          "    private void refreshPrivacyViews(){\n",
+          "        if(list==null)return;\n",
+          "        render();\n",
+          "        if(activePartyRefresh!=null)activePartyRefresh.run();\n",
+          "        if(activeDeleteDialog!=null&&activeDeleteDialog.isShowing()&&activeDeleteEntry!=null)\n",
+          "            activeDeleteDialog.setMessage(kindLabel(activeDeleteEntry.kind)+\" • \"+displayMoney(activeDeleteEntry.amount));\n",
+          "    }\n",
+          "    @Override protected void onResume(){\n",
+          "        super.onResume();privacyPaused=false;refreshPrivacyViews();\n",
+          "        privacyHandler.removeCallbacks(privacyTick);privacyHandler.postDelayed(privacyTick,250L);\n",
+          "    }\n",
+          "    @Override protected void onPause(){\n",
+          "        privacyHandler.removeCallbacks(privacyTick);privacyPaused=true;\n",
+          "        if(privacyRendered)refreshPrivacyViews();\n",
+          "        super.onPause();\n",
+          "    }\n",
+          "    @Override protected void onDestroy(){\n",
+          "        privacyHandler.removeCallbacks(privacyTick);activePartyRefresh=null;activeDeleteDialog=null;activeDeleteEntry=null;\n",
+          "        super.onDestroy();\n",
+          "    }\n"
+        ],
+        []
+      ],
+      [
+        131,
+        137,
+        [
+          "        LinearLayout privacyHeader=new LinearLayout(this);\n",
+          "        privacyHeader.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);privacyHeader.setGravity(Gravity.CENTER_VERTICAL);\n",
+          "        privacyHeader.addView(intro,new LinearLayout.LayoutParams(0,-2,1f));\n",
+          "        ledgerEye=LedgerPrivacyUi.eye(this,()->refreshPrivacyViews());\n",
+          "        privacyHeader.addView(ledgerEye,new LinearLayout.LayoutParams(-2,-2));\n",
+          "        root.addView(privacyHeader,UiKit.matchWrap(this,0,10));\n"
+        ],
+        [
+          "        root.addView(intro,UiKit.matchWrap(this,0,10));\n"
+        ]
+      ],
+      [
+        143,
+        145,
+        [
+          "        LinearLayout credit=UiKit.financialMetric(this,\"🟡 طلب‌های من\",LedgerAmountVisibility.MASK,UiKit.GOLD);\n",
+          "        LinearLayout debt=UiKit.financialMetric(this,\"🔴 بدهی‌های من\",LedgerAmountVisibility.MASK,UiKit.RED);\n"
+        ],
+        [
+          "        LinearLayout credit=UiKit.financialMetric(this,\"🟡 طلب‌های من\",\"۰ تومان\",UiKit.GOLD);\n",
+          "        LinearLayout debt=UiKit.financialMetric(this,\"🔴 بدهی‌های من\",\"۰ تومان\",UiKit.RED);\n"
+        ]
+      ],
+      [
+        247,
+        248,
+        [
+          "    private String state(long b){return b>0?\"بستانکار • \"+displayMoney(b):b<0?\"بدهکار • \"+displayMoney(b):\"تسویه\";}\n"
+        ],
+        [
+          "    private String state(long b){return b>0?\"بستانکار • \"+money(b):b<0?\"بدهکار • \"+money(b):\"تسویه\";}\n"
+        ]
+      ],
+      [
+        259,
+        260,
+        [
+          "        privacyRendered=amountsShown();LedgerPrivacyUi.update(this,ledgerEye,privacyRendered);\n"
+        ],
+        []
+      ],
+      [
+        263,
+        264,
+        [
+          "        String balanceText=formatUi(netStatus+\"  •  \"+displayMoney(receivable-debt));\n"
+        ],
+        [
+          "        String balanceText=formatUi(netStatus+\"  •  \"+money(receivable-debt));\n"
+        ]
+      ],
+      [
+        265,
+        267,
+        [
+          "        LedgerPrivacyUi.text(receivableMetric,formatUi(money(receivable)),privacyRendered);\n",
+          "        LedgerPrivacyUi.text(debtMetric,formatUi(money(debt)),privacyRendered);\n"
+        ],
+        [
+          "        receivableMetric.setText(formatUi(money(receivable)));\n",
+          "        debtMetric.setText(formatUi(money(debt)));\n"
+        ]
+      ],
+      [
+        274,
+        278,
+        [
+          "                +\"\\nبدهی جدید: \"+displayMoney(report.debtAdded)+\" • طلب جدید: \"+displayMoney(report.creditAdded)\n",
+          "                +\"\\nپرداخت‌ها: \"+displayMoney(report.paid)+\" • دریافتی‌ها: \"+displayMoney(report.received)\n",
+          "                +\"\\nتغییر خالص بازه: \"+displaySignedMoney(report.periodChange,true)\n",
+          "                +\"\\nخالص حساب‌ها تا پایان بازه: \"+displaySignedMoney(report.closingNet,false)));\n"
+        ],
+        [
+          "                +\"\\nبدهی جدید: \"+money(report.debtAdded)+\" • طلب جدید: \"+money(report.creditAdded)\n",
+          "                +\"\\nپرداخت‌ها: \"+money(report.paid)+\" • دریافتی‌ها: \"+money(report.received)\n",
+          "                +\"\\nتغییر خالص بازه: \"+(report.periodChange>=0?\"+\":\"\")+NumberFormatUtil.grouped(report.periodChange)+\" تومان\"\n",
+          "                +\"\\nخالص حساب‌ها تا پایان بازه: \"+NumberFormatUtil.grouped(report.closingNet)+\" تومان\"));\n"
+        ]
+      ],
+      [
+        578,
+        579,
+        [
+          "        TextView amount=UiKit.sectionTitle(this,formatUi(displayMoney(x.amount)));\n"
+        ],
+        [
+          "        TextView amount=UiKit.sectionTitle(this,formatUi(money(x.amount)));\n"
+        ]
+      ],
+      [
+        589,
+        590,
+        [
+          "            TextView note=UiKit.muted(this,amountsShown()?\"شرح: \"+x.note:\"شرح پنهان است\");\n"
+        ],
+        [
+          "            TextView note=UiKit.muted(this,\"شرح: \"+x.note);\n"
+        ]
+      ],
+      [
+        607,
+        617,
+        [
+          "        del.setOnClickListener(v->{\n",
+          "            AlertDialog confirm=R03PlannerUi.plannerDialog(this).setTitle(\"حذف تراکنش؟\")\n",
+          "                .setMessage(kindLabel(x.kind)+\" • \"+displayMoney(x.amount))\n",
+          "                .setPositiveButton(\"حذف\",(d,w)->{LinkedReminderHelper.remove(this,\"ledger:\"+x.id);\n",
+          "                    NexaStore.removeLedgerEntry(this,x.id);refresh.run();render();})\n",
+          "                .setNegativeButton(\"انصراف\",null).create();\n",
+          "            activeDeleteDialog=confirm;activeDeleteEntry=x;\n",
+          "            confirm.setOnDismissListener(d->{if(activeDeleteDialog==confirm){activeDeleteDialog=null;activeDeleteEntry=null;}});\n",
+          "            confirm.show();\n",
+          "        });\n"
+        ],
+        [
+          "        del.setOnClickListener(v->R03PlannerUi.plannerDialog(this).setTitle(\"حذف تراکنش؟\")\n",
+          "            .setMessage(kindLabel(x.kind)+\" • \"+money(x.amount))\n",
+          "            .setPositiveButton(\"حذف\",(d,w)->{LinkedReminderHelper.remove(this,\"ledger:\"+x.id);\n",
+          "                NexaStore.removeLedgerEntry(this,x.id);refresh.run();render();})\n",
+          "            .setNegativeButton(\"انصراف\",null).show());\n"
+        ]
+      ],
+      [
+        630,
+        637,
+        [
+          "        bal.setTextSize(16f);\n",
+          "        LinearLayout privacyHeader=new LinearLayout(this);\n",
+          "        privacyHeader.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);privacyHeader.setGravity(Gravity.CENTER_VERTICAL);\n",
+          "        privacyHeader.addView(bal,new LinearLayout.LayoutParams(0,-2,1f));\n",
+          "        Button detailEye=LedgerPrivacyUi.eye(this,()->refreshPrivacyViews());\n",
+          "        privacyHeader.addView(detailEye,new LinearLayout.LayoutParams(-2,-2));\n",
+          "        box.addView(privacyHeader,UiKit.matchWrap(this,0,4));\n"
+        ],
+        [
+          "        bal.setTextSize(16f);box.addView(bal,UiKit.matchWrap(this,0,4));\n"
+        ]
+      ],
+      [
+        779,
+        780,
+        [
+          "            LedgerPrivacyUi.update(this,detailEye,amountsShown());\n"
+        ],
+        []
+      ],
+      [
+        827,
+        829,
+        [
+          "        activePartyRefresh=refresh[0];\n",
+          "        refresh[0].run();dialog.setOnDismissListener(x->{if(activePartyRefresh==refresh[0])activePartyRefresh=null;render();});dialog.show();\n"
+        ],
+        [
+          "        refresh[0].run();dialog.setOnDismissListener(x->render());dialog.show();\n"
+        ]
+      ],
+      [
+        912,
+        913,
+        [
+          "        if(!amountsShown())box.addView(UiKit.muted(this,\"مبلغ واقعی فقط در این فرم ثبت/ویرایش نمایش داده می‌شود؛ مبالغ گردش و خلاصه همچنان پنهان هستند.\"),UiKit.matchWrap(this,0,4));\n"
+        ],
+        []
+      ]
+    ]
+  }
+}

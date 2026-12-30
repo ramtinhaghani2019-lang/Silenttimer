@@ -1,0 +1,80 @@
+{
+  "baseFiles": 839,
+  "baseManifestSHA256": "4e43e992a1f294569af9025bc5c23bbbb9e8eab6daa49b620d0ea1706ac1b035",
+  "candidateFiles": 843,
+  "candidateManifestSHA256": "ae54f1839cf27bdf451b4cf61a777ae6aad3d6560ab12a38cb35be95bbbf168b",
+  "updates": {
+    "app/src/androidTest/java/com/example/silenttimer/R03OrbitFocusUiTest.java": {
+      "after": "ccbb05281ed243cdf675f8ae72bae8d13b7bdee45a054aa7447adb9851ad1a9f",
+      "before": "47575d0c9ffcd0b0ec9aa0848114201430b9df3668ad3bd685bcb98381ec8631"
+    },
+    "tools/315-product-manifest.json": {
+      "after": "fc7188132d95cdae648c464627455d9ca635f09f95e2792441289f9fd6939d5a",
+      "before": null
+    },
+    "tools/315_reviewed_normalizations.json": {
+      "after": "9835b438425699a46620d54a2c5464c319a30d811c64181eac2470a144e81ecf",
+      "before": null
+    },
+    "tools/qa/validate_broad_305.py": {
+      "after": "64aa72d21166e1d0032c73b905fdd3c596982fb715d5d484bbf2b71223b4d2ac",
+      "before": "dc367ad383fed6de7de2ac058ec0dd8845e944dbf27b538a3967a3244d0ffd6d"
+    },
+    "tools/qa/validate_quick_shopping_305.py": {
+      "after": "f3152abef1f38837d694c3c90f18fe7f8ca869fe49812d4a8a05f74c4d55b605",
+      "before": "411c77ed84c8667bd5b5c6bb7a9d9479a1e88fa8fbef12d749a4936373aeb3d8"
+    },
+    "tools/release_remediation_upgrade/AnnualOccasionUpgrade311Fixture.java": {
+      "after": "a37579b4779c43144fefbbe6de56f30c83f204eabf18cda5683153693693c9f3",
+      "before": "52f1e9156bafc008acef8d8e2fc206c49d2db9689a0e1e2711123e68f93de342"
+    },
+    "tools/release_remediation_upgrade/ReleaseRemediationUpgradeFixture.java": {
+      "after": "c3290b6f1f5283cbc6e750dc2aff6e12e80e5e692aa8f716c23efc0c09152632",
+      "before": "03a1609f6c0a297970d142ae36c68747c26348bf2b6a25f1a0af4ccda1aacca2"
+    },
+    "tools/run_release_remediation_upgrade.sh": {
+      "after": "78e4b74ac8e3726c05253dd89cd0b12906cd16d6cab5624049bbc82ecade534d",
+      "before": "2ea74f1232b4e732fe0efc98e65a5c6709471ebe96bffbd39dc73bf1aa355b6f"
+    },
+    "tools/test_312_receipt_resume.py": {
+      "after": "6c487116ab1bae13cdcf4dfa738cf1454a4154816ceb55e9ef0f2a79f47beb83",
+      "before": "e43552a7265a3b68a3793222c1c449d770e07fac60d4388f6f85d9860df633b8"
+    },
+    "tools/test_315_home_ledger.py": {
+      "after": "720268e71e18dfed0258ad082cf1433b874da846fcaefae1830c1b6a054f269c",
+      "before": null
+    },
+    "tools/test_final_rc_contract.py": {
+      "after": "2c18298b10d2414a4013d6edcf55ac70406663e2e3f3be543ea1c670c66a30e7",
+      "before": "6f4155e0adaf0ac0cf51bb0f901f2b42cfec78f5809224e9f926721b140f7462"
+    },
+    "tools/test_nexa_ledger_registration.py": {
+      "after": "2e78f3f4de12773bae2b8ed1331537df458bc853854c5787b1af487126146314",
+      "before": "5fff956f786355e6f331371f79d2a613bcad024072302dda1ad7d5a143477357"
+    },
+    "tools/test_nexa_touch_targets_304.py": {
+      "after": "e8344a9ab0f9c83568900913a29c2a91c89f82fc9646a3059f67f84c40b27819",
+      "before": "708b690e6ee30efb12e4bcb7d2708efa107a3d6319e85d710635c2d93f47af0a"
+    },
+    "tools/test_pilot_upgrade.sh": {
+      "after": "1e8a203115eee71b7544ac709a61f59a789daa92e05f77c173792e4ea599b958",
+      "before": "ced62b971cf3cc7e7651fdc39fe03ffd56a10c470ffa622e6953de690ed25523"
+    },
+    "tools/test_r03_home_scope.py": {
+      "after": "1111f0e1847d3b4d2970343ab99e27173539c4d768eefba75ae33f558157b1fc",
+      "before": "3bcc651af1ea3d132dfc01f4905bc33e40f00deb1af7aba8a68120dab4b61d84"
+    },
+    "tools/test_r03_orbit_home.py": {
+      "after": "2141cb2d3cdeee0a6c5ac40c6e9779436974579db621bba3a60e31cb5999c4a6",
+      "before": "1a66e950a9c0fbb7bf4e60c4b7c7801e2eb6b7c86e15f88323996c2300f9e219"
+    },
+    "tools/test_release_remediation_contract.py": {
+      "after": "3536f18672c91bbf162757be03aec1c09229f44ba52708f92c7cbea86252296b",
+      "before": "9edc92bf5f7213d18e46d12871bd00aa9dde335cabaec8538044e8276f622507"
+    },
+    "tools/verify_315_reviewed_source.py": {
+      "after": "c8ce18fd3f464d1aa3bfea5696316762f9818d0ac7e6249a038bfe361b08d8e3",
+      "before": null
+    }
+  }
+}

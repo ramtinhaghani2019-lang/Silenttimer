@@ -1,0 +1,111 @@
+{
+  "26": {
+    "com.example.silenttimer.HomeWeatherLedgerPrivacyTest": [
+      "actualHomeWeatherAndDebtEyeAllFourThemes",
+      "actualLedgerSummaryDetailAndNoWriteAcrossRevealHide"
+    ],
+    "com.example.silenttimer.NexaHomePresentationTest": [
+      "allSixPresetsVisibleAndSelectableAcrossWidths"
+    ],
+    "com.example.silenttimer.R03HomeUiTest": [
+      "appearancePreferenceIsSeparateAndReversible",
+      "r03ViewConstructionAndRoutes"
+    ],
+    "com.example.silenttimer.R03LuxuryHomeUiTest": [
+      "premiumWidgetsBothModesAndDrawableRender"
+    ],
+    "com.example.silenttimer.R03OrbitHomeUiTest": [
+      "actualBudgetProgressBoundedAndExact",
+      "orbitNativeWidgetsRenderBothThemes"
+    ],
+    "com.example.silenttimer.NexaLedgerRegistrationTest": [
+      "emptyQuickRegistrationCancelIsReadOnly",
+      "existingPartySearchOpensExactDraftWithoutChanges",
+      "filteringChangesResultPositionButOpensOnlyBoundPartyAndKeepsData",
+      "explicitFirstPartyCreationContinuesAndDraftCancelDoesNotWriteTransaction",
+      "guidedDuplicateNameDoesNotOverwriteExistingMetadata"
+    ],
+    "com.example.silenttimer.NexaReorganizationTest": [
+      "taskDirectoryPreservesEveryDestinationAndSearch",
+      "oneNavSupportsEveryThemeAndWidth",
+      "directoryCategoryColorsAreDistinctAndReadable",
+      "actualDirectoryShowsFiveIdentitiesAndPreservesAll23Routes",
+      "actualDirectorySearchAndTodayNavigation",
+      "quickRoutesKeepIdsAndCorrectExplicitExtras",
+      "actualQuickMedicineOpensEditorWithoutSaving"
+    ],
+    "com.example.silenttimer.NexaBiometricLifecycleTest": [
+      "actualRepeatedHomeReturnRecreatesUnlockAndDoesNotExitAfterSuccess"
+    ],
+    "com.example.silenttimer.FinanceRegistrationFlowTest": [
+      "setupCancellationDoesNotCreateDefinitions",
+      "invalidSecondNameDoesNotPartiallyWriteThenContinues",
+      "existingAccountAndBudgetArePreserved",
+      "preparedBookBypassesSetupAndKeepsExistingEntry"
+    ],
+    "com.example.silenttimer.NexaResumeExpiryTest": [
+      "actualExpiredAssetsHistoryReturnsOnlyAfterPin",
+      "actualExpiredReceiptModalRetiredAndCancelDoesNotReopen"
+    ],
+    "com.example.silenttimer.R03OrbitFocusUiTest": [
+      "actualSilentHubReadOnly",
+      "actualSmartSilentReadOnly",
+      "actualEmergencyReadOnly"
+    ]
+  },
+  "35": {
+    "com.example.silenttimer.HomeWeatherLedgerPrivacyTest": [
+      "actualHomeWeatherAndDebtEyeAllFourThemes",
+      "actualLedgerSummaryDetailAndNoWriteAcrossRevealHide"
+    ],
+    "com.example.silenttimer.NexaHomePresentationTest": [
+      "allSixPresetsVisibleAndSelectableAcrossWidths",
+      "actualCallsActionReflectsExistingOsStatusWithoutPermissionAction"
+    ],
+    "com.example.silenttimer.R03HomeUiTest": [
+      "appearancePreferenceIsSeparateAndReversible",
+      "r03ViewConstructionAndRoutes"
+    ],
+    "com.example.silenttimer.R03LuxuryHomeUiTest": [
+      "premiumWidgetsBothModesAndDrawableRender"
+    ],
+    "com.example.silenttimer.R03OrbitHomeUiTest": [
+      "actualBudgetProgressBoundedAndExact",
+      "orbitNativeWidgetsRenderBothThemes"
+    ],
+    "com.example.silenttimer.NexaLedgerRegistrationTest": [
+      "emptyQuickRegistrationCancelIsReadOnly",
+      "existingPartySearchOpensExactDraftWithoutChanges",
+      "filteringChangesResultPositionButOpensOnlyBoundPartyAndKeepsData",
+      "explicitFirstPartyCreationContinuesAndDraftCancelDoesNotWriteTransaction",
+      "guidedDuplicateNameDoesNotOverwriteExistingMetadata"
+    ],
+    "com.example.silenttimer.NexaReorganizationTest": [
+      "taskDirectoryPreservesEveryDestinationAndSearch",
+      "oneNavSupportsEveryThemeAndWidth",
+      "directoryCategoryColorsAreDistinctAndReadable",
+      "actualDirectoryShowsFiveIdentitiesAndPreservesAll23Routes",
+      "actualDirectorySearchAndTodayNavigation",
+      "quickRoutesKeepIdsAndCorrectExplicitExtras",
+      "actualQuickMedicineOpensEditorWithoutSaving"
+    ],
+    "com.example.silenttimer.NexaBiometricLifecycleTest": [
+      "actualRepeatedHomeReturnRecreatesUnlockAndDoesNotExitAfterSuccess"
+    ],
+    "com.example.silenttimer.FinanceRegistrationFlowTest": [
+      "setupCancellationDoesNotCreateDefinitions",
+      "invalidSecondNameDoesNotPartiallyWriteThenContinues",
+      "existingAccountAndBudgetArePreserved",
+      "preparedBookBypassesSetupAndKeepsExistingEntry"
+    ],
+    "com.example.silenttimer.NexaResumeExpiryTest": [
+      "actualExpiredAssetsHistoryReturnsOnlyAfterPin",
+      "actualExpiredReceiptModalRetiredAndCancelDoesNotReopen"
+    ],
+    "com.example.silenttimer.R03OrbitFocusUiTest": [
+      "actualSilentHubReadOnly",
+      "actualSmartSilentReadOnly",
+      "actualEmergencyReadOnly"
+    ]
+  }
+}
