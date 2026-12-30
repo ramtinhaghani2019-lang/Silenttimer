@@ -5,6 +5,11 @@
     "after": "4bb07769b23c63e5e3f1302c3857fabd23a1732ba32b520f0ee9d0b7522bbb95"
   },
   {
+    "path": "app/src/androidTest/java/com/example/silenttimer/CashValueFundUiFlowTest.java",
+    "before": "d6089238ad7592dd0a0701630f7a15e868b4ee040a6d119eea0c242a264e0e12",
+    "after": "f9dd456e8f70918b320e38df6b1a4c701eee5f06e675c1d6f955af3d28e55269"
+  },
+  {
     "path": "app/src/androidTest/java/com/example/silenttimer/NexaBiometricLifecycleTest.java",
     "before": "8bfe7af82dbb97cbcf27eb1f9130d2eab3286c9edddb31eca03547243bc532d5",
     "after": "9215effaad9e133898ca400d17ffc483f4b6fef3666ebe04f69231fd41ef0f33"
@@ -238,6 +243,11 @@
     "path": "tools/312_reviewed_normalizations.json",
     "before": null,
     "after": "98d59d0d875263493424ae54b2ef0eb9061b661307b5255ecf2e56dd47e3172e"
+  },
+  {
+    "path": "tools/qa/NexaFiveRouteQaAuditTest.java",
+    "before": "25e4dcd39853b5876ab3c1bd4a0acce87f49aef80e54622f841e5b2d66e997ae",
+    "after": "08744e6f6c3f035dd9b2b80f010dd70b93830ceec9b8fa1a9126c64d0cb1569c"
   },
   {
     "path": "tools/qa/validate_broad_305.py",
