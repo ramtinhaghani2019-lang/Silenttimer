@@ -1,0 +1,30 @@
+{
+  "before": "51ec577a1683466a22630f95506231146701d57c88e5bff001641e6b48918824",
+  "count": 848,
+  "modes": {
+    "focus": {
+      "after": "6117af1244a5f3dc98bcbddf2b25ff8c9009f193e1dd2a64971b6cd5db90ff1b",
+      "count": 848,
+      "changes": {
+        "app/src/androidTest/java/com/example/silenttimer/NexaNativeLifecycleTestHarness.java": {
+          "before": "da8e6d2590ad640671db52bc16b8966ed9ffba44cdce9747df688ff18ee13a46",
+          "after": "5f81ee49b0dd1d5687c57ab8256c9305e0a3b7265a3c63fbbeabecab7468e7fa"
+        }
+      }
+    },
+    "back": {
+      "after": "e6631ef0398e69c3d52140dca66ef8bbd8941dee49539a451dcbcc0ebc4628ae",
+      "count": 849,
+      "changes": {
+        "app/src/androidTest/java/com/example/silenttimer/NexaResumeExpiryTest.java": {
+          "before": "7409f8590460bef3c05f6b02c7c39ea00598047ac413429942a2861fd991e5c0",
+          "after": "09f20507c620f65d219f54a22520ad89782b290ad18a8a7905afdfd7399f5373"
+        },
+        "app/src/androidTest/java/com/example/silenttimer/ResumeCancelBackDiagnostic.java": {
+          "before": null,
+          "after": "6c499a15ca46b583c5e395a351be693727cdafd13147657e8b1b5f39a514104c"
+        }
+      }
+    }
+  }
+}
