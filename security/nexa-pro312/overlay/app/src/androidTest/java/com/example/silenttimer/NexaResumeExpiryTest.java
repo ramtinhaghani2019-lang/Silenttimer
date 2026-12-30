@@ -44,25 +44,29 @@ public class NexaResumeExpiryTest {
         SharedPreferences store=c.getSharedPreferences("nexa_store",0),app=AppPrefs.prefs(c),limiter=c.getSharedPreferences("nexa_auth_attempts_v1",0);
         Map<String,?> s=new HashMap<>(store.getAll()),p=new HashMap<>(app.getAll()),l=new HashMap<>(limiter.getAll());
         Activity parent=null,old=null,host=null,next=null;Instrumentation.ActivityMonitor auth=i.addMonitor(ResumeUnlockActivity.class.getName(),null,false),asset=i.addMonitor(AssetsActivity.class.getName(),null,false);
+        Set<Activity> fixtureBaseline=NexaNativeLifecycleTestHarness.snapshot(i);Throwable primary=null;
         try{
             assertTrue(limiter.edit().clear().commit());assertTrue(NexaStore.saveAccountWithPin(c,"Synthetic resume QA","","","753196"));
             assertTrue(NexaStore.saveSecuritySettings(c,"753196",true,5,false,false));
             AppPrefs.setMonitoringEnabled(c,false);AppPrefs.setSetupCompleted(c,true);SecurityGate.unlock(c);
             parent=i.startActivitySync(new Intent(c,ModulesActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            final Activity underlying=parent;waitFor(i,()->resumed(underlying)&&underlying.hasWindowFocus());
+            parent=NexaNativeLifecycleTestHarness.awaitFocused(i,ModulesActivity.class,parent,fixtureBaseline,"initial Modules focus",10000);
+            final Activity underlying=parent;
+            Set<Activity> beforeAsset=NexaNativeLifecycleTestHarness.snapshot(i);
             i.runOnMainSync(()->underlying.startActivity(new Intent(underlying,AssetsActivity.class)));
             old=i.waitForMonitorWithTimeout(asset,10000);assertTrue(old instanceof AssetsActivity);
             i.removeMonitor(asset);asset=i.addMonitor(AssetsActivity.class.getName(),null,false);
+            old=NexaNativeLifecycleTestHarness.awaitFocused(i,AssetsActivity.class,old,beforeAsset,"initial Assets focus",10000);
             final AssetsActivity source=(AssetsActivity)old;final Instrumentation.ActivityMonitor reopenedMonitor=asset;
-            waitFor(i,()->resumed(source)&&source.hasWindowFocus());
             i.runOnMainSync(()->{View row=find(source.findViewById(android.R.id.content),"سوابق؛ تاریخچه خرید و فروش",View.class);assertNotNull(row);assertTrue(row.performClick());assertEquals(ResumeRoutePolicy.AssetTab.HISTORY,source.captureExpiredRoute().tab);});
             long original=SecurityGate.token();
             // The test changes the PRIVATE elapsed deadline on the isolated process only; no setting or credential change.
             Field session=SecurityGate.class.getDeclaredField("session");session.setAccessible(true);
             Object state=session.get(null);Field deadline=SessionState.class.getDeclaredField("deadline");deadline.setAccessible(true);
+            Set<Activity> beforeAuth=NexaNativeLifecycleTestHarness.snapshot(i);
             i.runOnMainSync(()->{try{synchronized(state){deadline.setLong(state,SystemClock.elapsedRealtime()-1);}}catch(IllegalAccessException e){throw new AssertionError(e);}});
-            host=i.waitForMonitorWithTimeout(auth,10000);assertTrue(host instanceof ResumeUnlockActivity);final Activity unlock=host;
-            waitFor(i,()->resumed(unlock)&&unlock.hasWindowFocus());
+            host=i.waitForMonitorWithTimeout(auth,10000);assertTrue(host instanceof ResumeUnlockActivity);
+            host=NexaNativeLifecycleTestHarness.awaitFocused(i,ResumeUnlockActivity.class,host,beforeAuth,"expiry authentication focus",10000);final Activity unlock=host;
             i.runOnMainSync(()->{assertFalse(SecurityGate.isUnlocked());assertTrue(source.isFinishing()||source.isDestroyed());assertEquals(0,reopenedMonitor.getHits());});
             i.runOnMainSync(()->{View r=unlock.findViewById(android.R.id.content);EditText pin=(EditText)find(r,null,EditText.class);assertNotNull(pin);Button b=pinButton(r);assertNotNull(b);pin.setText("753196");assertTrue(b.performClick());});
             // ActivityMonitor can return a cached destroyed instance: select the one actual
@@ -100,9 +104,13 @@ public class NexaResumeExpiryTest {
             i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);
             waitFor(i,()->resumed(underlying)&&underlying.hasWindowFocus()&&underlying.getWindow().getDecorView().isShown());
             assertTrue(SecurityGate.isUnlocked());
-        }finally{
-            i.removeMonitor(auth);i.removeMonitor(asset);for(Activity a:new Activity[]{next,host,old,parent})if(a!=null)i.runOnMainSync(a::finish);
-            i.waitForIdleSync();SecurityGate.lock();restore(store,s);restore(app,p);restore(limiter,l);
+        }catch(Exception|Error failure){primary=failure;throw failure;}finally{
+            final Instrumentation.ActivityMonitor finalAsset=asset;
+            NexaNativeLifecycleTestHarness.cleanup(primary,
+                ()->i.removeMonitor(auth),()->i.removeMonitor(finalAsset),
+                ()->NexaNativeLifecycleTestHarness.finishFixtureActivities(i,fixtureBaseline,ResumeUnlockActivity.class,AssetsActivity.class,ModulesActivity.class),
+                SecurityGate::lock,()->restore(store,s),()->restore(app,p),()->restore(limiter,l),
+                ()->assertFalse(SecurityGate.isAuthenticationInProgress()));
         }
     }
     private static View text(View v,String label,boolean prefix){
@@ -117,25 +125,31 @@ public class NexaResumeExpiryTest {
         SharedPreferences store=c.getSharedPreferences("nexa_store",0),app=AppPrefs.prefs(c),limiter=c.getSharedPreferences("nexa_auth_attempts_v1",0);
         Map<String,?> s=new HashMap<>(store.getAll()),p=new HashMap<>(app.getAll()),l=new HashMap<>(limiter.getAll());
         Activity old=null,host=null;Instrumentation.ActivityMonitor auth=i.addMonitor(ResumeUnlockActivity.class.getName(),null,false),asset=i.addMonitor(AssetsActivity.class.getName(),null,false);
+        Set<Activity> fixtureBaseline=NexaNativeLifecycleTestHarness.snapshot(i);Throwable primary=null;
         try{
             assertTrue(limiter.edit().clear().commit());assertTrue(NexaStore.saveAccountWithPin(c,"Synthetic modal QA","","","753196"));assertTrue(NexaStore.saveSecuritySettings(c,"753196",true,5,false,false));
             AppPrefs.setMonitoringEnabled(c,false);AppPrefs.setSetupCompleted(c,true);SecurityGate.unlock(c);
             old=i.startActivitySync(new Intent(c,AssetsActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
             i.removeMonitor(asset);asset=i.addMonitor(AssetsActivity.class.getName(),null,false);
-            final Activity source=old;waitFor(i,()->resumed(source)&&source.hasWindowFocus());String before=NexaStore.receiptLotsRaw(c);
+            old=NexaNativeLifecycleTestHarness.awaitFocused(i,AssetsActivity.class,old,fixtureBaseline,"initial receipt Assets focus",10000);final Activity source=old;String before=NexaStore.receiptLotsRaw(c);
             i.runOnMainSync(()->{tap(source,"ثبت و سوابق خرید مطابق رسید",false);tap(source,"＋ ثبت خرید مطابق رسید",false);tap(source,"تاریخ واقعی معامله:",true);});
             waitFor(i,()->!source.hasWindowFocus()&&resumed(source)); // actual modal owns focus
             Field session=SecurityGate.class.getDeclaredField("session");session.setAccessible(true);Object state=session.get(null);
             Field deadline=SessionState.class.getDeclaredField("deadline");deadline.setAccessible(true);
+            Set<Activity> beforeAuth=NexaNativeLifecycleTestHarness.snapshot(i);
             i.runOnMainSync(()->{try{synchronized(state){deadline.setLong(state,SystemClock.elapsedRealtime()-1);}}catch(IllegalAccessException e){throw new AssertionError(e);}});
-            host=i.waitForMonitorWithTimeout(auth,10000);assertTrue(host instanceof ResumeUnlockActivity);final Activity unlock=host;
-            waitFor(i,()->resumed(unlock)&&unlock.hasWindowFocus());
+            host=i.waitForMonitorWithTimeout(auth,10000);assertTrue(host instanceof ResumeUnlockActivity);
+            host=NexaNativeLifecycleTestHarness.awaitFocused(i,ResumeUnlockActivity.class,host,beforeAuth,"expiry authentication focus",10000);final Activity unlock=host;
             i.runOnMainSync(()->{assertFalse(SecurityGate.isUnlocked());assertTrue(source.isFinishing()||source.isDestroyed());assertFalse(source.getWindow().getDecorView().isShown());});
             i.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK);waitFor(i,()->unlock.isFinishing()||unlock.isDestroyed());
             i.waitForIdleSync();assertFalse(SecurityGate.isUnlocked());assertEquals(before,NexaStore.receiptLotsRaw(c));assertEquals(0,asset.getHits());
-        }finally{
-            i.removeMonitor(auth);i.removeMonitor(asset);for(Activity a:new Activity[]{host,old})if(a!=null)i.runOnMainSync(a::finish);
-            i.waitForIdleSync();SecurityGate.lock();restore(store,s);restore(app,p);restore(limiter,l);
+        }catch(Exception|Error failure){primary=failure;throw failure;}finally{
+            final Instrumentation.ActivityMonitor finalAsset=asset;
+            NexaNativeLifecycleTestHarness.cleanup(primary,
+                ()->i.removeMonitor(auth),()->i.removeMonitor(finalAsset),
+                ()->NexaNativeLifecycleTestHarness.finishFixtureActivities(i,fixtureBaseline,ResumeUnlockActivity.class,AssetsActivity.class),
+                SecurityGate::lock,()->restore(store,s),()->restore(app,p),()->restore(limiter,l),
+                ()->assertFalse(SecurityGate.isAuthenticationInProgress()));
         }
     }
 }

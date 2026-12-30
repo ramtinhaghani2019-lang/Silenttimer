@@ -48,11 +48,10 @@ public class NexaBiometricLifecycleTest {
     private static boolean resumed(Activity a){
         return !a.isFinishing()&&!a.isDestroyed()&&ActivityLifecycleMonitorRegistry.getInstance().getLifecycleStageOf(a)==Stage.RESUMED;
     }
-    private static UnlockActivity waitUnlock(Instrumentation inst,Instrumentation.ActivityMonitor monitor){
+    private static UnlockActivity waitUnlock(Instrumentation inst,Instrumentation.ActivityMonitor monitor,Set<Activity> excluded,String phase){
         Activity a=inst.waitForMonitorWithTimeout(monitor,9000L);
         assertTrue("actual UnlockActivity",a instanceof UnlockActivity);
-        UnlockActivity page=(UnlockActivity)a;
-        await(inst,()->resumed(page)&&page.hasWindowFocus(),"unlock did not resume/focus");
+        UnlockActivity page=NexaNativeLifecycleTestHarness.awaitFocused(inst,UnlockActivity.class,a,excluded,phase,9000L);
         inst.runOnMainSync(()->{
             assertTrue(SecurityGate.isAuthenticationInProgress());
             assertEquals(!BuildConfig.NEXA_QA_CAPTURE,(page.getWindow().getAttributes().flags&WindowManager.LayoutParams.FLAG_SECURE)!=0);
@@ -115,6 +114,7 @@ public class NexaBiometricLifecycleTest {
         Map<String,?> s=new HashMap<>(store.getAll()),p=new HashMap<>(app.getAll()),l=new HashMap<>(limiter.getAll());
         MainActivity home=null;UnlockActivity unlocking=null;
         ArrayList<Instrumentation.ActivityMonitor> extra=new ArrayList<>();
+        Set<Activity> fixtureBaseline=NexaNativeLifecycleTestHarness.snapshot(inst);Throwable primary=null;
         try{
             // Synthetic test-only account/PIN. No native device credential or biometric enrollment.
             assertTrue(limiter.edit().clear().commit());
@@ -123,22 +123,24 @@ public class NexaBiometricLifecycleTest {
             AppPrefs.setMonitoringEnabled(c,false);AppPrefs.setSetupCompleted(c,true);SecurityGate.lock();
             Instrumentation.ActivityMonitor first=nextUnlock(inst);extra.add(first);
             home=(MainActivity)inst.startActivitySync(new Intent(c,MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            unlocking=waitUnlock(inst,first);assertHomeHidden(inst,home);
+            unlocking=waitUnlock(inst,first,fixtureBaseline,"initial home authentication focus");assertHomeHidden(inst,home);
             final MainActivity original=home;
             inst.runOnMainSync(()->{
                 Bundle out=new Bundle();inst.callActivityOnSaveInstanceState(original,out);
                 assertTrue("outstanding child belongs to recreated parent",out.getBoolean("nexa_main_unlock_pending"));
             });
             Instrumentation.ActivityMonitor recreated=nextUnlock(inst);extra.add(recreated);
+            Set<Activity> beforeRecreate=NexaNativeLifecycleTestHarness.snapshot(inst);
             final UnlockActivity old=unlocking;inst.runOnMainSync(old::recreate);
-            unlocking=waitUnlock(inst,recreated);assertNotSame(old,unlocking);assertHomeHidden(inst,home);
+            unlocking=waitUnlock(inst,recreated,beforeRecreate,"recreated authentication focus");assertNotSame(old,unlocking);assertHomeHidden(inst,home);
             actualPin(inst,unlocking);unlocking=null;waitHome(inst,home);
             // Twice simulate leaving for another app and expiry (process-local lock, no timer/settings change).
             for(int round=0;round<2;round++){
                 moveToLauncher(inst,home);inst.runOnMainSync(SecurityGate::lock);
                 Instrumentation.ActivityMonitor returning=nextUnlock(inst);extra.add(returning);
+                Set<Activity> beforeReturn=NexaNativeLifecycleTestHarness.snapshot(inst);
                 returnToHome(inst,home);
-                unlocking=waitUnlock(inst,returning);assertHomeHidden(inst,home);
+                unlocking=waitUnlock(inst,returning,beforeReturn,"background return authentication focus");assertHomeHidden(inst,home);
                 Instrumentation.ActivityMonitor duplicate=nextUnlock(inst);extra.add(duplicate);
                 final MainActivity h=home;inst.runOnMainSync(()->{h.requestSecurityUnlock();h.requestSecurityUnlock();});
                 SystemClock.sleep(300);assertEquals("duplicate request suppressed",0,duplicate.getHits());inst.removeMonitor(duplicate);
@@ -146,19 +148,21 @@ public class NexaBiometricLifecycleTest {
             }
             // Foreground expiry: global tick must hide+prompt home, not finish it.
             Instrumentation.ActivityMonitor expiring=nextUnlock(inst);extra.add(expiring);
+            Set<Activity> beforeExpiry=NexaNativeLifecycleTestHarness.snapshot(inst);
             inst.runOnMainSync(SecurityGate::lock);
-            unlocking=waitUnlock(inst,expiring);assertHomeHidden(inst,home);
+            unlocking=waitUnlock(inst,expiring,beforeExpiry,"foreground expiry authentication focus");assertHomeHidden(inst,home);
             // Explicit cancel retains legacy fail-closed exit semantics.
             final UnlockActivity canceled=unlocking;inst.runOnMainSync(canceled::finish);unlocking=null;
             final MainActivity finishHome=home;
             await(inst,()->finishHome.isFinishing()||finishHome.isDestroyed(),"cancel unexpectedly revealed home");
             assertFalse(SecurityGate.isUnlocked());
-        }finally{
-            for(Instrumentation.ActivityMonitor monitor:extra)inst.removeMonitor(monitor);
-            if(unlocking!=null){final UnlockActivity u=unlocking;inst.runOnMainSync(u::finish);}
-            if(home!=null){final MainActivity h=home;inst.runOnMainSync(h::finish);}
-            inst.waitForIdleSync();SecurityGate.lock();restore(store,s);restore(app,p);restore(limiter,l);
-            assertFalse(SecurityGate.isAuthenticationInProgress());
+        }catch(Exception|Error failure){primary=failure;throw failure;}finally{
+            ArrayList<Runnable> cleanup=new ArrayList<>();
+            for(Instrumentation.ActivityMonitor monitor:extra)cleanup.add(()->inst.removeMonitor(monitor));
+            cleanup.add(()->NexaNativeLifecycleTestHarness.finishFixtureActivities(inst,fixtureBaseline,UnlockActivity.class,MainActivity.class));
+            cleanup.add(SecurityGate::lock);cleanup.add(()->restore(store,s));cleanup.add(()->restore(app,p));
+            cleanup.add(()->restore(limiter,l));cleanup.add(()->assertFalse(SecurityGate.isAuthenticationInProgress()));
+            NexaNativeLifecycleTestHarness.cleanup(primary,cleanup.toArray(new Runnable[0]));
         }
     }
 }

@@ -507,7 +507,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s  %s\n' '38c2ea30386fd607feacf12804b63d3244164e0d1493b628c15e5e242fe12398' 'security/nexa-pro312/base-311-manifest.json' | sha256sum -c -
-          printf '%s  %s\n' '8310ce0a8cb1dc39d1730074dfa5cd09fbdfb417c450a400b7f652444a7935f3' 'security/nexa-pro312/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '11bd02c0907dbc2fdee08bc78e49435b2f9d716886f975b4f3db43341e4a2b63' 'security/nexa-pro312/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '52e37a049909cbfd3bbd67a7e0bfba3c660a0500b00be3a5340b5fb17d7ed00f' 'security/nexa-pro312/apply.py' | sha256sum -c -
           python3 security/nexa-pro312/apply.py nexa baseline | tee evidence/exact-311-predecessor.json
           (cd nexa && zip -qr ../Nexa-FA312-Upgrade-Baseline-311.zip .)
@@ -522,7 +522,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s  %s\n' '38c2ea30386fd607feacf12804b63d3244164e0d1493b628c15e5e242fe12398' 'security/nexa-pro312/base-311-manifest.json' | sha256sum -c -
-          printf '%s  %s\n' '8310ce0a8cb1dc39d1730074dfa5cd09fbdfb417c450a400b7f652444a7935f3' 'security/nexa-pro312/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '11bd02c0907dbc2fdee08bc78e49435b2f9d716886f975b4f3db43341e4a2b63' 'security/nexa-pro312/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '52e37a049909cbfd3bbd67a7e0bfba3c660a0500b00be3a5340b5fb17d7ed00f' 'security/nexa-pro312/apply.py' | sha256sum -c -
           python3 security/nexa-pro312/apply.py nexa apply | tee evidence/exact-312.json
       - name: Save combined tested-source candidate
@@ -1475,7 +1475,7 @@ jobs:
           printf '%s  %s\n' '6dcadc29c7ee8d5c208e2d003970727a8dbf753974b02499a6f931cf34f1e92c' 'security/nexa-pro311/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '999a6e39c143a300bd01ca5922f8e13a9733191f3b0e55023fe877fe641e7d8b' 'security/nexa-pro311/apply.py' | sha256sum -c -
           printf '%s  %s\n' '38c2ea30386fd607feacf12804b63d3244164e0d1493b628c15e5e242fe12398' 'security/nexa-pro312/base-311-manifest.json' | sha256sum -c -
-          printf '%s  %s\n' '8310ce0a8cb1dc39d1730074dfa5cd09fbdfb417c450a400b7f652444a7935f3' 'security/nexa-pro312/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '11bd02c0907dbc2fdee08bc78e49435b2f9d716886f975b4f3db43341e4a2b63' 'security/nexa-pro312/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '52e37a049909cbfd3bbd67a7e0bfba3c660a0500b00be3a5340b5fb17d7ed00f' 'security/nexa-pro312/apply.py' | sha256sum -c -
           python3 security/nexa-pro312/apply.py nexa candidate | tee exact-source-inventory.json
           python3 -c 'import json; d=json.load(open("exact-source-inventory.json")); m=json.load(open("security/nexa-pro312/manifest.json")); assert d=={"mode":"candidate","files":810+sum(x["before"] is None for x in m),"exact":True,"overlay":len(m)}'
@@ -1567,7 +1567,7 @@ jobs:
           printf '%s  %s\n' '6dcadc29c7ee8d5c208e2d003970727a8dbf753974b02499a6f931cf34f1e92c' 'security/nexa-pro311/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '999a6e39c143a300bd01ca5922f8e13a9733191f3b0e55023fe877fe641e7d8b' 'security/nexa-pro311/apply.py' | sha256sum -c -
           printf '%s  %s\n' '38c2ea30386fd607feacf12804b63d3244164e0d1493b628c15e5e242fe12398' 'security/nexa-pro312/base-311-manifest.json' | sha256sum -c -
-          printf '%s  %s\n' '8310ce0a8cb1dc39d1730074dfa5cd09fbdfb417c450a400b7f652444a7935f3' 'security/nexa-pro312/manifest.json' | sha256sum -c -
+          printf '%s  %s\n' '11bd02c0907dbc2fdee08bc78e49435b2f9d716886f975b4f3db43341e4a2b63' 'security/nexa-pro312/manifest.json' | sha256sum -c -
           printf '%s  %s\n' '52e37a049909cbfd3bbd67a7e0bfba3c660a0500b00be3a5340b5fb17d7ed00f' 'security/nexa-pro312/apply.py' | sha256sum -c -
           python3 security/nexa-pro312/apply.py nexa candidate | tee exact-source-inventory.json
       - uses: actions/download-artifact@v4

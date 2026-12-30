@@ -12,7 +12,12 @@
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/NexaBiometricLifecycleTest.java",
     "before": "8bfe7af82dbb97cbcf27eb1f9130d2eab3286c9edddb31eca03547243bc532d5",
-    "after": "9215effaad9e133898ca400d17ffc483f4b6fef3666ebe04f69231fd41ef0f33"
+    "after": "438284fd07f8920ad8a9ce6fc30afb2f1c7833f69809568bc1869868849e8a60"
+  },
+  {
+    "path": "app/src/androidTest/java/com/example/silenttimer/NexaNativeLifecycleTestHarness.java",
+    "before": null,
+    "after": "da8e6d2590ad640671db52bc16b8966ed9ffba44cdce9747df688ff18ee13a46"
   },
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/NexaReceiptBackupSafetyTest.java",
@@ -27,7 +32,7 @@
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/NexaResumeExpiryTest.java",
     "before": null,
-    "after": "40b4177d35cc90d36f73f1853a6a8bc89819de2c7d07d542a9b2ebfe20e47bcc"
+    "after": "7409f8590460bef3c05f6b02c7c39ea00598047ac413429942a2861fd991e5c0"
   },
   {
     "path": "app/src/androidTest/java/com/example/silenttimer/R03OrbitLoginUiTest.java",
