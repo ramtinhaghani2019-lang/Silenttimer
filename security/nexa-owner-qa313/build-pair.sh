@@ -15,24 +15,56 @@ cp -a "$work/qa" "$work/fixture"
 mkdir "$repo/pair"
 qa_flags=(-Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaPilot=true -PnexaOwnerQaPilotCapture=true)
 secure_flags=(-Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaPilot=true)
-reject(){ if gradle --no-daemon "$@" tasks > "$repo/pair/negative-$1.txt" 2>&1; then echo 'Unsafe configuration unexpectedly accepted'; exit 1; fi; }
+# Require the intended policy rejection, not an arbitrary Gradle failure.
+show_failure(){ echo "FAIL $1"; tail -n 90 "$2"; exit 1; }
+reject(){
+  local name="$1" expected="$2" log; shift 2
+  log="$repo/pair/negative-$name.txt"
+  echo "BEGIN negative $name"
+  if gradle --no-daemon "$@" tasks > "$log" 2>&1; then
+    show_failure "$name unexpectedly accepted" "$log"
+  fi
+  if ! grep -Fq "$expected" "$log"; then
+    show_failure "$name did not reject for the reviewed policy reason" "$log"
+  fi
+  echo "PASS negative $name: $expected"
+}
 (
  cd "$work/qa"
  # Negative config checks are pre-build policy, not production signing attempts.
- reject -PnexaOwnerQaPilotCapture=true
- reject -PnexaOwnerQaPilotCapture=false
- if gradle --no-daemon "${qa_flags[@]}" -PnexaQaCapture=true tasks > "$repo/pair/negative-mixed-qa.txt" 2>&1; then exit 1; fi
- if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaPilot=true -PnexaOwnerQaPilotCapture=true tasks > "$repo/pair/negative-missing-isolation.txt" 2>&1; then exit 1; fi
- if gradle --no-daemon "${secure_flags[@]}" tasks > "$repo/pair/negative-owner-flag-absent.txt" 2>&1; then exit 1; fi
- if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaPilot=false -PnexaRegressionOnly=true -PnexaOwnerQaPilotCapture=true tasks > "$repo/pair/negative-pilot-false.txt" 2>&1; then exit 1; fi
- if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaPilot=true -PnexaRegressionOnly=false -PnexaOwnerQaPilotCapture=true tasks > "$repo/pair/negative-isolation-false.txt" 2>&1; then exit 1; fi
- gradle --no-daemon "${qa_flags[@]}" tasks --all > "$repo/pair/owner-qa-tasks.txt"
- grep -E '^assembleRelease([[:space:]]|$)' "$repo/pair/owner-qa-tasks.txt"
- ! grep -E '^assembleDebug([[:space:]]|$)' "$repo/pair/owner-qa-tasks.txt"
- # Debug variant must not generate a regression or production APK.
- if gradle --no-daemon "${qa_flags[@]}" assembleDebug > "$repo/pair/negative-debug.txt" 2>&1; then
-   test -z "$(find app/build/outputs/apk -type f -name '*.apk' 2>/dev/null || true)"
+ owner_only='Owner QA is only an isolated nondebuggable Pilot release; not regression QA'
+ reject owner-only "$owner_only" -PnexaOwnerQaPilotCapture=true
+ reject explicit-false 'Owner QA requires explicit true' -PnexaOwnerQaPilotCapture=false
+ reject mixed-qa "$owner_only" "${qa_flags[@]}" -PnexaQaCapture=true
+ reject missing-isolation "$owner_only" -Pandroid.useAndroidX=true -PnexaPilot=true -PnexaOwnerQaPilotCapture=true
+ reject owner-flag-absent 'This isolated QA313 source is not a normal Pilot source' "${secure_flags[@]}"
+ reject pilot-false "$owner_only" -Pandroid.useAndroidX=true -PnexaPilot=false -PnexaRegressionOnly=true -PnexaOwnerQaPilotCapture=true
+ reject isolation-false "$owner_only" -Pandroid.useAndroidX=true -PnexaPilot=true -PnexaRegressionOnly=false -PnexaOwnerQaPilotCapture=true
+ echo 'BEGIN positive owner QA task enumeration'
+ tasklog="$repo/pair/owner-qa-tasks.txt"
+ if ! gradle --no-daemon "${qa_flags[@]}" tasks --all > "$tasklog" 2>&1; then
+   show_failure 'positive owner QA tasks' "$tasklog"
  fi
+ if ! grep -E '^assembleRelease([[:space:]]|$)' "$tasklog"; then
+   show_failure 'missing release task' "$tasklog"
+ fi
+ if grep -E '^assembleDebug([[:space:]]|$)' "$tasklog"; then
+   show_failure 'unexpected debug variant' "$tasklog"
+ fi
+ echo 'PASS release task present; debug variant absent'
+ # No debug APK output regardless of command result.
+ echo 'BEGIN debug build guard'
+ debuglog="$repo/pair/negative-debug.txt"
+ if gradle --no-daemon "${qa_flags[@]}" assembleDebug > "$debuglog" 2>&1; then
+   echo 'Debug request returned success; checking that no APK was generated'
+ elif ! grep -Eq "Task 'assembleDebug' not found|Cannot locate tasks that match 'assembleDebug'" "$debuglog"; then
+   show_failure 'debug request failed outside expected absent-task guard' "$debuglog"
+ fi
+ if [ -n "$(find app/build/outputs/apk -type f -name '*.apk' 2>/dev/null || true)" ]; then
+   show_failure 'debug request generated APK' "$debuglog"
+ fi
+ echo 'PASS no debug APK'
+ echo 'BEGIN actual QA313 release compile'
  gradle --no-daemon "${qa_flags[@]}" assembleRelease
  cp app/build/outputs/apk/release/app-release-unsigned.apk "$repo/pair/QA313-unsigned.apk"
 )
@@ -59,7 +91,7 @@ aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)
 apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
 for mode in QA313 secure314; do
  "$aapt" dump badging "$repo/pair/$mode-unsigned.apk" > "$repo/pair/$mode-badging.txt"
- ! grep -F 'application-debuggable' "$repo/pair/$mode-badging.txt"
+ if grep -F 'application-debuggable' "$repo/pair/$mode-badging.txt"; then echo 'Candidate unexpectedly debuggable'; exit 1; fi
  if "$apksigner" verify "$repo/pair/$mode-unsigned.apk"; then echo 'Expected unsigned candidate'; exit 1; fi
 done
 grep -F "package: name='com.example.silenttimer.pilot' versionCode='313' versionName='5.4.291-QA'" "$repo/pair/QA313-badging.txt"

@@ -12,21 +12,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - name: Require exact independent reviewed parent and added paths
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 13734466019e84e4a556bba8583192a582f75b59
-          printf '%s  %s\n' 'b22c00b2ecaf23d6afbe0fee9fea46fa2014b8889ce3aee91818f3a6a93ca0de' 'security/nexa-owner-qa313/publish-checksums.txt' | sha256sum -c -
+          test "$(git rev-parse HEAD^)" = 7f003684d23d66751e6aed385b56bd9d439b4912
+          test "$(git rev-parse HEAD^^)" = 13734466019e84e4a556bba8583192a582f75b59
+          printf '%s  %s\n' 'b5aab040e8fc372d95c6929a1de955871cb47e96a93b2c8dcf305e3b23f08ead' 'security/nexa-owner-qa313/publish-checksums.txt' | sha256sum -c -
           sha256sum -c security/nexa-owner-qa313/publish-checksums.txt
           python3 - <<'PY2'
           from pathlib import Path
           import subprocess
           expected={('A','.github/workflows/nexa-owner-qa313-experimental.yml'),('A','security/nexa-owner-qa313/publish-checksums.txt')}
           for line in Path('security/nexa-owner-qa313/publish-checksums.txt').read_text().splitlines():expected.add(('A',line.split('  ',1)[1]))
-          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','13734466019e84e4a556bba8583192a582f75b59','HEAD'],text=True).splitlines()}
           assert actual==expected,actual
+          r02={tuple(s.split("\t")) for s in subprocess.check_output(["git","diff","--name-status","HEAD^","HEAD"],text=True).splitlines()}
+          assert r02=={("M",".github/workflows/nexa-owner-qa313-experimental.yml"),("M","security/nexa-owner-qa313/build-pair.sh"),("M","security/nexa-owner-qa313/publish-checksums.txt")},r02
           PY2
       - name: Verify completed exact R05 artifacts
         env:
@@ -58,6 +61,15 @@ jobs:
           gradle-version: '8.9'
       - name: Build unsigned isolated QA/restoration pair and separate fixture
         run: bash security/nexa-owner-qa313/build-pair.sh
+      - name: Preserve bounded policy diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnerQa313-Secure314-CI-Policy-Diagnostics
+          path: |
+            pair/negative-*.txt
+            pair/owner-qa-tasks.txt
+          if-no-files-found: warn
       - name: Preserve unsigned test inputs only; not owner delivery or release
         uses: actions/upload-artifact@v4
         with:
