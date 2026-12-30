@@ -1,0 +1,109 @@
+{
+  "baseFiles": 835,
+  "baseManifestSHA256": "b7a787d33b6360508a76a45185ca554485f1735f86d7213a840c27c3faf7f77b",
+  "qa": {
+    "app/build.gradle": {
+      "after": "66381f5789452a0101b74c6a9798532703f6cad333c31d4776a0d4b83d031238",
+      "before": "4bb07769b23c63e5e3f1302c3857fabd23a1732ba32b520f0ee9d0b7522bbb95"
+    },
+    "app/src/main/java/com/example/silenttimer/AllowedCallsActivity.java": {
+      "after": "1908956116a9bffe454dff6036aa8f4fc2be3ce48f5e7ff86c88ee95abaf27e5",
+      "before": "6c5298d9ec940f1fdcb7fec9e3882a8f1379cc33cef63b95b3d005ebe815a00a"
+    },
+    "app/src/main/java/com/example/silenttimer/AppearanceActivity.java": {
+      "after": "df54cacc5e981bfeef15ea414f527e3f2847481d4fe7b8fbaf5d4999baf82ebc",
+      "before": "30da3ed4fc0f513af58678996996b52c3d4c7210443e4b882001dab934c78942"
+    },
+    "app/src/main/java/com/example/silenttimer/AssetSelectionSheet.java": {
+      "after": "936da374b0e6eaf1e50b8853b07b2f1b5eccf72a8ca64325228392f5fdf8d4d3",
+      "before": "09d3d88aa16a840caee33ece8ab3961c6a0946ce96415597d7c523b8eea70585"
+    },
+    "app/src/main/java/com/example/silenttimer/AssetsActivity.java": {
+      "after": "b5d4bf33c9f732118a536f7c013c0a484e9355a24845f0de687d12578bdedfc7",
+      "before": "5ba7bdb43207f4c0639ec1c1f9f9f19aa150b075b37e88642f6ad64b5bcae376"
+    },
+    "app/src/main/java/com/example/silenttimer/DirectoryPicker.java": {
+      "after": "6f3009d48cd58f41a69d53c856f59d69acc90c2de73981ab5958db8cc4ccd05a",
+      "before": "137f92474d21321d5dfd2696723f250a40611bb7ad7f9752ff6fd17302cd4858"
+    },
+    "app/src/main/java/com/example/silenttimer/HomeLayout.java": {
+      "after": "b82bbc6b11148c012e22c060c151fd113146645f26549cce463d1c6b1344aa5d",
+      "before": "faa0b418e8040fb68b41199d7bfd46830b928c310124b52a469f06a6dfc26e1f"
+    },
+    "app/src/main/java/com/example/silenttimer/HomeScheduleEditor.java": {
+      "after": "8e87db021e84a8e6559e2782374d8d4198f75ddcd0ec1fd09db35273f3131758",
+      "before": "39fc04440050e768a0dcc151690a0e0ac6f572e724fcde5124adbc471534c339"
+    },
+    "app/src/main/java/com/example/silenttimer/MainActivity.java": {
+      "after": "9052b84303afda1adde25e203aaaea47c569f2807d568a766ac02aa764480d3c",
+      "before": "7ff10bca6be836bc44ed6e5cfbb63871481efd634405639154be42a9a4420903"
+    },
+    "app/src/main/java/com/example/silenttimer/ModulesActivity.java": {
+      "after": "a724b3b50e102dcd260098d1bb4795c20a421a46379d61b25bcfdf9a53bfc905",
+      "before": "aaecdcf695f0b8126ba6ec809af41fcbacec464568cc7617516bede2840dd726"
+    },
+    "app/src/main/java/com/example/silenttimer/NexaApplication.java": {
+      "after": "8eef0063fd72ace84e048a5a40ee66f288a320621262be6ac6711a404e72e4bf",
+      "before": "290946b4715fff9b39ec126fd7d19907f9b679cc5c5a8b497e867a3e99ce327c"
+    },
+    "app/src/main/java/com/example/silenttimer/NexaOwnerQaPilotCapture.java": {
+      "after": "d8be1710300eb78b5605ee194a525e4e7ed704c3432763fb8276a5661c50c249",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/OwnerQaCaptureSession.java": {
+      "after": "733ace70fae9293368f36e2d40b5d3d7866e0cb6a9e465c4457118fca55536c1",
+      "before": null
+    },
+    "app/src/main/java/com/example/silenttimer/PaymentCardEditor.java": {
+      "after": "cd0e62210d33d772e37f12e11248c922657bf82ba1edef84be49b55b229106dd",
+      "before": "fcee1c18404aa2d1cd9142fc93a03bea40278b689c09c1735e04c93b0dcd944b"
+    },
+    "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java": {
+      "after": "3e920eb385102f530e2563e4321b0da3bf76431cb95d009128bfc3001b06be2f",
+      "before": "6bc5ace2fe4eda419580a2219a4f755df1449398a8e3a93c6fca324bc991157c"
+    },
+    "app/src/main/java/com/example/silenttimer/R03HomeUi.java": {
+      "after": "52da07aef01acd4168c2db02f118af81f39a94559aee50de60ba87d698196760",
+      "before": "7c78a4dc2b6086b71be6d6b95980e14f80ca63c92fc99326b3d255d6fbff6cac"
+    },
+    "app/src/main/java/com/example/silenttimer/R03PlannerUi.java": {
+      "after": "3c53d04425a4347822b891256a4a9852326cb800ccd4324497a3dde86ad53f3b",
+      "before": "7e8413a49ce45ebeb7946b5dd946dee41061b129f65ac6464d7aabbeedef32ff"
+    },
+    "app/src/main/java/com/example/silenttimer/R03QuickAddUi.java": {
+      "after": "ad0e8a358d2d008f787d78e6f39725c37195dc625923000d5b3d842b90371f32",
+      "before": "14bbceaf3668bd5bd068a354b65628e694f51dfe345ae94eb010ce0bd577e00c"
+    },
+    "app/src/main/java/com/example/silenttimer/ReceiptReview.java": {
+      "after": "0d8a7231cfa179e2d696fbab5fa9f7972db7fd9d8a2a4ee5308d87b43a2048ea",
+      "before": "d65855bbaee643a02a03d35c46911ba71071dd825784ff44800c7d4c885850f5"
+    },
+    "app/src/main/java/com/example/silenttimer/SecurityActivity.java": {
+      "after": "96ea8f25b65a0fac02219a5d25df602debfc2db19ebf49e6a56462f78b3527c4",
+      "before": "1272d0d8b9daba1f57932012a291110f65166243fff47ccf66a63106d2cfcc3d"
+    },
+    "app/src/main/java/com/example/silenttimer/SecurityGate.java": {
+      "after": "e78d55cb1e0e9d768b743b17d1158375fde8dc43ca642f89d6aa986f333b6102",
+      "before": "dd800ddb2f79eead63be481154d3d260646f4257c741052e73f980879240321f"
+    },
+    "app/src/main/java/com/example/silenttimer/SessionState.java": {
+      "after": "be32aedd587fa08df197050c1c7997df15114c618a4ec1f823da658b197f22d4",
+      "before": "f4c012b2be198b55d2b2b4575ee345ad3d5847327c6033ec8c55c42e7c0d0cac"
+    },
+    "app/src/main/java/com/example/silenttimer/TodayActivity.java": {
+      "after": "7b76fec7f9b3bb2a969a931b7c6384b1026ff898810672e403df56ca9f608158",
+      "before": "e1e440b8ceaec049be4eab5a59f9b83a859a7a7a7f838479922afb31c10d780b"
+    },
+    "app/src/main/java/com/example/silenttimer/UnlockActivity.java": {
+      "after": "0ad7457a0ed9226deb33da3869375e5c7362ae563ffa59abc7f99c06ab2ac61c",
+      "before": "26004a3fe32030105b0bc1d733681597e17c373b577248f4b25c1d5afaa2a14d"
+    }
+  },
+  "qaFiles": 837,
+  "restore": {
+    "app/build.gradle": {
+      "after": "a4a35116cc190a433a6671a8da52c29471a9e8b7b0fa2bd8482fda864f31248f",
+      "before": "4bb07769b23c63e5e3f1302c3857fabd23a1732ba32b520f0ee9d0b7522bbb95"
+    }
+  }
+}

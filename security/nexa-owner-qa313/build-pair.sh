@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Synthetic CI only. No owner signer, credentials, phone or public release.
+set -euo pipefail
+repo="$PWD"
+payload="$repo/security/nexa-owner-qa313"
+work="$repo/owner-qa-work"
+mkdir "$work"
+python3 "$payload/apply-overlay.py" "$repo/pinned-source/Nexa-FA312-Source.zip" "$work"
+python3 "$repo/security/nexa-pro312/runner-readiness.py" --native "$repo/pinned-native"
+python3 "$work/baseline/tools/ocr_native/verify_310_native.py" "$repo/pinned-native"
+for mode in qa restore; do
+  cp -a "$repo/pinned-native" "$work/$mode/ocr-native"
+done
+cp -a "$work/qa" "$work/fixture"
+mkdir "$repo/pair"
+qa_flags=(-Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaPilot=true -PnexaOwnerQaPilotCapture=true)
+secure_flags=(-Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaPilot=true)
+reject(){ if gradle --no-daemon "$@" tasks > "$repo/pair/negative-$1.txt" 2>&1; then echo 'Unsafe configuration unexpectedly accepted'; exit 1; fi; }
+(
+ cd "$work/qa"
+ # Negative config checks are pre-build policy, not production signing attempts.
+ reject -PnexaOwnerQaPilotCapture=true
+ reject -PnexaOwnerQaPilotCapture=false
+ if gradle --no-daemon "${qa_flags[@]}" -PnexaQaCapture=true tasks > "$repo/pair/negative-mixed-qa.txt" 2>&1; then exit 1; fi
+ if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaPilot=true -PnexaOwnerQaPilotCapture=true tasks > "$repo/pair/negative-missing-isolation.txt" 2>&1; then exit 1; fi
+ if gradle --no-daemon "${secure_flags[@]}" tasks > "$repo/pair/negative-owner-flag-absent.txt" 2>&1; then exit 1; fi
+ if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaPilot=false -PnexaRegressionOnly=true -PnexaOwnerQaPilotCapture=true tasks > "$repo/pair/negative-pilot-false.txt" 2>&1; then exit 1; fi
+ if gradle --no-daemon -Pandroid.useAndroidX=true -PnexaPilot=true -PnexaRegressionOnly=false -PnexaOwnerQaPilotCapture=true tasks > "$repo/pair/negative-isolation-false.txt" 2>&1; then exit 1; fi
+ gradle --no-daemon "${qa_flags[@]}" tasks --all > "$repo/pair/owner-qa-tasks.txt"
+ grep -E '^assembleRelease([[:space:]]|$)' "$repo/pair/owner-qa-tasks.txt"
+ ! grep -E '^assembleDebug([[:space:]]|$)' "$repo/pair/owner-qa-tasks.txt"
+ # Debug variant must not generate a regression or production APK.
+ if gradle --no-daemon "${qa_flags[@]}" assembleDebug > "$repo/pair/negative-debug.txt" 2>&1; then
+   test -z "$(find app/build/outputs/apk -type f -name '*.apk' 2>/dev/null || true)"
+ fi
+ gradle --no-daemon "${qa_flags[@]}" assembleRelease
+ cp app/build/outputs/apk/release/app-release-unsigned.apk "$repo/pair/QA313-unsigned.apk"
+)
+(
+ cd "$work/restore"
+ gradle --no-daemon "${secure_flags[@]}" assembleRelease
+ cp app/build/outputs/apk/release/app-release-unsigned.apk "$repo/pair/secure314-unsigned.apk"
+)
+# Instrumentation APK only from a separate test checkout; never in either candidate binary.
+(
+ cd "$work/fixture"
+ python3 - <<'PY2'
+from pathlib import Path
+p=Path('app/build.gradle');s=p.read_text();assert s.count('android {\n')==1
+p.write_text(s.replace('android {\n','android {\n    testBuildType "release"\n',1))
+PY2
+ cp "$payload/OwnerQaPilotTransitionFixture.java" app/src/androidTest/java/com/example/silenttimer/
+ gradle --no-daemon "${qa_flags[@]}" assembleReleaseAndroidTest
+ mapfile -t tests < <(find app/build/outputs/apk/androidTest -type f -name '*.apk')
+ test "${#tests[@]}" -eq 1
+ cp "${tests[0]}" "$repo/pair/fixture-test.apk"
+)
+aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -1)"
+for mode in QA313 secure314; do
+ "$aapt" dump badging "$repo/pair/$mode-unsigned.apk" > "$repo/pair/$mode-badging.txt"
+ ! grep -F 'application-debuggable' "$repo/pair/$mode-badging.txt"
+ if "$apksigner" verify "$repo/pair/$mode-unsigned.apk"; then echo 'Expected unsigned candidate'; exit 1; fi
+done
+grep -F "package: name='com.example.silenttimer.pilot' versionCode='313' versionName='5.4.291-QA'" "$repo/pair/QA313-badging.txt"
+grep -F "application-label:'Nexa Pilot QA Capture'" "$repo/pair/QA313-badging.txt"
+grep -F "package: name='com.example.silenttimer.pilot' versionCode='314' versionName='5.4.292'" "$repo/pair/secure314-badging.txt"
+grep -F "application-label:'Nexa Pilot'" "$repo/pair/secure314-badging.txt"
+"$aapt" dump badging "$repo/pair/fixture-test.apk" > "$repo/pair/fixture-badging.txt"
+"$aapt" dump xmltree "$repo/pair/fixture-test.apk" AndroidManifest.xml > "$repo/pair/fixture-manifest.txt"
+grep -F "package: name='com.example.silenttimer.pilot.test'" "$repo/pair/fixture-badging.txt"
+grep -E 'targetPackage[^=]*="com\.example\.silenttimer\.pilot"' "$repo/pair/fixture-manifest.txt"
+(cd "$repo/pair" && sha256sum QA313-unsigned.apk secure314-unsigned.apk fixture-test.apk > SHA256SUMS)
