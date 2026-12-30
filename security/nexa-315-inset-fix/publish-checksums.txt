@@ -1,0 +1,12 @@
+787257d55b9aa0d16ed1ce33c0a121b599af8417716af0c32a40f46f7ed0afac  security/nexa-315-inset-fix/apply.py
+57ca3f123c51a3e7c2b6be265418eccf32af4375ca58b82569365c141ab83af7  security/nexa-315-inset-fix/overlay-manifest.json
+0fafb7e52d09f016336422cc79bc4850daeb543e934aee910b0e000f9012ea3f  security/nexa-315-inset-fix/overlay/app/src/androidTest/java/com/example/silenttimer/R03OrbitFocusUiTest.java
+d6df29d3a105a94f53bfcd156f41bed6c9ba0eceed9bc860107d46a679625231  security/nexa-315-inset-fix/overlay/app/src/main/java/com/example/silenttimer/EmergencyActivity.java
+34ab81ecc8a85c18fe3417982eec751491f6ab74f604ef56211ea88f5964b337  security/nexa-315-inset-fix/overlay/app/src/main/java/com/example/silenttimer/R03FocusWindowInsets.java
+5b7fdcce01eb207713389dd4cf514f386c7da6f303eaa71cc598a316fc2a00a8  security/nexa-315-inset-fix/overlay/app/src/main/java/com/example/silenttimer/SilentHubActivity.java
+bb0e4f7a217085c14a0c31e6ec49ef8e6ffe09b56db55244cbf11d7a32c0a390  security/nexa-315-inset-fix/overlay/app/src/main/java/com/example/silenttimer/SmartSilentActivity.java
+8dd0c2f01492e1a1e446d6e105eddb741a70814610311a3cbad4624872017c00  security/nexa-315-inset-fix/overlay/tools/315-product-manifest.json
+6eabff15428e4a7daff5f61057221d15d08827dc49f59e9bb3a2f7b5768ac47b  security/nexa-315-inset-fix/overlay/tools/test_315_focus_insets.py
+804c3814a571692d6e24f6eede8b42abc0aa94d3cb69686a39d918cec3f22c6b  security/nexa-315-inset-fix/run-inset.sh
+b4f7b9a4eba2f69105e78e9aa2fbf066b6d440c685a68ec16bffd2d9af6a807e  security/nexa-315-inset-fix/runner-readiness.py
+a3f6008a33be9dcc1eea851cb98f21b82fca412a6553195ac03251b3fd3c8829  security/nexa-315-inset-fix/verify-results.py
