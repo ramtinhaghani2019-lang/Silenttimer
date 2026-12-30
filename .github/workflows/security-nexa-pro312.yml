@@ -1780,10 +1780,26 @@ jobs:
             flags: '-PnexaQaCapture=true'
     name: 312 receipt and resume API ${{ matrix.api-level }} ${{ matrix.mode }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: r04-review-checkout
+      - name: Require independent checkout and absent artifact paths
+        run: |
+          set -euo pipefail
+          test -d r04-review-checkout/.git
+          test ! -e nexa
+          test ! -e Nexa-FA312-Source.zip
       - uses: actions/download-artifact@v4
         with:
           name: Nexa-FA312-Source
       - run: mkdir nexa && unzip -q Nexa-FA312-Source.zip -d nexa
+      - name: Verify unchanged exact R03b source before receipt-resume tests
+        run: |
+          set -euo pipefail
+          mkdir -p receipt-resume-readiness
+          printf '%s  %s\n' 'e819cdf8ac77fbb7ffd23617b6e14aeae030210c6005cfe014fa37845272bf58' 'r04-review-checkout/security/nexa-pro312/runner-readiness.py' | sha256sum -c -
+          python3 r04-review-checkout/security/nexa-pro312/runner-readiness.py --source nexa | tee receipt-resume-readiness/source.json
       - uses: actions/download-artifact@v4
         with:
           name: Nexa-FA312-Native
@@ -1795,6 +1811,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Precompile exact regression variant before starting the emulator
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 'a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107' 'ocr-native/libpng-1.6.59-source.tar.gz' | sha256sum -c -
+          python3 tools/ocr_native/verify_310_native.py ocr-native | tee ../receipt-resume-readiness/native.txt
+          python3 ../r04-review-checkout/security/nexa-pro312/runner-readiness.py --native ocr-native | tee ../receipt-resume-readiness/native-inventory.json
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} assembleDebug assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../receipt-resume-readiness/badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='312' versionName='5.4.290'" ../receipt-resume-readiness/badging.txt
+          if [ '${{ matrix.mode }}' = capture ]; then grep -F "application-label:'Nexa QA Capture'" ../receipt-resume-readiness/badging.txt; else ! grep -F 'Nexa QA Capture' ../receipt-resume-readiness/badging.txt; fi
+          sha256sum app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > ../receipt-resume-readiness/precompiled.sha256
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -1809,7 +1838,11 @@ jobs:
           disable-animations: true
           working-directory: nexa
           script: |
+            python3 ../r04-review-checkout/security/nexa-pro312/runner-readiness.py --api ${{ matrix.api-level }} --out ../receipt-resume-readiness/preflight.json
             gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true ${{ matrix.flags }} -Pandroid.testInstrumentationRunnerArguments.class=com.example.silenttimer.NexaResumeExpiryTest,com.example.silenttimer.NexaReceiptExactUiTest,com.example.silenttimer.NexaReceiptBackupSafetyTest,com.example.silenttimer.NexaBiometricLifecycleTest,com.example.silenttimer.R03OrbitLoginUiTest connectedDebugAndroidTest
+      - name: Verify precompiled debug and test packages are unchanged
+        working-directory: nexa
+        run: sha256sum -c ../receipt-resume-readiness/precompiled.sha256
       - name: Verify exact new test XML
         working-directory: nexa
         run: |
@@ -1842,4 +1875,5 @@ jobs:
           path: |
             nexa/app/build/reports/androidTests/**
             nexa/app/build/outputs/androidTest-results/**
+            receipt-resume-readiness/**
           if-no-files-found: warn
