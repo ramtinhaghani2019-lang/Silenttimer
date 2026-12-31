@@ -1,0 +1,37 @@
+{
+  "run": 52864889674,
+  "head": "a699df0169fe81e17b1887253ccbc3af33897d47",
+  "artifacts": {
+    "Nexa-FA315-Source": {
+      "id": 18288306247,
+      "size": 8347158,
+      "sha256": "6f7997ff04b8f33f2dc6e8a2a3dda90651f354739d91a35443b399bfdf75e135"
+    },
+    "Nexa-FA315-Native": {
+      "id": 18288262711,
+      "size": 14413192,
+      "sha256": "f6ab7c9184bfdc93420e714fe8beb2d4ce79ce31ee5b4cb222ac65bf4265ac2d"
+    }
+  },
+  "source": {
+    "files": 848,
+    "before": "51ec577a1683466a22630f95506231146701d57c88e5bff001641e6b48918824",
+    "candidateFiles": 849,
+    "after": "e964868dfac8d64c7ec3ddd59cd2d00535d5a6822ae545edfd5ef6be4b091a90",
+    "updates": {
+      "NexaResumeExpiryTest.java": {
+        "before": "7409f8590460bef3c05f6b02c7c39ea00598047ac413429942a2861fd991e5c0",
+        "after": "c02a21863d140b565d122966f63830f8e215c3c269ea8ae56d89acd93612a2f5"
+      },
+      "ResumeCancelBackDiagnostic.java": {
+        "before": null,
+        "after": "b0bcf93249ac5f8cd923b128e79c0cefe547c9f0950b283cd1fb1b437d130d2a"
+      }
+    }
+  },
+  "native": {
+    "aar": "e0dc4a4c71d7defe6a35083051849461b8a15ef85a8ce6c6e34851d9acfae91e",
+    "provenance": "135eb0847070f841e81060d9fb3da2b390d86415d0da6583a9d2918e37958485",
+    "tar": "a3c83bf1daff5ebf8f2893573fd62d0db27e7c1121fae30fe3175ee5e275b107"
+  }
+}
