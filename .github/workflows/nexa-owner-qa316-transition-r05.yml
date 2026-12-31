@@ -1,0 +1,185 @@
+name: Nexa QA316 secure317 R05 exact pair native transition
+on:
+  push:
+    branches: [nexa/owner-qa316-transition-r05]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify exact independent test-only paths
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 57fbda9106ee2e82a2308a675991d2a19056571e
+          python3 - <<'PY'
+          import subprocess
+          expected={('A','.github/workflows/nexa-owner-qa316-transition-r05.yml'),('A','security/nexa-owner-qa316-transition-r05/OwnerQaPilotTransitionFixture.java'),('A','security/nexa-owner-qa316-transition-r05/transition.sh')}
+          assert {tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}==expected
+          PY
+      - name: Verify exact original pair successful build and source artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52894555733 > "$RUNNER_TEMP/r03.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52894555733/jobs?per_page=100' > "$RUNNER_TEMP/jobs.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52894555733/artifacts?per_page=100' > "$RUNNER_TEMP/arts.json"
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1]);run=json.loads((root/'r03.json').read_text())
+          assert run['head_sha']=='57fbda9106ee2e82a2308a675991d2a19056571e' and run['status']=='completed'
+          jobs=json.loads((root/'jobs.json').read_text())['jobs']
+          assert any(j['id']==163754462035 and j['name']=='build-pair' and j['conclusion']=='success' for j in jobs)
+          a=[a for a in json.loads((root/'arts.json').read_text())['artifacts'] if a['name']=='OwnerQa316-Secure317-CI-Unsigned-NotForDelivery']
+          assert len(a)==1 and a[0]['id']==18300777327 and a[0]['size_in_bytes']==43009006 and a[0]['digest']=='sha256:a700d0d34064793d80a0e676fe7e96c286b81793beef9b1027914e9752af4238' and not a[0]['expired']
+          PY
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52864889674 > "$RUNNER_TEMP/source.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52864889674/artifacts?per_page=100' > "$RUNNER_TEMP/source-artifacts.json"
+          python3 security/nexa-owner-qa316/verify-inputs.py "$RUNNER_TEMP/source.json" "$RUNNER_TEMP/source-artifacts.json"
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-native
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile only new disposable instrumentation fixture against exact QA source
+        run: |
+          set -euo pipefail
+          sha256sum -c security/nexa-owner-qa316/publish-checksums.txt
+          python3 security/nexa-owner-qa316/apply-overlay.py pinned-source/Nexa-FA315-Source.zip owner-qa-work
+          python3 security/nexa-pro315-r02/runner-readiness.py --native pinned-native
+          python3 owner-qa-work/baseline/tools/ocr_native/verify_310_native.py pinned-native
+          cp -a pinned-native owner-qa-work/qa/ocr-native
+          cp security/nexa-owner-qa316-transition-r05/OwnerQaPilotTransitionFixture.java owner-qa-work/qa/app/src/androidTest/java/com/example/silenttimer/
+          mkdir fixture
+          (cd owner-qa-work/qa
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('app/build.gradle');s=p.read_text();assert s.count('android {\n')==1
+          p.write_text(s.replace('android {\n','android {\n    testBuildType "release"\n',1))
+          PY
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true -PnexaPilot=true -PnexaOwnerQaPilotCapture=true :app:assembleReleaseAndroidTest
+          mapfile -t paths < <(find app/build/outputs/apk/androidTest -type f -name '*.apk')
+          test "${#paths[@]}" -eq 1
+          cp "${paths[0]}" ../../fixture/fixture-test.apk)
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging fixture/fixture-test.apk > fixture/fixture-badging.txt
+          "$aapt" dump xmltree fixture/fixture-test.apk AndroidManifest.xml > fixture/fixture-manifest.txt
+          grep -F "package: name='com.example.silenttimer.pilot.test'" fixture/fixture-badging.txt
+          grep -E 'targetPackage[^=]*="com\.example\.silenttimer\.pilot"' fixture/fixture-manifest.txt
+          (cd fixture; sha256sum fixture-test.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QA316-R05-Synthetic-Fixture
+          path: fixture/
+          if-no-files-found: error
+  transition:
+    needs: fixture
+    name: Actual exact R03 Pilot315 → QA316 → secure317 with R05 fixture API${{ matrix.api }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: QA316-R05-Synthetic-Fixture
+          path: fixture
+      - uses: actions/download-artifact@v4
+        with:
+          name: OwnerQa316-Secure317-CI-Unsigned-NotForDelivery
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52894555733
+          github-token: ${{ github.token }}
+          path: pair
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Pilot-Unsigned
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-previous
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify original pair and replace only instrumentation APK
+        run: |
+          set -euo pipefail
+          (cd pair; sha256sum -c SHA256SUMS)
+          cp pair/SHA256SUMS pair/original-pair-SHA256SUMS
+          (cd fixture; sha256sum -c SHA256SUMS)
+          cp fixture/fixture-test.apk pair/fixture-test.apk
+          (cd pair; sha256sum QA316-unsigned.apk secure317-unsigned.apk fixture-test.apk > SHA256SUMS)
+          cmp <(head -n2 pair/original-pair-SHA256SUMS) <(head -n2 pair/SHA256SUMS)
+          bash security/nexa-owner-qa316/prepare-prior.sh 315
+      - name: Enable KVM only in disposable CI runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual exact synthetic transition
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          script: |
+            python3 security/nexa-pro315-r02/runner-readiness.py --api ${{ matrix.api }} --out transition-readiness.json
+            bash security/nexa-owner-qa316-transition-r05/transition.sh 315 ${{ matrix.api }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: QA316-R05-Exact-Transition-API${{ matrix.api }}
+          path: |
+            transition-proof/
+            transition-readiness.json
+            prior-badging.txt
+            prior-unsigned.sha256
+            pair/original-pair-SHA256SUMS
+            pair/SHA256SUMS
+          if-no-files-found: warn
