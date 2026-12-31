@@ -1,0 +1,149 @@
+{
+  "baseline": {
+    "commit": "a699df0169fe81e17b1887253ccbc3af33897d47",
+    "files": 848,
+    "canonical": "51ec577a1683466a22630f95506231146701d57c88e5bff001641e6b48918824"
+  },
+  "qa316": {
+    "files": 850,
+    "canonical": "7fe5c1b798c2ce74cb502f18fdf52ad371bac048843b2697f00fdd843ab2f4dd",
+    "overlay": {
+      "app/build.gradle": {
+        "before": "ca4ba918b2f86c77c6e886ec22b749313a86a2e9f7ca493fd9d9be8eb474f09c",
+        "after": "c509e771cd8cd5b7a185a9b880467277e9e7765e4194092ce1be72a7a2d0a68b",
+        "bytes": 4766
+      },
+      "app/src/main/java/com/example/silenttimer/AllowedCallsActivity.java": {
+        "before": "6c5298d9ec940f1fdcb7fec9e3882a8f1379cc33cef63b95b3d005ebe815a00a",
+        "after": "1908956116a9bffe454dff6036aa8f4fc2be3ce48f5e7ff86c88ee95abaf27e5",
+        "bytes": 20725
+      },
+      "app/src/main/java/com/example/silenttimer/AppearanceActivity.java": {
+        "before": "30da3ed4fc0f513af58678996996b52c3d4c7210443e4b882001dab934c78942",
+        "after": "df54cacc5e981bfeef15ea414f527e3f2847481d4fe7b8fbaf5d4999baf82ebc",
+        "bytes": 12572
+      },
+      "app/src/main/java/com/example/silenttimer/AssetSelectionSheet.java": {
+        "before": "09d3d88aa16a840caee33ece8ab3961c6a0946ce96415597d7c523b8eea70585",
+        "after": "936da374b0e6eaf1e50b8853b07b2f1b5eccf72a8ca64325228392f5fdf8d4d3",
+        "bytes": 8247
+      },
+      "app/src/main/java/com/example/silenttimer/AssetsActivity.java": {
+        "before": "5ba7bdb43207f4c0639ec1c1f9f9f19aa150b075b37e88642f6ad64b5bcae376",
+        "after": "b5d4bf33c9f732118a536f7c013c0a484e9355a24845f0de687d12578bdedfc7",
+        "bytes": 152853
+      },
+      "app/src/main/java/com/example/silenttimer/DirectoryPicker.java": {
+        "before": "137f92474d21321d5dfd2696723f250a40611bb7ad7f9752ff6fd17302cd4858",
+        "after": "6f3009d48cd58f41a69d53c856f59d69acc90c2de73981ab5958db8cc4ccd05a",
+        "bytes": 4704
+      },
+      "app/src/main/java/com/example/silenttimer/HomeLayout.java": {
+        "before": "faa0b418e8040fb68b41199d7bfd46830b928c310124b52a469f06a6dfc26e1f",
+        "after": "b82bbc6b11148c012e22c060c151fd113146645f26549cce463d1c6b1344aa5d",
+        "bytes": 9293
+      },
+      "app/src/main/java/com/example/silenttimer/HomeScheduleEditor.java": {
+        "before": "39fc04440050e768a0dcc151690a0e0ac6f572e724fcde5124adbc471534c339",
+        "after": "8e87db021e84a8e6559e2782374d8d4198f75ddcd0ec1fd09db35273f3131758",
+        "bytes": 5493
+      },
+      "app/src/main/java/com/example/silenttimer/MainActivity.java": {
+        "before": "e15a4ff51c459cdcaa1912d764562019e23967e3584ed1990425e3e55b3c8832",
+        "after": "552f519de7b5f817c3ef7c4d52a60afe93ab7737ebbb9c80be304dc00bd3437e",
+        "bytes": 48933
+      },
+      "app/src/main/java/com/example/silenttimer/ModulesActivity.java": {
+        "before": "aaecdcf695f0b8126ba6ec809af41fcbacec464568cc7617516bede2840dd726",
+        "after": "a724b3b50e102dcd260098d1bb4795c20a421a46379d61b25bcfdf9a53bfc905",
+        "bytes": 16049
+      },
+      "app/src/main/java/com/example/silenttimer/NexaApplication.java": {
+        "before": "290946b4715fff9b39ec126fd7d19907f9b679cc5c5a8b497e867a3e99ce327c",
+        "after": "3d105ccbff65e0b273f80d4b47c466b4b2ef0f823b5e54543ccee9b7494316c3",
+        "bytes": 6077
+      },
+      "app/src/main/java/com/example/silenttimer/NexaOwnerQaPilotCapture.java": {
+        "before": null,
+        "after": "52f40952abede71c6dfb28167f9bd3cd50ceafec0438128423fb0adc97d15336",
+        "bytes": 11211
+      },
+      "app/src/main/java/com/example/silenttimer/OwnerQaCaptureSession.java": {
+        "before": null,
+        "after": "733ace70fae9293368f36e2d40b5d3d7866e0cb6a9e465c4457118fca55536c1",
+        "bytes": 736
+      },
+      "app/src/main/java/com/example/silenttimer/PaymentCardEditor.java": {
+        "before": "fcee1c18404aa2d1cd9142fc93a03bea40278b689c09c1735e04c93b0dcd944b",
+        "after": "cd0e62210d33d772e37f12e11248c922657bf82ba1edef84be49b55b229106dd",
+        "bytes": 3905
+      },
+      "app/src/main/java/com/example/silenttimer/PersonalFinanceActivity.java": {
+        "before": "6bc5ace2fe4eda419580a2219a4f755df1449398a8e3a93c6fca324bc991157c",
+        "after": "3e920eb385102f530e2563e4321b0da3bf76431cb95d009128bfc3001b06be2f",
+        "bytes": 28462
+      },
+      "app/src/main/java/com/example/silenttimer/R03HomeUi.java": {
+        "before": "7c78a4dc2b6086b71be6d6b95980e14f80ca63c92fc99326b3d255d6fbff6cac",
+        "after": "52da07aef01acd4168c2db02f118af81f39a94559aee50de60ba87d698196760",
+        "bytes": 17621
+      },
+      "app/src/main/java/com/example/silenttimer/R03PlannerUi.java": {
+        "before": "7e8413a49ce45ebeb7946b5dd946dee41061b129f65ac6464d7aabbeedef32ff",
+        "after": "3c53d04425a4347822b891256a4a9852326cb800ccd4324497a3dde86ad53f3b",
+        "bytes": 3120
+      },
+      "app/src/main/java/com/example/silenttimer/R03QuickAddUi.java": {
+        "before": "14bbceaf3668bd5bd068a354b65628e694f51dfe345ae94eb010ce0bd577e00c",
+        "after": "ad0e8a358d2d008f787d78e6f39725c37195dc625923000d5b3d842b90371f32",
+        "bytes": 2682
+      },
+      "app/src/main/java/com/example/silenttimer/ReceiptReview.java": {
+        "before": "d65855bbaee643a02a03d35c46911ba71071dd825784ff44800c7d4c885850f5",
+        "after": "0d8a7231cfa179e2d696fbab5fa9f7972db7fd9d8a2a4ee5308d87b43a2048ea",
+        "bytes": 13604
+      },
+      "app/src/main/java/com/example/silenttimer/SecurityActivity.java": {
+        "before": "1272d0d8b9daba1f57932012a291110f65166243fff47ccf66a63106d2cfcc3d",
+        "after": "96ea8f25b65a0fac02219a5d25df602debfc2db19ebf49e6a56462f78b3527c4",
+        "bytes": 6952
+      },
+      "app/src/main/java/com/example/silenttimer/SecurityGate.java": {
+        "before": "dd800ddb2f79eead63be481154d3d260646f4257c741052e73f980879240321f",
+        "after": "e78d55cb1e0e9d768b743b17d1158375fde8dc43ca642f89d6aa986f333b6102",
+        "bytes": 1531
+      },
+      "app/src/main/java/com/example/silenttimer/SessionState.java": {
+        "before": "f4c012b2be198b55d2b2b4575ee345ad3d5847327c6033ec8c55c42e7c0d0cac",
+        "after": "be32aedd587fa08df197050c1c7997df15114c618a4ec1f823da658b197f22d4",
+        "bytes": 998
+      },
+      "app/src/main/java/com/example/silenttimer/TodayActivity.java": {
+        "before": "e1e440b8ceaec049be4eab5a59f9b83a859a7a7a7f838479922afb31c10d780b",
+        "after": "7b76fec7f9b3bb2a969a931b7c6384b1026ff898810672e403df56ca9f608158",
+        "bytes": 24066
+      },
+      "app/src/main/java/com/example/silenttimer/UnlockActivity.java": {
+        "before": "26004a3fe32030105b0bc1d733681597e17c373b577248f4b25c1d5afaa2a14d",
+        "after": "0ad7457a0ed9226deb33da3869375e5c7362ae563ffa59abc7f99c06ab2ac61c",
+        "bytes": 12989
+      }
+    }
+  },
+  "secure317": {
+    "files": 848,
+    "canonical": "51b6411dd3b3a2b0f67159740f38611076eb9a8c5ddcee243801d33f16bd44ab",
+    "overlay": {
+      "app/build.gradle": {
+        "before": "ca4ba918b2f86c77c6e886ec22b749313a86a2e9f7ca493fd9d9be8eb474f09c",
+        "after": "d769732921f9421cdbbce59da23dee3e6071072bb65fdde129173fe81b010ee6",
+        "bytes": 3968
+      }
+    }
+  },
+  "fixture": {
+    "sha256": "4ee787de5cad1a7a0f974e55adeeb1119be4f0a73f7080033a076632fe52290a",
+    "bytes": 27466
+  },
+  "scope": "Local hypothesis candidate R07 only; original 315 fixed source unchanged and secure317 version-only unchanged. Only QA controller adds safe-window geometry/inset checks and preserves warning tag; test fixture diagnostic strict. No owner delivery until actual both API gates."
+}
