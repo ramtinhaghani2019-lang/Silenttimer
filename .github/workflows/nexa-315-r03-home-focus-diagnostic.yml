@@ -1,0 +1,98 @@
+name: Nexa 315 R03 selected API26 Home focus diagnostic
+on:
+  push:
+    branches: [nexa/pro315-r03-home-focus-diagnostic]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    name: 315 R03 exact 30 selected methods with IME-aware Back and Home focus API26
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify only exact independent diagnostic additions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = a699df0169fe81e17b1887253ccbc3af33897d47
+          printf '%s  %s\n' '54d0c3c209899679c26a23aee756a4a8c96c4bfc0715c84cde04ff1a181721b9' 'security/nexa-315-r03-home-focus-diagnostic/publish-checksums.txt' | sha256sum -c -
+          sha256sum -c security/nexa-315-r03-home-focus-diagnostic/publish-checksums.txt
+          sha256sum -c security/nexa-pro315/publish-checksums.txt
+          sha256sum -c security/nexa-pro315-r02/publish-checksums.txt
+          sha256sum -c security/nexa-pro315-r03/publish-checksums.txt
+          printf '%s  %s\n' 'fcb016b1e4dd6f2b3a0a5891d03e56875ef640154508592da332d55029649145' 'security/nexa-pro315-r02/runner-readiness.py' | sha256sum -c -
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          expected={('A','.github/workflows/nexa-315-r03-home-focus-diagnostic.yml'),('A','security/nexa-315-r03-home-focus-diagnostic/publish-checksums.txt')}
+          expected.update(('A',x.split('  ',1)[1]) for x in Path('security/nexa-315-r03-home-focus-diagnostic/publish-checksums.txt').read_text().splitlines())
+          actual={tuple(x.split('\t')) for x in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected,actual
+          PY
+      - name: Pin exact terminal R03 CI source/native artifact identity and raw archive bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostic-proof
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52864889674 > "$RUNNER_TEMP/r03-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52864889674/artifacts?per_page=100' > "$RUNNER_TEMP/r03-artifacts.json"
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/artifacts/18288306247/zip > source-outer.zip
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/artifacts/18288262711/zip > native-outer.zip
+          python3 security/nexa-315-r03-home-focus-diagnostic/prepare.py "$RUNNER_TEMP/r03-run.json" "$RUNNER_TEMP/r03-artifacts.json"
+          rm source-outer.zip native-outer.zip
+          python3 nexa/tools/ocr_native/verify_310_native.py nexa/ocr-native | tee diagnostic-proof/native-verification.txt
+          python3 security/nexa-pro315-r02/runner-readiness.py --native nexa/ocr-native | tee diagnostic-proof/native-inventory.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Precompile exact isolated regression variant before emulator
+        working-directory: nexa
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -Pandroid.useAndroidX=true -PnexaRegressionOnly=true assembleDebug assembleDebugAndroidTest
+          aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          "$aapt" dump badging app/build/outputs/apk/debug/app-debug.apk > ../diagnostic-proof/isolated-badging.txt
+          grep -F "package: name='com.example.silenttimer.regression' versionCode='315' versionName='5.4.293'" ../diagnostic-proof/isolated-badging.txt
+          ! grep -F 'Nexa QA Capture' ../diagnostic-proof/isolated-badging.txt
+          grep -F 'NEXA_QA_CAPTURE = false' app/build/generated/source/buildConfig/debug/com/example/silenttimer/BuildConfig.java
+          sha256sum app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk > ../diagnostic-proof/precompiled.sha256
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Original exact 30 selected native methods API26
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          working-directory: nexa
+          script: |
+            python3 ../security/nexa-pro315-r02/runner-readiness.py --api 26 --out ../diagnostic-proof/preflight.json
+            python3 ../security/nexa-315-r03-home-focus-diagnostic/prelaunch-window-metadata.py --out ../diagnostic-proof/prelaunch-window.json
+            bash ../security/nexa-315-r03-home-focus-diagnostic/run-selected-capture.sh
+      - name: Verify unchanged precompiled debug and test packages
+        if: always() && hashFiles('diagnostic-proof/precompiled.sha256') != ''
+        working-directory: nexa
+        run: sha256sum -c ../diagnostic-proof/precompiled.sha256
+      - name: Preserve exact XML and strict original selected-method gate
+        if: always()
+        run: python3 security/nexa-pro315/verify-results.py nexa/app/build/outputs/androidTest-results/connected/debug diagnostic-proof/xml 26
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Nexa315-R03-Selected-Home-Focus-API26
+          path: diagnostic-proof/**
+          if-no-files-found: warn
