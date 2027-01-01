@@ -1,0 +1,115 @@
+name: Nexa R07 exact pair API35 recents diagnostic only
+on:
+  push:
+    branches: [nexa/owner-qa316-recents-diagnostic-r09]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnostic-api35:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Require exact R08 parent and diagnostic additions only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 65f5868fdf82e81aa9ff1a4de50384d8588a5f2a
+          test "$(git rev-parse HEAD^^)" = f4f182679c753a5e3d16fe389f2bdc4616db56e7
+          sha256sum -c security/nexa-owner-qa316/publish-checksums.txt
+          printf '%s\n' 'b01c157393d1205f848d108a1b843780459b5ceb8cc11a0cbcc7121924cea722  security/nexa-owner-qa316-recents-r08/OwnerQaPilotTransitionFixture.java' | sha256sum -c -
+          printf '%s\n' 'fd9383942d76e84e455ce77bbeef8b74e55d8eb8ef73e0f99a10dddfb02a5382  security/nexa-owner-qa316-recents-r09/OwnerQaPilotTransitionFixture.java' 'c038c7375b9d9a2185d33d161108ec92cf6b954928dbe6ef4dd116b0a2a6b51a  security/nexa-owner-qa316-recents-r09/build-fixture-only.sh' | sha256sum -c -
+          python3 - <<'PY2'
+          import subprocess
+          expected={('A','.github/workflows/nexa-owner-qa316-recents-diagnostic-r09.yml'),('A','security/nexa-owner-qa316-recents-r09/OwnerQaPilotTransitionFixture.java'),('A','security/nexa-owner-qa316-recents-r09/build-fixture-only.sh')}
+          actual={tuple(s.split('\t')) for s in subprocess.check_output(['git','diff','--name-status','HEAD^','HEAD'],text=True).splitlines()}
+          assert actual==expected,actual
+          PY2
+      - name: Verify exact R03 and R07 input identity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52864889674 > "$RUNNER_TEMP/r03-run.json"
+          gh api 'repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52864889674/artifacts?per_page=100' > "$RUNNER_TEMP/r03-artifacts.json"
+          python3 security/nexa-owner-qa316/verify-inputs.py "$RUNNER_TEMP/r03-run.json" "$RUNNER_TEMP/r03-artifacts.json"
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/runs/52898809943 > "$RUNNER_TEMP/r07-run.json"
+          gh api repos/ramtinhaghani2019-lang/Silenttimer/actions/artifacts/18303280158 > "$RUNNER_TEMP/r07-pair.json"
+          python3 - "$RUNNER_TEMP/r07-run.json" "$RUNNER_TEMP/r07-pair.json" <<'PY2'
+          import json,sys
+          r,a=[json.load(open(path)) for path in sys.argv[1:]]
+          assert r['id']==52898809943 and r['head_sha']=='f4f182679c753a5e3d16fe389f2bdc4616db56e7' and r['status']=='completed'
+          assert a['id']==18303280158 and a['name']=='OwnerQa316-R07-Secure317-CI-Unsigned-NotForDelivery' and a['size_in_bytes']==43009056 and not a['expired']
+          assert a['digest']=='sha256:ed0b3dcf2c3e916c38dc279f16725ad59ee4958343c9bd4bbd99a3ce4bfede66'
+          PY2
+      - uses: actions/download-artifact@v4
+        with:
+          name: OwnerQa316-R07-Secure317-CI-Unsigned-NotForDelivery
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52898809943
+          github-token: ${{ github.token }}
+          path: pair
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Source
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-source
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Native
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: Nexa-FA315-Pilot-Unsigned
+          repository: ramtinhaghani2019-lang/Silenttimer
+          run-id: 52864889674
+          github-token: ${{ github.token }}
+          path: pinned-previous
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Compile diagnostic fixture only against exact product
+        run: bash security/nexa-owner-qa316-recents-r09/build-fixture-only.sh
+      - name: Prepare exact previous Pilot before emulator
+        run: bash security/nexa-owner-qa316/prepare-prior.sh 315
+      - name: Enable KVM only in disposable GitHub runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Actual exact synthetic transition API35 all original gates
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          target: google_apis
+          disable-animations: true
+          script: |
+            python3 security/nexa-pro315-r02/runner-readiness.py --api 35 --out transition-readiness.json
+            bash security/nexa-owner-qa316/transition.sh 315 35
+      - name: Preserve synthetic transition proof only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: OwnerQa316-R09-Recents-Diagnostic-API35
+          path: |
+            transition-proof/
+            transition-readiness.json
+            prior-badging.txt
+            prior-unsigned.sha256
+            fixture-diagnostic-badging.txt
+            fixture-diagnostic-manifest.txt
+          if-no-files-found: warn
